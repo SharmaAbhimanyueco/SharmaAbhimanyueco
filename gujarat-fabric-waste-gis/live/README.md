@@ -1,7 +1,8 @@
 # Live data
 
-`air_quality_latest.geojson` is refreshed **every hour** by a scheduled task that runs
-`python live/update_air_quality.py` and pushes the result to this branch.
+`air_quality_latest.geojson` is refreshed **every hour** (at :19 UTC): a scheduled task wakes the worker session
+"Gujarat fabric waste · live air-quality worker", which runs `python live/update_air_quality.py` and pushes the
+result to this branch with a commit named "Live air quality: <time> IST".
 
 | File | What it holds |
 |---|---|
@@ -19,4 +20,5 @@ problem this project addresses.
 **In QGIS:** the layer "LIVE · PM2.5 now" in `qgis/Gujarat_Fabric_Waste_GIS.qgz` reads this file from GitHub
 and reloads it every hour while the project is open.
 
-**Pause or stop the feed:** claude.ai → Scheduled tasks → "Gujarat fabric waste · live air quality".
+**Pause or stop the feed:** claude.ai → Scheduled tasks → "Gujarat fabric waste · live air quality" (pause or delete it);
+the worker session can then be archived.

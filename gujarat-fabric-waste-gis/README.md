@@ -66,8 +66,9 @@ OpenStreetMap, Context, Basemaps) and stores all ten layouts.
 
 ## Live data
 
-A scheduled task ("Gujarat fabric waste · live air quality", hourly at :43) runs `live/update_air_quality.py` and pushes
-`live/air_quality_latest.geojson` and `live/air_quality_history.csv` to this branch. The QGIS layer
+A scheduled task ("Gujarat fabric waste · live air quality", hourly at :19 UTC) wakes a small worker session
+("Gujarat fabric waste · live air-quality worker", which has push access to this branch). The worker runs
+`live/update_air_quality.py` and pushes `live/air_quality_latest.geojson` and `live/air_quality_history.csv`. The QGIS layer
 "LIVE · PM2.5 now" reads the file straight from GitHub and reloads every hour while the project is open. The values come
 from the CAMS atmospheric model (≈ 40 km grid), not CPCB ground monitors; PM2.5 is banded on CPCB National AQI
 breakpoints. Pause or delete the task from claude.ai → Scheduled tasks. Details: `live/README.md`.
