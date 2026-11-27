@@ -1,0 +1,16 @@
+rank,cluster_id,cluster,district,dominant_activity,approx_units,spinning_waste_tpd,weaving_waste_tpd,processing_waste_tpd,garment_waste_tpd,waste_tpd,waste_tpa,share_pct,FWHI,tier
+1,C01,Surat (Pandesara-Sachin-Udhna-Kadodara),Surat,Synthetic weaving & dyeing/printing (MMF),75000,6.0,60.0,87.50000000000001,22.5,176.0,52800.0,30.7,86.2,Critical
+2,C02,Ahmedabad (Narol-Vatva-Odhav-Naroda),Ahmedabad,Denim & cotton processing; garments,12000,36.0,18.0,38.50000000000001,37.5,130.0,39000.0,22.7,64.6,Critical
+3,C07,Jetpur,Rajkot,Saree/dress-material printing & dyeing,1500,0.0,1.0,21.000000000000004,0.0,22.0,6600.0,3.8,35.4,High
+4,C04,Vapi-Valsad-Umbergaon,Valsad,Textile processing; yarn & weaving,900,0.0,6.0,15.750000000000002,9.0,30.75,9225.0,5.4,27.2,High
+5,C10,Navsari-Vijalpore-Bardoli,Navsari,Powerloom weaving,3000,0.0,10.0,7.000000000000001,0.0,17.0,5100.0,3.0,27.0,High
+6,C05,Bharuch-Ankleshwar-Jhagadia,Bharuch,Processing & spinning,700,9.0,4.0,17.5,0.0,30.5,9150.0,5.3,26.8,High
+7,C06,Rajkot (Shapar-Veraval-Metoda),Rajkot,Hosiery & garments; spinning,4000,9.0,1.0,0.0,18.0,28.0,8400.0,4.9,26.4,High
+8,C03,Kutch (Anjar-Gandhidham-Mundra),Kutch,Home textiles (towels/bed linen); spinning,600,18.0,7.0,10.500000000000002,18.0,53.5,16050.0,9.3,24.7,High
+9,C13,Bhavnagar,Bhavnagar,Weaving & processing (small),600,0.0,2.0,2.8000000000000003,3.0,7.8,2340.0,1.4,21.6,Moderate
+10,C08,Gandhinagar-Kalol-Chhatral-Santej,Gandhinagar,Spinning & composite mills,1200,12.0,3.0,5.250000000000001,0.0,20.25,6075.0,3.5,20.6,Moderate
+11,C09,Vadodara-Savli-Halol,Vadodara,Garments & processing,800,6.0,0.0,3.5000000000000004,9.0,18.5,5550.0,3.2,18.5,Moderate
+12,C11,Mehsana-Kadi,Mehsana,Cotton spinning & ginning,400,15.0,0.0,0.0,0.0,15.0,4500.0,2.6,10.8,Moderate
+13,C14,Himmatnagar-Prantij,Sabarkantha,Spinning,300,7.199999999999999,0.0,0.0,0.0,7.2,2160.0,1.3,10.8,Moderate
+14,C15,Kheda-Nadiad-Matar,Kheda,Spinning & small weaving,300,4.8,0.0,0.0,0.0,4.8,1440.0,0.8,10.0,Moderate
+15,C12,Surendranagar-Wadhwan,Surendranagar,Ginning & spinning,500,12.0,0.0,0.0,0.0,12.0,3600.0,2.1,9.5,Moderate

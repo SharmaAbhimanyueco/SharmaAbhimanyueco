@@ -1,0 +1,12 @@
+site_id,site,type,lat,lon,notes
+H01,Sachin-Palsana (Surat),candidate_hub,21.090,72.930,"GIDC land, NH48 access, centre of largest waste mass"
+H02,Changodar-Bavla (Ahmedabad),candidate_hub,22.910,72.420,"SG/NH47 ring access, logistics parks"
+H03,Ankleshwar (Bharuch),candidate_hub,21.610,73.010,"GIDC with TSDF experience, NH48"
+H04,Vapi (Valsad),candidate_hub,20.370,72.910,"GIDC, NH48 southern gateway"
+H05,Anjar-Gandhidham (Kutch),candidate_hub,23.100,70.080,"Near Kandla port; home-textile cluster"
+H06,Shapar-Veraval (Rajkot),candidate_hub,22.150,70.790,"Saurashtra centroid; NH27"
+H07,Savli (Vadodara),candidate_hub,22.570,73.220,"Central corridor, GIDC"
+H08,Kalol (Gandhinagar),candidate_hub,23.240,72.500,"North Gujarat textile belt"
+K01,Ambuja Cement - Kodinar,co_processing,20.800,70.700,"Cement kiln co-processing of non-recyclable textile waste (RDF)"
+K02,UltraTech - Kovaya (Rajula),co_processing,20.960,71.540,"Cement kiln co-processing"
+K03,Sanghi Cement - Sanghipuram (Kutch),co_processing,23.420,68.690,"Cement kiln co-processing"

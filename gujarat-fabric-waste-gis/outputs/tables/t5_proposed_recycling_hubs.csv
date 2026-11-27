@@ -1,0 +1,5 @@
+site_id,site,type,lat,lon,notes,hub_no,assigned_tpd,design_capacity_tpd,nearest_kiln,kiln_km
+H01,Sachin-Palsana (Surat),candidate_hub,21.09,72.93,"GIDC land, NH48 access, centre of largest waste mass",RH1,262.0,330,UltraTech - Kovaya (Rajula),189.0
+H02,Changodar-Bavla (Ahmedabad),candidate_hub,22.91,72.42,"SG/NH47 ring access, logistics parks",RH2,207.8,260,UltraTech - Kovaya (Rajula),305.0
+H05,Anjar-Gandhidham (Kutch),candidate_hub,23.1,70.08,Near Kandla port; home-textile cluster,RH3,53.5,70,Sanghi Cement - Sanghipuram (Kutch),191.0
+H06,Shapar-Veraval (Rajkot),candidate_hub,22.15,70.79,Saurashtra centroid; NH27,RH4,50.0,70,Ambuja Cement - Kodinar,195.0

@@ -1,0 +1,30 @@
+tier,route,km_per_trip,tpd,trips_per_day,trips_per_week,vehicle_km_per_day
+T1 collection,Surat milk-run (8 estates),112.6,176.0,18.0,,2027.0
+T2 trunk,Surat -> RH1 Sachin-Palsana (Surat),17.8,176.0,9.0,,160.0
+T1 collection,Ahmedabad milk-run (6 estates),100.8,130.0,13.0,,1310.0
+T2 trunk,Ahmedabad -> RH2 Changodar-Bavla (Ahmedabad),26.6,130.0,7.0,,186.0
+T2 trunk,Jetpur -> RH4 Shapar-Veraval (Rajkot),61.4,22.0,2.0,,123.0
+T1 collection,Vapi–Valsad milk-run (3 estates),128.5,30.75,4.0,,514.0
+T2 trunk,Vapi–Valsad -> RH1 Sachin-Palsana (Surat),103.7,30.75,2.0,,207.0
+T1 collection,Navsari–Vijalpore–Bardoli milk-run (2 estates),69.0,17.0,2.0,,138.0
+T2 trunk,Navsari–Vijalpore–Bardoli -> RH1 Sachin-Palsana (Surat),20.2,17.0,1.0,,20.0
+T1 collection,Bharuch–Ankleshwar milk-run (3 estates),60.2,30.5,4.0,,241.0
+T2 trunk,Bharuch–Ankleshwar -> RH1 Sachin-Palsana (Surat),78.3,30.5,2.0,,157.0
+T1 collection,Rajkot milk-run (3 estates),68.8,28.0,3.0,,206.0
+T2 trunk,Rajkot -> RH4 Shapar-Veraval (Rajkot),21.7,28.0,2.0,,43.0
+T1 collection,Kutch milk-run (3 estates),136.4,53.5,6.0,,818.0
+T2 trunk,Kutch -> RH3 Anjar-Gandhidham (Kutch),7.0,53.5,3.0,,21.0
+T2 trunk,Bhavnagar -> RH1 Sachin-Palsana (Surat),142.7,7.8,1.0,,143.0
+T1 collection,Kalol–Gandhinagar milk-run (3 estates),53.3,20.25,3.0,,160.0
+T2 trunk,Kalol–Gandhinagar -> RH2 Changodar-Bavla (Ahmedabad),48.7,20.25,2.0,,97.0
+T1 collection,Vadodara–Savli–Halol milk-run (3 estates),120.2,18.5,2.0,,240.0
+T2 trunk,Vadodara–Savli–Halol -> RH2 Changodar-Bavla (Ahmedabad),133.4,18.5,1.0,,133.0
+T1 collection,Mehsana–Kadi milk-run (2 estates),87.4,15.0,2.0,,175.0
+T2 trunk,Mehsana–Kadi -> RH2 Changodar-Bavla (Ahmedabad),57.4,15.0,1.0,,57.0
+T2 trunk,Himmatnagar–Prantij -> RH2 Changodar-Bavla (Ahmedabad),123.4,7.2,1.0,,123.0
+T2 trunk,Kheda–Nadiad–Matar -> RH2 Changodar-Bavla (Ahmedabad),66.1,4.8,1.0,,66.0
+T2 trunk,Surendranagar–Wadhwan -> RH2 Changodar-Bavla (Ahmedabad),106.1,12.0,1.0,,106.0
+T3 residue,RH1 -> UltraTech - Kovaya (Rajula),189.0,39.3,,12.0,378.0
+T3 residue,RH2 -> UltraTech - Kovaya (Rajula),305.0,31.2,,10.0,508.0
+T3 residue,RH3 -> Sanghi Cement - Sanghipuram (Kutch),191.0,8.0,,3.0,96.0
+T3 residue,RH4 -> Ambuja Cement - Kodinar,195.0,7.5,,3.0,98.0
