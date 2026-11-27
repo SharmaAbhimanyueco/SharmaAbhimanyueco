@@ -1,35 +1,35 @@
 district,waste_tpd,GiZ,gi_class
-Bharuch,30.5,2.22,Hot spot 95%
-Surat,176.0,1.79,Hot spot 90%
-Navsari,17.0,1.79,Hot spot 90%
-Narmada,0.0,1.48,Not significant
-Tapi,0.0,1.39,Not significant
-Surendranagar,12.0,1.35,Not significant
-Anand,0.0,1.21,Not significant
-Botad,0.0,1.18,Not significant
-Bhavnagar,7.8,0.99,Not significant
-Gandhinagar,20.25,0.91,Not significant
-Mehsana,15.0,0.75,Not significant
-Ahmedabad,130.0,0.59,Not significant
-Morbi,0.0,0.4,Not significant
-Kheda,4.8,0.3,Not significant
-Valsad,30.75,0.27,Not significant
-Vav-Tharad,0.0,-0.2,Not significant
-Kutch,53.5,-0.24,Not significant
-Patan,0.0,-0.25,Not significant
-Jamnagar,0.0,-0.44,Not significant
-Porbandar,0.0,-0.44,Not significant
-Junagadh,0.0,-0.44,Not significant
-Amreli,0.0,-0.52,Not significant
-Dang,0.0,-0.54,Not significant
-Sabarkantha,7.2,-0.64,Not significant
-Aravalli,0.0,-0.67,Not significant
-Vadodara,18.5,-0.72,Not significant
-Rajkot,50.0,-0.78,Not significant
-Banaskantha,0.0,-0.8,Not significant
-Gir Somnath,0.0,-0.81,Not significant
-Devbhumi Dwarka,0.0,-0.81,Not significant
-Chhota Udaipur,0.0,-0.84,Not significant
-Panchmahal,0.0,-0.93,Not significant
-Dahod,0.0,-0.95,Not significant
-Mahisagar,0.0,-1.02,Not significant
+Bharuch,12.5,2.75,Hot spot 99%
+Surat,762.0,2.4,Hot spot 95%
+Navsari,7.0,2.4,Hot spot 95%
+Tapi,0.0,2.35,Hot spot 95%
+Narmada,0.0,2.14,Hot spot 95%
+Valsad,12.6,-0.19,Not significant
+Anand,0.0,-0.19,Not significant
+Bhavnagar,3.2,-0.21,Not significant
+Botad,0.0,-0.28,Not significant
+Gandhinagar,8.3,-0.31,Not significant
+Morbi,0.0,-0.33,Not significant
+Surendranagar,4.9,-0.34,Not significant
+Dang,0.0,-0.35,Not significant
+Vav-Tharad,0.0,-0.35,Not significant
+Mehsana,6.2,-0.37,Not significant
+Devbhumi Dwarka,0.0,-0.38,Not significant
+Gir Somnath,0.0,-0.38,Not significant
+Kutch,22.0,-0.41,Not significant
+Ahmedabad,53.5,-0.43,Not significant
+Jamnagar,0.0,-0.43,Not significant
+Porbandar,0.0,-0.43,Not significant
+Junagadh,0.0,-0.43,Not significant
+Dahod,0.0,-0.44,Not significant
+Patan,0.0,-0.45,Not significant
+Aravalli,0.0,-0.46,Not significant
+Banaskantha,0.0,-0.47,Not significant
+Amreli,0.0,-0.48,Not significant
+Chhota Udaipur,0.0,-0.48,Not significant
+Sabarkantha,3.0,-0.5,Not significant
+Mahisagar,0.0,-0.5,Not significant
+Kheda,2.0,-0.51,Not significant
+Panchmahal,0.0,-0.53,Not significant
+Vadodara,7.6,-0.55,Not significant
+Rajkot,20.5,-0.6,Not significant

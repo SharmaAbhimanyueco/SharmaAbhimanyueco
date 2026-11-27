@@ -1,16 +1,16 @@
-rank,cluster_id,cluster,district,dominant_activity,approx_units,spinning_waste_tpd,weaving_waste_tpd,processing_waste_tpd,garment_waste_tpd,waste_tpd,waste_tpa,share_pct,FWHI,tier
-1,C01,Surat (Pandesara-Sachin-Udhna-Kadodara),Surat,Synthetic weaving & dyeing/printing (MMF),75000,6.0,60.0,87.50000000000001,22.5,176.0,52800.0,30.7,86.2,Critical
-2,C02,Ahmedabad (Narol-Vatva-Odhav-Naroda),Ahmedabad,Denim & cotton processing; garments,12000,36.0,18.0,38.50000000000001,37.5,130.0,39000.0,22.7,64.6,Critical
-3,C07,Jetpur,Rajkot,Saree/dress-material printing & dyeing,1500,0.0,1.0,21.000000000000004,0.0,22.0,6600.0,3.8,35.4,High
-4,C04,Vapi-Valsad-Umbergaon,Valsad,Textile processing; yarn & weaving,900,0.0,6.0,15.750000000000002,9.0,30.75,9225.0,5.4,27.2,High
-5,C10,Navsari-Vijalpore-Bardoli,Navsari,Powerloom weaving,3000,0.0,10.0,7.000000000000001,0.0,17.0,5100.0,3.0,27.0,High
-6,C05,Bharuch-Ankleshwar-Jhagadia,Bharuch,Processing & spinning,700,9.0,4.0,17.5,0.0,30.5,9150.0,5.3,26.8,High
-7,C06,Rajkot (Shapar-Veraval-Metoda),Rajkot,Hosiery & garments; spinning,4000,9.0,1.0,0.0,18.0,28.0,8400.0,4.9,26.4,High
-8,C03,Kutch (Anjar-Gandhidham-Mundra),Kutch,Home textiles (towels/bed linen); spinning,600,18.0,7.0,10.500000000000002,18.0,53.5,16050.0,9.3,24.7,High
-9,C13,Bhavnagar,Bhavnagar,Weaving & processing (small),600,0.0,2.0,2.8000000000000003,3.0,7.8,2340.0,1.4,21.6,Moderate
-10,C08,Gandhinagar-Kalol-Chhatral-Santej,Gandhinagar,Spinning & composite mills,1200,12.0,3.0,5.250000000000001,0.0,20.25,6075.0,3.5,20.6,Moderate
-11,C09,Vadodara-Savli-Halol,Vadodara,Garments & processing,800,6.0,0.0,3.5000000000000004,9.0,18.5,5550.0,3.2,18.5,Moderate
-12,C11,Mehsana-Kadi,Mehsana,Cotton spinning & ginning,400,15.0,0.0,0.0,0.0,15.0,4500.0,2.6,10.8,Moderate
-13,C14,Himmatnagar-Prantij,Sabarkantha,Spinning,300,7.199999999999999,0.0,0.0,0.0,7.2,2160.0,1.3,10.8,Moderate
-14,C15,Kheda-Nadiad-Matar,Kheda,Spinning & small weaving,300,4.8,0.0,0.0,0.0,4.8,1440.0,0.8,10.0,Moderate
-15,C12,Surendranagar-Wadhwan,Surendranagar,Ginning & spinning,500,12.0,0.0,0.0,0.0,12.0,3600.0,2.1,9.5,Moderate
+rank,cluster_id,short,cluster,district,dominant_activity,waste_tpd,waste_tpa,share_pct,hard_share,recycling_gap,FWHI,tier,data_status
+1,C01,Surat,Surat (Pandesara-Sachin-Udhna-Kadodara),Surat,Synthetic weaving & dyeing/printing (MMF),762.0,278130.0,82.4,0.9,0.9671916010498688,98.1,Critical,OFFICIAL (MoT 2026)
+2,C02,Ahmedabad,Ahmedabad (Narol-Vatva-Odhav-Naroda),Ahmedabad,Denim & cotton processing; garments,53.5,19530.0,5.8,0.44038461538461543,0.719626168224299,28.8,High,MODELLED split of DERIVED state total
+3,C03,Kutch (Anjar),Kutch (Anjar-Gandhidham-Mundra),Kutch,Home textiles (towels/bed linen); spinning,22.0,8030.0,2.4,0.3644859813084112,0.5454545454545454,16.4,High,MODELLED split of DERIVED state total
+4,C04,Vapi–Valsad,Vapi-Valsad-Umbergaon,Valsad,Textile processing; yarn & weaving,12.6,4600.0,1.4,0.6585365853658537,0.7619047619047619,24.3,High,MODELLED split of DERIVED state total
+5,C05,Bharuch–Ankleshwar,Bharuch-Ankleshwar-Jhagadia,Bharuch,Processing & spinning,12.5,4560.0,1.4,0.5737704918032787,0.84,24.2,High,MODELLED split of DERIVED state total
+6,C06,Rajkot,Rajkot (Shapar-Veraval-Metoda),Rajkot,Hosiery & garments; spinning,11.5,4200.0,1.2,0.32142857142857145,0.8260869565217391,18.2,High,MODELLED split of DERIVED state total
+7,C07,Jetpur,Jetpur,Rajkot,Saree/dress-material printing & dyeing,9.0,3280.0,1.0,0.9545454545454546,1.0,34.2,High,MODELLED split of DERIVED state total
+8,C08,Kalol–Gandhinagar,Gandhinagar-Kalol-Chhatral-Santej,Gandhinagar,Spinning & composite mills,8.3,3030.0,0.9,0.2592592592592593,0.8795180722891567,16.7,High,MODELLED split of DERIVED state total
+9,C09,Vadodara–Savli,Vadodara-Savli-Halol,Vadodara,Garments & processing,7.6,2770.0,0.8,0.43243243243243246,0.736842105263158,16.9,Moderate,MODELLED split of DERIVED state total
+10,C10,Navsari–Bardoli,Navsari-Vijalpore-Bardoli,Navsari,Powerloom weaving,7.0,2560.0,0.8,0.411764705882353,1.0,21.9,Moderate,MODELLED split of DERIVED state total
+11,C11,Mehsana–Kadi,Mehsana-Kadi,Mehsana,Cotton spinning & ginning,6.2,2260.0,0.7,0.0,0.8387096774193549,9.3,Moderate,MODELLED split of DERIVED state total
+12,C12,Surendranagar,Surendranagar-Wadhwan,Surendranagar,Ginning & spinning,4.9,1790.0,0.5,0.0,0.7959183673469388,7.6,Moderate,MODELLED split of DERIVED state total
+13,C13,Bhavnagar,Bhavnagar,Bhavnagar,Weaving & processing (small),3.2,1170.0,0.3,0.5512820512820513,1.0,22.6,Moderate,MODELLED split of DERIVED state total
+14,C14,Himmatnagar,Himmatnagar-Prantij,Sabarkantha,Spinning,3.0,1100.0,0.3,0.0,1.0,10.8,Moderate,MODELLED split of DERIVED state total
+15,C15,Kheda–Nadiad,Kheda-Nadiad-Matar,Kheda,Spinning & small weaving,2.0,730.0,0.2,0.0,1.0,10.0,Moderate,MODELLED split of DERIVED state total

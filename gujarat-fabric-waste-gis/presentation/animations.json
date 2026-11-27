@@ -1,0 +1,802 @@
+{
+ "1": {
+  "transition": "fade",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "cover map"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "cover stat"
+    ]
+   }
+  ]
+ },
+ "2": {
+  "transition": "fade",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "stat0 card",
+     "stat0 value",
+     "stat0 label",
+     "stat0 chip",
+     "stat0 chip text"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "stat1 card",
+     "stat1 value",
+     "stat1 label",
+     "stat1 chip",
+     "stat1 chip text"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "stat2 card",
+     "stat2 value",
+     "stat2 label",
+     "stat2 chip",
+     "stat2 chip text"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "stat3 card",
+     "stat3 value",
+     "stat3 label",
+     "stat3 chip",
+     "stat3 chip text"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "wipe",
+    "names": [
+     "problem line"
+    ]
+   }
+  ]
+ },
+ "3": {
+  "transition": "fade",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "obj0 card",
+     "obj0 num",
+     "obj0 icon",
+     "obj0 title",
+     "obj0 body"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "obj1 card",
+     "obj1 num",
+     "obj1 icon",
+     "obj1 title",
+     "obj1 body"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "obj2 card",
+     "obj2 num",
+     "obj2 icon",
+     "obj2 title",
+     "obj2 body"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "obj3 card",
+     "obj3 num",
+     "obj3 icon",
+     "obj3 title",
+     "obj3 body"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "obj4 card",
+     "obj4 num",
+     "obj4 icon",
+     "obj4 title",
+     "obj4 body"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "obj5 card",
+     "obj5 num",
+     "obj5 icon",
+     "obj5 title",
+     "obj5 body"
+    ]
+   }
+  ]
+ },
+ "4": {
+  "transition": "push",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "row0 stitch",
+     "row0 a",
+     "row0 b",
+     "row0 chip",
+     "row0 chip text"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "row1 stitch",
+     "row1 a",
+     "row1 b",
+     "row1 chip",
+     "row1 chip text"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "row2 stitch",
+     "row2 a",
+     "row2 b",
+     "row2 chip",
+     "row2 chip text"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "row3 stitch",
+     "row3 a",
+     "row3 b",
+     "row3 chip",
+     "row3 chip text"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "row4 stitch",
+     "row4 a",
+     "row4 b",
+     "row4 chip",
+     "row4 chip text"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "row5 stitch",
+     "row5 a",
+     "row5 b",
+     "row5 chip",
+     "row5 chip text"
+    ]
+   }
+  ]
+ },
+ "5": {
+  "transition": "fade",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "m0 dot",
+     "m0 n",
+     "m0 t",
+     "m0 d",
+     "m0 stitch"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "m1 dot",
+     "m1 n",
+     "m1 t",
+     "m1 d",
+     "m1 stitch"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "m2 dot",
+     "m2 n",
+     "m2 t",
+     "m2 d",
+     "m2 stitch"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "m3 dot",
+     "m3 n",
+     "m3 t",
+     "m3 d",
+     "m3 stitch"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "m4 dot",
+     "m4 n",
+     "m4 t",
+     "m4 d",
+     "m4 stitch"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "m5 dot",
+     "m5 n",
+     "m5 t",
+     "m5 d",
+     "m5 stitch"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "m6 dot",
+     "m6 n",
+     "m6 t",
+     "m6 d"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "wipe",
+    "names": [
+     "qgis card",
+     "qgis label",
+     "qgis body"
+    ]
+   }
+  ]
+ },
+ "6": {
+  "transition": "fade",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "eq0 card",
+     "eq0 a",
+     "eq0 al",
+     "eq0 b",
+     "eq0 bl"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "wipe",
+    "names": [
+     "eq1 card",
+     "eq1 a",
+     "eq1 al",
+     "eq1 b",
+     "eq1 bl"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "eq stitch",
+     "eq total"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "eq note"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "share chart"
+    ]
+   }
+  ]
+ },
+ "7": {
+  "transition": "push",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "map"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "i1 label",
+     "i1 body"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "i2 label",
+     "i2 body"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "i3 label",
+     "i3 body"
+    ]
+   }
+  ]
+ },
+ "8": {
+  "transition": "fade",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "map"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "kde card",
+     "kde stat"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "k1 label",
+     "k1 body"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "k2 label",
+     "k2 body"
+    ]
+   }
+  ]
+ },
+ "9": {
+  "transition": "fade",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "g0 d",
+     "g0 z",
+     "g0 c"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "g1 d",
+     "g1 z",
+     "g1 c"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "g2 d",
+     "g2 z",
+     "g2 c"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "g3 d",
+     "g3 z",
+     "g3 c"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "g4 d",
+     "g4 z",
+     "g4 c"
+    ]
+   },
+   {
+    "trigger": "with",
+    "effect": "fade",
+    "names": [
+     "map"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "gi1 label",
+     "gi1 body"
+    ]
+   }
+  ]
+ },
+ "10": {
+  "transition": "fade",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "map"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "wipe",
+    "names": [
+     "top8 chart"
+    ]
+   }
+  ]
+ },
+ "11": {
+  "transition": "fade",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "map"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "buffer chart"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "b1 label",
+     "b1 body"
+    ]
+   }
+  ]
+ },
+ "12": {
+  "transition": "push",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "sq0 v",
+     "sq0 l"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "sq1 v",
+     "sq1 l"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "sq2 v",
+     "sq2 l"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "sq note"
+    ]
+   }
+  ]
+ },
+ "13": {
+  "transition": "fade",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "s0 k",
+     "s0 t",
+     "s0 d",
+     "s0 stitch"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "s1 k",
+     "s1 t",
+     "s1 d",
+     "s1 stitch"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "s2 k",
+     "s2 t",
+     "s2 d",
+     "s2 stitch"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "s3 k",
+     "s3 t",
+     "s3 d",
+     "s3 stitch"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "s4 k",
+     "s4 t",
+     "s4 d"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "fact card",
+     "f label",
+     "f body"
+    ]
+   }
+  ]
+ },
+ "14": {
+  "transition": "fade",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "h0 no",
+     "h0 site",
+     "h0 cap"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "h1 no",
+     "h1 site",
+     "h1 cap"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "h2 no",
+     "h2 site",
+     "h2 cap"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "h3 no",
+     "h3 site",
+     "h3 cap"
+    ]
+   },
+   {
+    "trigger": "with",
+    "effect": "fade",
+    "names": [
+     "map"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "pm chart"
+    ]
+   }
+  ]
+ },
+ "15": {
+  "transition": "fade",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "r0 swatch",
+     "r0 l",
+     "r0 d"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "wipe",
+    "names": [
+     "r1 swatch",
+     "r1 l",
+     "r1 d"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "wipe",
+    "names": [
+     "r2 swatch",
+     "r2 l",
+     "r2 d"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "save card",
+     "save stat"
+    ]
+   }
+  ]
+ },
+ "16": {
+  "transition": "push",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "p0 node",
+     "p0 m",
+     "p0 t",
+     "p0 items",
+     "p0 stitch"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "p1 node",
+     "p1 m",
+     "p1 t",
+     "p1 items",
+     "p1 stitch"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "p2 node",
+     "p2 m",
+     "p2 t",
+     "p2 items",
+     "p2 stitch"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "p3 node",
+     "p3 m",
+     "p3 t",
+     "p3 items"
+    ]
+   }
+  ]
+ },
+ "17": {
+  "transition": "fade",
+  "steps": [
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "close map"
+    ]
+   },
+   {
+    "trigger": "click",
+    "effect": "fade",
+    "names": [
+     "thanks"
+    ]
+   }
+  ]
+ }
+}

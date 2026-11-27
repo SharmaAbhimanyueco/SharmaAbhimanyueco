@@ -1,0 +1,15 @@
+fact_id,geography,indicator,value,unit,source_id,page_or_table,note
+F01,India,Total textile waste,7073,kt per year,S1,PDF p.30 (Ch.3),~5% margin of error
+F02,India,Pre-consumer textile waste,2973,kt per year,S1,PDF p.30 (Ch.3),
+F03,India,Post-consumer textile waste,4100,kt per year,S1,PDF p.30 (Ch.3),
+F04,India,Pre-consumer waste recycled (58% upcycling + 39% downcycling),97,percent,S1,PDF p.16 (Executive summary),Total textile waste: >70% recovered (PDF p.18)
+F05,Surat cluster,Textile waste generation,762,tonnes per day,S1,PDF p.37 (Case study: Surat),
+F06,Surat cluster,Polyester share of waste,90,percent,S1,PDF p.37,
+F07,Surat cluster,Polyester consumed for weaving,4666,tonnes per day,S1,PDF p.37,
+F08,Panipat cluster,Waste inflow from other clusters,3500-5250,tonnes per day,S1,PDF p.36 (Case study: Panipat),Most pre-consumer waste from clusters incl. Vapi/Silvassa/Daman routed to Panipat
+F09,Ahmedabad cluster,Predominant activity,CMT / apparel making,text,S1,PDF p.40 (Sec 4.5),
+F10,Vapi-Silvassa-Daman,Waste handling,Aggregators sell to larger players who route to Panipat,text,S1,PDF p.36 (Sec 4.3),
+F11,Gujarat,Textile factories (NIC 131+139+141),3472,factories,S2,Table 2 T2-46,
+F12,Gujarat,Persons engaged in textile & apparel factories,405227,persons,S2,Table 4 T4-46,
+F13,Gujarat,Share of India's textile output (NIC 13),24.3,percent,S2,Derived from Table 1 and Table 2,
+F14,Gujarat,Share of India's apparel output (NIC 141),4.4,percent,S2,Derived from Table 1 and Table 2,

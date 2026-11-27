@@ -1,16 +1,16 @@
-rank,cluster,waste_tpd,hub,dist_to_hub_km
-1,Surat (Pandesara-Sachin-Udhna-Kadodara),176.0,RH1,17.8
-2,Ahmedabad (Narol-Vatva-Odhav-Naroda),130.0,RH2,26.6
-3,Jetpur,22.0,RH4,61.4
-4,Vapi-Valsad-Umbergaon,30.75,RH1,103.7
-5,Navsari-Vijalpore-Bardoli,17.0,RH1,20.2
-6,Bharuch-Ankleshwar-Jhagadia,30.5,RH1,78.3
-7,Rajkot (Shapar-Veraval-Metoda),28.0,RH4,21.7
-8,Kutch (Anjar-Gandhidham-Mundra),53.5,RH3,7.0
-9,Bhavnagar,7.8,RH1,142.7
-10,Gandhinagar-Kalol-Chhatral-Santej,20.25,RH2,48.7
-11,Vadodara-Savli-Halol,18.5,RH2,133.4
-12,Mehsana-Kadi,15.0,RH2,57.4
-13,Himmatnagar-Prantij,7.2,RH2,123.4
-14,Kheda-Nadiad-Matar,4.8,RH2,66.1
-15,Surendranagar-Wadhwan,12.0,RH2,106.1
+rank,short,waste_tpd,hub,road_km_to_hub
+1,Surat,762.0,RH1,17.6
+2,Ahmedabad,53.5,RH2,25.4
+3,Kutch (Anjar),22.0,RH3,7.3
+4,Vapi–Valsad,12.6,RH1,100.9
+5,Bharuch–Ankleshwar,12.5,RH1,71.4
+6,Rajkot,11.5,RH4,17.0
+7,Jetpur,9.0,RH4,53.8
+8,Kalol–Gandhinagar,8.3,RH2,48.2
+9,Vadodara–Savli,7.6,RH2,127.0
+10,Navsari–Bardoli,7.0,RH1,24.4
+11,Mehsana–Kadi,6.2,RH2,58.5
+12,Surendranagar,4.9,RH2,107.4
+13,Bhavnagar,3.2,RH2,162.4
+14,Himmatnagar,3.0,RH2,107.1
+15,Kheda–Nadiad,2.0,RH2,69.1

@@ -1,0 +1,257 @@
+
+Annual Survey of Industries, 2022-2023
+Factory Sector                                                                 T2-45
+                 Table 2: Estimate of selected characteristics of factory sector by 3-digit industry group (NIC-2008) for each State/UT
+
+
+
+Gujarat                                       (Values in ` Lakh unless otherwise mentioned)
+                                                                                 3-digit industry group: NIC-2008
+               Characteristics
+                                                     All      016       089       102         103         104     105      106       107      108
+1. Number of Factories (no.)                      31031        559       74        119       171        443       174       590       840       72
+2. Factories in Operation (no.)                   24811        498       71        108       170        314       153       494       691       68
+3. Fixed Capital                               80968475     162604    60606      62403    109489     349278    779817    348107   1087020   122504
+4. Physical Working Capital                    33782923     318305    24206     113967    105726     595649    514365    395021    741740    69830
+5. Working Capital                             23507187     329732    38342      61900    114819     349521    342708    526348     60351    39668
+6. Invested Capital                           114751398     480908    84812     176370    215215     944927   1294182    743128   1828760   192334
+7. Gross Value of Addition to Fixed Capital    14361672      21023    17122      12216     24852      60491    247582     45107    272838    18286
+8. Rent Paid for Fixed Assets                     60082       6517     2620        216       476        530      1082       222      2446        0
+9. Outstanding Loan                            23807832     245637    26704      51063     88333     120024    390898    578361    679208    26605
+10. Interest Paid                               3244799      26423     9686       4617      7168      28367     24764     34886     84191     3914
+11. Rent Received for Fixed Assets               206886         10        0          0         0         17         0         0        20        0
+12. Interest Received                            843110       3485     1363        342       910       8625     13867      4419     12486      815
+13. Gross Value of Plant & Machinery           84117367     171886    73217      37247     83094     314454    816559    244495    902348    94418
+14. Value of Product and By-Product           233627075    2120199   153573     559518    496767    6087595   5426994   2942516   4219796   920978
+15. Total Output                              256773305    2329044   205958     585848    553031    7267468   6296046   3330493   4508458   932379
+16. Fuels Consumed                             10441427      23891    23309      16860     30527      54823    123161     65947    141183    16038
+17. Materials Consumed                        184081122    1925313    26525     508188    328825    5762517   5000660   2624952   3217077   838755
+18. Total Inputs                              224291697    2208362   129984     551577    456723    6751156   5952774   3127900   3882482   888772
+19. Gross Value Added                          32481608     120682    75974      34271     96308     516312    343272    202593    625976    43607
+20. Depreciation                                5125115      20763     7243       7314     11041      28961     79591     26746    103133    11138
+21. Net Value Added                            27356493      99919    68731      26958     85266     487351    263680    175847    522843    32469
+22. Net Fixed Capital Formation                 5620486        260     7002       1656     11760      -3526    120813      9949     90716     3096
+23. Gross Fixed Capital Formation              10745601      21022    14245       8969     22801      25435    200404     36695    193849    14234
+24. Addition in Stock of                        1761659      -7780    12061      13671     32479     -93835   -172632     96742     34987     3292
+  (a) Materials, Fuels etc.                      884089     -14518     -181      -4623     26850     -57114     42083     28023     28410     3515
+  (b) Semi Finished Goods                         72781      -2411     -105       3076      2308      -9510      6914      6854    -11101      839
+  (c) Finished Goods                             804789       9149    12347      15218      3321     -27211   -221629     61865     17678    -1062
+25. Gross Capital Formation                    12507261      13242    26307      22640     55280     -68400     27772    133438    228836    17527
+26. Net Income                                 24051612      66979    56425      22125     77623     458453    237835    140740    436206    28555
+27. Net Profit                                 14991974      42434    44388       3403     46354     417556     91608     82723    214767    12058
+
+
+
+
+Annual Survey of Industries, 2022-2023
+Factory Sector                                                                T2-46
+                 Table 2: Estimate of selected characteristics of factory sector by 3-digit industry group (NIC-2008) for each State/UT
+
+
+
+Gujarat                                       (Values in ` Lakh unless otherwise mentioned)
+                                                                                 3-digit industry group: NIC-2008
+               Characteristics
+                                                    110       120       131       139         141         143     151     152      161      162
+1. Number of Factories (no.)                        176       152     2215         756       501          9        22       18      176      484
+2. Factories in Operation (no.)                     134        90     1685         573       278          9        21       17      118      383
+3. Fixed Capital                                 180791     20074 2828087       916874     94797       1350     10610     4545     5398    98541
+4. Physical Working Capital                       56466    170481 1237498       478999    112472       6085      5266     7500    33835   126689
+5. Working Capital                                15469    286084 1740810       290586    169875       2981     -1686   -12527    19850    80229
+6. Invested Capital                              237257    190555 4065585      1395872    207268       7435     15876    12045    39233   225229
+7. Gross Value of Addition to Fixed Capital       25038      2695   460927      119260     17652        139      1040      708     1444    11746
+8. Rent Paid for Fixed Assets                       138       142      905          85      1000         75        26       10       47      188
+9. Outstanding Loan                               16541    131495 2579298       358788     83097       1037      8041     3172     1007    91391
+10. Interest Paid                                   769      4944   287193       62071     10602        165      1562      404      774     9651
+11. Rent Received for Fixed Assets                    0         0       62           0         0          0         0        0        0        0
+12. Interest Received                               339      1796    23833        9701      1623         13       112      103       32      323
+13. Gross Value of Plant & Machinery             135847      9088 3509718      1130021     61626       2261      5149     9708     1142    89534
+14. Value of Product and By-Product              245344    419962 8399029      2377099    565335      22797     34637    22716   211729   392076
+15. Total Output                                 272294    433998 10905566     2820025    663172      23511     37058    29500   217117   405237
+16. Fuels Consumed                                16319      2573 1015643       168461     11609        353       659      762      581    22670
+17. Materials Consumed                           129501    294802 7433366      1704237    380387      15321     30096    22769   199289   301383
+18. Total Inputs                                 200828    324350 9333910      2382332    541307      20779     32847    29903   209914   357615
+19. Gross Value Added                             71466    109648 1571656       437693    121865       2732      4211     -403     7203    47622
+20. Depreciation                                  13788      3049   271638       76569     10254        299      1061      918      489    11282
+21. Net Value Added                               57678    106599 1300018       361124    111611       2433      3150    -1320     6715    36341
+22. Net Fixed Capital Formation                  -25489      -541   -71840        -885      3170       -169       -33    -2000      933    -2274
+23. Gross Fixed Capital Formation                -11701      2507   199798       75685     13424        130      1028    -1083     1422     9007
+24. Addition in Stock of                         -25722     92851    45613      -47620      1573       1410       370    -2999    16617    13309
+  (a) Materials, Fuels etc.                      -29425     93368   -20536      -14214      5495       -178      -570    -1311    13328     9774
+  (b) Semi Finished Goods                           -36      1731     8676      -23575     -2621         10        38    -1373        0      967
+  (c) Finished Goods                               3739     -2248    57473       -9831     -1301       1578       902     -315     3289     2568
+25. Gross Capital Formation                      -37424     95358   245411       28065     14996       1540      1398    -4082    18039    22316
+26. Net Income                                    56771    101513 1011921       298967    100009       2193      1561    -1735     5895    26502
+27. Net Profit                                    37357     88558   183690       89059     31688        424     -1262    -8694     4486     5504
+
+
+
+Annual Survey of Industries, 2022-2023
+Factory Sector                                                       T4 -45
+          Table 4: Estimate of (i) employment, (ii) mandays employed and (iii) emoluments paid in the factory sector by their type
+                                         for each 3-digit industry group (NIC-2008) for each State/UT
+
+
+Gujarat
+                                                                            3-digit industry group: NIC-2008
+                Characteristics
+                                                All     016      089         102        103       104        105    106      107      108
+A.   No. of Persons Engaged (no.)           2334636   11515      5406        8879     10716     12141     30430    18568    67574     6047
+
+1. Workers                                  1801900    8643      4560        6996      8112      9543     22287    13431    50571     4890
+1.1 Directly Employed                       1137899    7359       718        5876      5976      4177      8618     6900    31660     1753
+     Men                                    1053633    5807       694        3821      3854      4025      8216     6591    26139     1729
+     Women                                    84266    1552        24        2055      2122       152       402      309     5521       24
+
+1.2 Employed Through Contractors             664001    1284      3842        1119      2137      5366     13669     6531    18911     3137
+
+2. Employees Other Than Workers              528200    2746       833        1867      2594      2592      8106     5026    16888     1144
+2.1 Supervisory and Managerial               266263    1297       392         669      1092      1459      3821     2466     6291      463
+2.2 Other Employees                          261937    1449       441        1198      1502      1133      4285     2560    10597      681
+
+3.   Unpaid family members/proprietor etc      4536      126       13          16        11          5        37     110      115       14
+
+B. Total Mandays Employed (in '000)          721586    3265      1524        2417      3334      3671     10223     5639    20538     1894
+
+C. Wages and Salaries Including
+                         ` lakhs)
+Employers' Contribution (`                  9059638   24545     12036       18722     31269     40897    146226    58016   221439    16498
+
+1. Wages and Salary Including Bonus         8273334   23279     11169       17540     28311     37814    125014    53556   202840    14447
+1.1 Wages and Salary                        7997114   22717     10924       16867     27251     36000    118231    51940   191267    13745
+1.1.1 Workers                               3717212   13059      6447        9159     12577     16668     46288    22220    84244     7538
+1.1.2 Supervisory & Managerial              3263793    5969      3380        4804     10201     14654     52768    22166    71785     3904
+1.1.3 Other Employees                       1016109    3689      1097        2904      4473      4678     19175     7554    35238     2303
+1.2 Bonus to All Staff                       276219     562       245         673      1060      1815      6783     1616    11574      703
+
+2.    Employers' Contribution                786304    1266       867        1182      2958      3083     21212     4460    18599     2051
+
+
+
+
+Annual Survey of Industries, 2022-2023
+Factory Sector                                                     T4 -46
+          Table 4: Estimate of (i) employment, (ii) mandays employed and (iii) emoluments paid in the factory sector by their type
+                                         for each 3-digit industry group (NIC-2008) for each State/UT
+
+
+Gujarat
+                                                                             3-digit industry group: NIC-2008
+                Characteristics
+                                              110       120      131          139        141       143        151   152    161        162
+A.   No. of Persons Engaged (no.)             5418     4403    305521        72066     27640       750      1119    3299    834       9402
+
+1. Workers                                    4027     3360    255931        60067     22679       607        949   2754    590       7610
+1.1 Directly Employed                         2666     1825    214038        42162     18240       385        708   1013    425       5180
+     Men                                      2547     1700    203597        37401     10443       251        550    898    425       5051
+     Women                                     119      125     10441         4761      7797       134        158    115      0        129
+
+1.2 Employed Through Contractors              1361     1535     41894        17905      4439       222        241   1741    165       2430
+
+2. Employees Other Than Workers               1313     1030     49391        11962      4877       141        162    543    187       1717
+2.1 Supervisory and Managerial                 374      530     26270         5914      2130        77         84    177     88        880
+2.2 Other Employees                            939      500     23121         6048      2747        64         78    366     99        837
+
+3.   Unpaid family members/proprietor etc       78        14      198           38        84          2         8      2     58         76
+
+B. Total Mandays Employed (in '000)           1645     1338     93413        22937      8443       237        335   1001    234       2783
+
+C. Wages and Salaries Including
+                         ` lakhs)
+Employers' Contribution (`                   19414    12955    828230       209908     68321      1769      2823    6960   1409      20998
+
+1. Wages and Salary Including Bonus          17565    11996    795283       195602     63806      1628      2617    6554   1400      19344
+1.1 Wages and Salary                         17231    11620    779451       188722     61496      1569      2527    6302   1363      18835
+1.1.1 Workers                                 7105     4871    488269       111308     36341       902      1594    4122    892      11856
+1.1.2 Supervisory & Managerial                6049     5142    225917        58811     18271       527       718     934    299       5065
+1.1.3 Other Employees                         4077     1607     65265        18603      6884       140       215    1246    172       1914
+1.2 Bonus to All Staff                         333      376     15832         6880      2310        59        91     252     36        509
+
+2.    Employers' Contribution                 1849       959    32947        14306      4515       141        206    406      9       1654
+
+
+
+
+Annual Survey of Industries, 2022-2023
+Factory Sector                                                     T4 -47
+          Table 4: Estimate of (i) employment, (ii) mandays employed and (iii) emoluments paid in the factory sector by their type
+                                         for each 3-digit industry group (NIC-2008) for each State/UT
+
+
+Gujarat
+                                                                             3-digit industry group: NIC-2008
+                Characteristics
+                                              170       181      191          192        201       202        203     210      221      222
+A.   No. of Persons Engaged (no.)            55826     8301      6086        34423    179366     98903     23747    164894    32989   114918
+
+                    Table 1: Estimate of selected characteristics of factory sector by 4-digit industry class (NIC-2008) for all-India
+
+
+All-India                                     (Values in ` Lakh unless otherwise mentioned)
+                                                                                  4-digit industry class: NIC-2008
+                Characteristics
+                                                    1103      1104      1200      1311       1312       1313      1391     1392      1393      1394
+1. Number of Factories (no.)                         137      1636      3310     5199     2927         4233       894       1724       728       809
+2. Factories in Operation (no.)                      125      1275      2377     3895     2244         3324       551       1427       625       683
+3. Fixed Capital                                  919289   2003733    561040 7376213 3353875        1895298    557100    1429629   2955952    294936
+4. Physical Working Capital                       297399    765013   1068365 3949739 1774426         906511    220122     837431    319275    162231
+5. Working Capital                                493085    401232    783882 2264067 1742050        1222754    120525    1036324    469649    177848
+6. Invested Capital                              1216689   2768746   1629405 11325953 5128301       2801809    777222    2267061   3275227    457167
+7. Gross Value of Addition to Fixed Capital       348897    576228    100993 1535582    644892       371173    139940     237714     64387     47668
+8. Rent Paid for Fixed Assets                       2072      1312      1017     1647     1370          769       369       1114       813       168
+9. Outstanding Loan                               266709    802766    382256 4047749 3388665        2171134    294497     633757    167481     92142
+10. Interest Paid                                  25905     45998     30564   528926   254215       173749     45221     101639     23925     13940
+11. Rent Received for Fixed Assets                   123        69        64      361      556          259       240       1168        16        20
+12. Interest Received                               1586      8919     12239    71515    21547        17320      6079      11524      9607      2322
+13. Gross Value of Plant & Machinery              892689   1634604    581800 9380881 4226480        1993210    437092    1338501   4134924    224803
+14. Value of Product and By-Product              1849497   4218309   5418161 21052000 10192192      4049513   1530375    4019477   1446310    980880
+15. Total Output                                 1986114   5112646   5687274 22836169 11803313      7941354   1741288    4483493   1638392   1064041
+16. Fuels Consumed                                 71542    187927     45617 1542144    698232      1069067    138240     202680     37979     49784
+17. Materials Consumed                           1017443   2378176   2885065 16150210 7400650       4313088   1117487    2673198    886810    615847
+18. Total Inputs                                 1484097   3779313   3548562 19835870 10002192      6366988   1569474    3580794   1301320    815343
+19. Gross Value Added                             502017   1333333   2138712 3000299 1801121        1574366    171814     902699    337072    248698
+20. Depreciation                                   65045    179844     56555   676645   296691       215246     45221     128145     34509     28502
+21. Net Value Added                               436973   1153489   2082158 2323654 1504429        1359120    126593     774554    302562    220196
+22. Net Fixed Capital Formation                   230797    206578     21815   474910   230224       -31196     57533     -69824     14368     15250
+23. Gross Fixed Capital Formation                 295842    386422     78370 1151555    526915       184050    102754      58321     48878     43752
+24. Addition in Stock of                           81860    135138    342630    64646   -70693        22425    -64645     -10345    -22551     -5497
+  (a) Materials, Fuels etc.                        56610     49087    328736 -129246 -101491          -9554    -22303      -7285    -10463     -1021
+  (b) Semi Finished Goods                           1975       496      6904    31669    -8680         4689    -34205      -9966     -1358       429
+  (c) Finished Goods                               23275     85555      6990   162223    39478        27290     -8137       6906    -10730     -4905
+25. Gross Capital Formation                       377701    521560    421000 1216201    456222       206476     38110      47976     26326     38254
+26. Net Income                                    408996   1106179   2050577 1793080 1248844        1184602     81002     671801    277824    206088
+27. Net Profit                                    305786    798493   1696045   294029   415669       227108    -42572     248160    101588     90303
+
+
+
+
+Annual Survey of Industries, 2022-2023
+Factory Sector                                                             T1-3
+                    Table 1: Estimate of selected characteristics of factory sector by 4-digit industry class (NIC-2008) for all-India
+
+
+All-India                                     (Values in ` Lakh unless otherwise mentioned)
+                                                                                    4-digit industry class: NIC-2008
+                Characteristics
+                                                    1399      1410      1420        1430       1511       1512      1520    1610      1621     1622
+1. Number of Factories (no.)                        1613     7730           8        4809     1276        914      2739      1179      2519      117
+2. Factories in Operation (no.)                     1230     5234           7        3881      994        729      1954       992      2253       79
+3. Fixed Capital                                 1747814 2666248         2000     1266750   299316     263571   1050608     50896    705574    17632
+4. Physical Working Capital                       758282 2600127          960     1432741   251810     251339    936562    199553    604865    27989
+5. Working Capital                                397987 3844962         2621     1296205   121922     190532    765610    102284    528175    42642
+6. Invested Capital                              2506097 5266375         2960     2699491   551125     514910   1987170    250449   1310439    45620
+7. Gross Value of Addition to Fixed Capital       393315   687062         131      285450    23756      61960    233738      4002    193798     5755
+8. Rent Paid for Fixed Assets                        927    10994           0        1023      242        780      2087       199      1230        7
+9. Outstanding Loan                               760629 2496682         3428      811714   100773     100367    516753     70577    506676    20843
+10. Interest Paid                                  92116   213935         244      124013    11794      17737     67433      6603     49948     1575
+11. Rent Received for Fixed Assets                   217      414           0           6        0         43        76         4        33        0
+12. Interest Received                              18539    36314          68       19614     1452       3849      7084       194      5061      218
+13. Gross Value of Plant & Machinery             1664608 1386631          316      579287   155363     102247    757715     21960    536328    16260
+14. Value of Product and By-Product              4198541 13541133        8931     6525769   778587    1094378   5067858    471406   2730395   109921
+15. Total Output                                 4965024 15127974        9108     7424983   943611    1221163   5505733    496806   2922692   120430
+16. Fuels Consumed                                222348   241098         203      127074    31886      14154    120485      2878    139221     2986
+17. Materials Consumed                           2755187 7803887         4500     3767735   607430     670360   3482715    427938   1965129    69369
+18. Total Inputs                                 3949436 11231352        7278     5877482   803458     908830   4280496    463014   2425535    98591
+19. Gross Value Added                            1015588 3896622         1830     1547501   140153     312333   1225237     33792    497157    21839
+20. Depreciation                                  139593   250790         144      126229    20145      25572    114664      3300     73569     2273
+21. Net Value Added                               875995 3645831         1686     1421273   120008     286761   1110573     30492    423589    19566

@@ -1,0 +1,256 @@
+
+
+ Chapter 3 - Textile Waste Generation Estimates in India
+
+
+
+       Based on the primary research and estimation methodology described earlier, the total textile waste
+       generated in India is estimated to be 7,073 KTPA (with ~5 % MOE). This comprises approximately:
+
+
+
+                                      Pre-consumer waste:                        Post-consumer waste:
+                                           2,973 KTPA                                4,100 KTPA
+
+
+
+ The study conducted an end-to-end analysis of                                channels, including donations and hand-me-downs.
+ pre-consumer textile waste generated across                                  In many cases, NGOs such as Goonj have created
+ various segments, ranging from yarn production,                              community-driven textile redistribution models
+ fabric processing, garment manufacturing, to other                           where used textiles serve as incentives or rewards for
+ industrial textile applications. These estimations                           local work8.
+ were based on field surveys, industry data, and
+ extrapolated production-to-waste ratios.                                     Imported textile waste, estimated at 600 KTPA,
+                                                                              consists of second-hand clothing and mutilated rags,
+ Post-consumer textile waste primarily originates                             largely traced through harmonised system codes.
+ from household discards, which are either collected                          This stream is more formalized and flows primarily
+ by urban local bodies or flow through informal                               into the recycling and sorting ecosystem.
+
+
+
+
+The detailed flow and segment-wise estimates are presented in the summary below.
+
+Figure 5 Fiber and Process-wise Quantification of Pre-consumer Waste in India
+
+  Total Raw Fiber Production
+  and Waste Generation                                  Waste Generated at Each Successive Stage of Value Chain (in KT)
+  (including net imports)
+
+
+
+                         Total Raw Fiber
+                                                             Spinning                                 Fabric
+                            + Filament                                                                                  Garmenting
+       Type                                                Waste (raw        Yarn Waste             Production
+                         Production (incl                                                                                 Waste
+                                                           fiber input)                               Waste
+                           Net Import)
+
+
+
+
+      Cotton                    5,050                            284.1           43.1                 164.5                  524
+
+
+
+
+    Polyester                   3,551                            22.3           39.6                   98.3                 320.6
+
+
+
+
+     Viscose                     909                             12.1            2.3                    15                   49.1
+
+
+
+
+      Acrylic                     74                              2.2            1.2                   2.8                   9.3
+
+
+
+
+       Wool                      110                              2.1            0.5                   2.2                    7.5
+
+
+
+
+        Silk                      39                             0.3             0.5                   1.6                    5.2
+
+
+
+
+       Jute                     1,314                            30.7            11.1                  51.8                  175.1
+
+
+
+
+    All Others                  1923                              4.2           35.7*                 227.8*                759.2*
+
+
+
+
+  Total Fibre
+
+                             12970                           ~358             ~134                   ~564               ~1,850
+  + Filament
+  Production
+ Annually (KT)
+
+ Stakeholder interactions and field visits revealed           Most pre-consumer textile waste is transported to
+ that formal textile clusters across India carry out          Panipat for downstream processing.
+
+
+
+        In clusters like Vapi, Silvassa,      In Mumbai, basic material-                   In Saharanpur, where
+           and Daman, aggregators             wise sorting occurs locally             garmenting dominates, waste
+          collect waste and sell it to         (e.g., in Sion), but waste is            is largely unsorted mixed
+        larger players who route it to      eventually directed to Panipat            clips that are sent directly to
+                   Panipat                    and parts of Uttar Pradesh                          Panipat
+
+
+
+
+Given Panipat’s pivotal role in the textile ecosystem, a summary of the observations from Panipat is outlined
+below:
+
+
+     Case Study: Panipat Cluster
+
+     Panipat cluster produces approximately 5400-7200 TPD of mink blankets. The predominant activities
+     undertaken in the cluster are waste recycling, processing, and knitting. Since most clusters do not
+     process and recycle their textile waste on-site, a large amount of waste is diverted to the Panipat cluster.
+     Therefore, around 3500-5250 TPD waste is brought into Panipat cluster.
+
+     Many manufacturers sell mixed-format waste, hindering textile-to-textile (T2T) recycling. Survey
+     observations reveal that local manufacturers perform waste collection, sorting, and storage, but sell
+     waste mixed, limiting T2T recycling. Significant potential exists for improving in-house waste sorting.
+     Polyester yarn and fabric waste are shredded to create recycled yarn, used for felt production and
+     polyester popcorns, yet T2T recycling for polyester remains underutilized despite available technologies.
+
+
+
+
+ii. Linkages Between Formal and Informal Markets              manufacturers. The concentration of power among
+                                                              a few formal buyers reduces suppliers' bargaining
+The coexistence of formal and informal markets                power and limits selling prices, increasing supply
+in the textile industry reveals a complex dynamic.            chain vulnerabilities. Despite these challenges,
+Informal market stakeholders are highly prevalent,            formal markets benefit from superior sourcing,
+while formal waste handlers have a fragmented                 transportation, and storage infrastructure. Unlike
+presence. This leads to limited adherence to                  the variable waste collection in many clusters, Surat
+waste purchasing contracts, even for large                    stands out with its efficient daily collection system.
+Mapping of Textile Waste Value Chain in India                                                        >>>>      19
+
+
+
+
+Summary of the observations from the Surat cluster is outlined below:
+
+
+   Case Study: Surat Cluster
+
+   Surat's textile cluster is a hub for spinning, weaving, processing, finishing, fabric manufacturing, and
+   technical textiles. Generating approximately 762 TPD of textile waste, predominantly polyester (90%), the
+   cluster consumes 4,666 TPD of polyester for weaving. Despite daily waste collection by manufacturers,
+   selling frequency varies with market trends, which can vary from every few days to once in 6 months.
+
+   The cluster features downcyclers producing ropes from yarn waste, and low-quality yarn and 'chindi
+   waste' used for baby clothes or filling in pillows and mattresses. Larger export-focused companies
+   integrate sustainable practices, such as renewable energy and certifications like OEKO TEX and GRS.
+   The cluster has a mix of formal and informal structures, with dyeing companies employing mostly
+   contractual workers and export-heavy companies maintaining formal operations.
+
+
+
+
+     giz2023-en-factsheet-building-an-inclusive-and-circular-textile-waste-value-chain-in-india.pdf
+22        <<<<                                                           Mapping of Textile Waste Value Chain in India
+
+
+
+
+4.5 Key Geographies/ Clusters Studied
+
+The primary geographical clusters for pre-consumer        Some clusters such as Panipat are efficient in
+textile waste management in India are centred             recycling and collect textile waste from other clusters
+around major recycling hubs, each serving as a            as well. While others such as Surat have an efficient
+significant contributor to the nation's textile waste     waste collection system as opposed to other clusters
+ecosystem. In our study, visits and interviews were       where collection system is unorganized. The clusters
+conducted to collect data from 14 clusters cross the      studied as part of this study with their pre-dominant
+country. Each cluster is involved in certain segments     activities involved in the pre-consume textile value
+of textile value chain and generates textile waste.       chain are listed below:
+
+
+
+
+          Kanpur                                 Saharanpur                                 Mumbai
+     01                                   02                                         03
+          Knitting and Cut,                      Garmenting                               Weaving, Fabric
+          Make, and Trim (CMT).                                                           Processing and
+                                                                                   Garmenting with major focus
+                                                                                   on Garmenting.
+
+
+
+
+          Ludhiana                               Bengaluru                                  Ichalkaranji
+     04 Spinning, Knitting,
+                                          05   Apparel Making
+                                                                                    06     Weaving majorly,
+        Processing, and                        / CMT and some                              some level of spinning
+ Garmenting.                            amount of technical textile                and processing.
+                                        manufacturing.
+
+
+
+
+          Bhilwara                               Ahmedabad                                  Surat
+     07  Weaving majorly,                 08    CMT / Apparel making                09      All processes
+         followed by spinning                   (with respect to                            involving polyester -
+ and processing.                        polyester consumption).                    spinning, weaving, processing,
+                                                                                   finishing, fabric manufacturing
+                                                                                   and technical textiles.
+
+
+
+
+          Vapi                                   Panipat
+     10   Silvassa and Daman
+                                           11    Waste recycling,
+                                                 processing, knitting.
+Chapter 5
+
+
+14.3.1 Pre-consumer waste
+Step 1: Determining Quantum of Production and Waste Generation Rates
+Data collection for quantifying textile waste value chain: During the survey, data on total quantum of production
+for each segment within the textile industry and the quantum of textile waste generation was collected. Separate
+questionnaires were developed for interviewing stakeholders in pre- and post-consumer textile value chain to
+collect quantitative data on textile waste generation, management practices, and challenges. The questionnaires are
+attached later.
+The data was collected through interviews done with stakeholders from the respective segment identified above
+from pre-consumer textile waste value chain.
+Waste Generation Rate: For each textile industry segment, the study identified and estimated the average percentage
+of waste generated relative to the total consumption during textile production process. This involved analyzing the
+waste generation as a percentage of total production and this data will be collected during the primary survey.
+Step 2: Analysis of Primary Data Collected and Extrapolation
+Average Waste Generation for each segment: Average waste generation within the sample for each segment was
+calculated, considering the specified range of waste generation figures obtained.
+Total Capacity Estimation: The average waste generation rates from the sample data was used to extrapolate the
+total waste generation for the entire industry segment. This involved scaling up the sample averages to the total
+known or estimated capacities of the respective segment.
+Step 3: Integration of Textile Processing and Manufacturing Technology Adoption Rates
+Technology Mapping: A mix of primary and secondary data was utilized to map the proportion of prevalence of
+textile manufacturing technologies within each industry segment.
+Secondary Data Triangulation: The primary data collected was corroborated with secondary sources to understand
+and validated the waste generation rates of different technologies for textile processing and manufacturing.
+Step 4: Pre-Consumer Waste Processing and Disposal Estimation
+Processing Capacity Identification: For each segment, the capacity of existing waste processing and disposal facilities
+was assessed, including recycling operations.
+Waste Flow Calculation: The flow of waste was calculated through the various processing and disposal pathways,
+based on the waste generation estimates (linked to waste generation rates, identified capacities of waste
+management facilities.
+Step 5: Validation and Sensitivity Analysis
+Data Validation: The extrapolated waste generation and processing numbers were cross-validated with existing
+reports to ensure consistency and reliability. Consultations were conducted with Ministry of Textiles to ascertain the
+accuracy and reliability of the estimations.

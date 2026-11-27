@@ -7,18 +7,16 @@ QGIS 3.34 LTR or later. Project CRS: **EPSG:32643 (WGS 84 / UTM 43N)**.
 2. Layer › Add Delimited Text Layer › `textile_clusters.csv`, `sub_sites.csv`, `candidate_facilities.csv` (X = lon, Y = lat, EPSG:4326)
 3. Reproject all to EPSG:32643 (Processing › Reproject Layer). Run *Fix Geometries* on districts.
 
-## 1. Waste estimate (Field Calculator on clusters)
-```
-waste_tpd = "spinning_tpd"*0.06 + "weaving_tpd"*0.02 + "processing_tpd"*0.035 + "garment_tpd"*0.15
-```
+## 1. Waste estimate
+Use `outputs/tables/t1_cluster_ranking.csv` (field `waste_tpd`). Surat = 762 t/day (MoT 2026, official); the other
+clusters share the remaining 163 t/day of the derived Gujarat total (see README › Method).
 Join to sub-sites (Join attributes by field value on `cluster_id`) and compute `site_waste_tpd = share * waste_tpd`.
 
-## 2. Hotspot index & Top-8
+## 2. Top-8 ranking (sort by waste_tpd) and optional priority index
 Field Calculator using `scale_linear()` for min-max normalisation:
 ```
-FWHI = 100*(0.60*scale_linear("waste_tpd", minimum("waste_tpd"), maximum("waste_tpd"),0,1)
-          + 0.15*scale_linear(log10("approx_units"), ...)
-          + 0.15*hard_share_norm + 0.10*gap_norm)
+FWHI = 100*(0.70*scale_linear(sqrt("waste_tpd"), ...min, ...max, 0, 1)
+          + 0.20*hard_share_norm + 0.10*recycling_gap_norm)
 ```
 Sort descending; style with Graduated symbology; label `rank`.
 

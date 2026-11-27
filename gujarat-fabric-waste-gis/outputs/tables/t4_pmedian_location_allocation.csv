@@ -1,7 +1,7 @@
-k_hubs,tonne_km_per_day,avg_haul_km,hubs
-1,104537,182.3,Ankleshwar (Bharuch)
-2,50823,88.7,Sachin-Palsana (Surat); Changodar-Bavla (Ahmedabad)
-3,30042,52.4,Sachin-Palsana (Surat); Changodar-Bavla (Ahmedabad); Anjar-Gandhidham (Kutch)
-4,22805,39.8,Sachin-Palsana (Surat); Changodar-Bavla (Ahmedabad); Anjar-Gandhidham (Kutch); Shapar-Veraval (Rajkot)
-5,20071,35.0,Sachin-Palsana (Surat); Changodar-Bavla (Ahmedabad); Vapi (Valsad); Anjar-Gandhidham (Kutch); Shapar-Veraval (Rajkot)
-6,17418,30.4,Sachin-Palsana (Surat); Changodar-Bavla (Ahmedabad); Ankleshwar (Bharuch); Vapi (Valsad); Anjar-Gandhidham (Kutch); Shapar-Veraval (Rajkot)
+k_hubs,tonne_km_per_day,avg_haul_km,hubs,selected
+1,59373,64.2,Sachin-Palsana (Surat),False
+2,30611,33.1,Sachin-Palsana (Surat); Changodar-Bavla (Ahmedabad),False
+3,23182,25.1,Sachin-Palsana (Surat); Changodar-Bavla (Ahmedabad); Anjar-Gandhidham (Kutch),False
+4,19065,20.6,Sachin-Palsana (Surat); Changodar-Bavla (Ahmedabad); Anjar-Gandhidham (Kutch); Shapar-Veraval (Rajkot),True
+5,16576,17.9,Sachin-Palsana (Surat); Changodar-Bavla (Ahmedabad); Anjar-Gandhidham (Kutch); Shapar-Veraval (Rajkot); Kim-Olpad (Surat north),False
+6,15384,16.6,Sachin-Palsana (Surat); Changodar-Bavla (Ahmedabad); Anjar-Gandhidham (Kutch); Shapar-Veraval (Rajkot); Kim-Olpad (Surat north); Kadodara-Bardoli (Surat east),False

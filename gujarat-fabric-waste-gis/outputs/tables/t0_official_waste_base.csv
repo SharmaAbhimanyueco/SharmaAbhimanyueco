@@ -1,0 +1,10 @@
+indicator,value,unit,status,source
+"National pre-consumer waste, textile stages (spinning+yarn+fabric)",1056.0,kt/yr,OFFICIAL,S1 p.30-31
+National garmenting waste,1850.0,kt/yr,OFFICIAL,S1 p.31
+Gujarat share of India textile output (NIC 13),24.3,%,DERIVED,"S2 T1, T2"
+Gujarat share of India apparel output (NIC 141),4.4,%,DERIVED,"S2 T1, T2"
+Gujarat pre-consumer textile waste,337.8,kt/yr,DERIVED,S1 x S2
+Gujarat pre-consumer textile waste,925.0,t/day,DERIVED,S1 x S2
+Surat cluster textile waste,762.0,t/day,OFFICIAL,S1 p.37
+Surat share of Gujarat,82.3,%,DERIVED,
+Rest of Gujarat (14 clusters),163.0,t/day,DERIVED,

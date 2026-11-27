@@ -1,0 +1,10 @@
+fibre,fibre_production_incl_net_import_kt,spinning_waste_kt,yarn_waste_kt,fabric_production_waste_kt,garmenting_waste_kt
+Cotton,5050,284.1,43.1,164.5,524
+Polyester,3551,22.3,39.6,98.3,320.6
+Viscose,909,12.1,2.3,15,49.1
+Acrylic,74,2.2,1.2,2.8,9.3
+Wool,110,2.1,0.5,2.2,7.5
+Silk,39,0.3,0.5,1.6,5.2
+Jute,1314,30.7,11.1,51.8,175.1
+All Others,1923,4.2,35.7,227.8,759.2
+Total,12970,358,134,564,1850

@@ -1,0 +1,10 @@
+{
+ "m01_waste_generating_locations": 1.1894,
+ "m02_kernel_density_hotspots": 1.188,
+ "m03_getis_ord_district_hotspots": 1.1894,
+ "m04_top8_major_contributors": 1.1894,
+ "m05_buffer_proximity_analysis": 1.1894,
+ "m06_proposed_facilities": 1.1894,
+ "m07_optimised_routes": 1.1894,
+ "m08_baseline_to_panipat": 0.891
+}

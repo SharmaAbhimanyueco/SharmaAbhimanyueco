@@ -1,0 +1,7 @@
+nic,description,geography,factories,factories_in_operation,persons_engaged,total_output_lakh_inr,materials_consumed_lakh_inr
+131,"Spinning, weaving and finishing of textiles",Gujarat,2215,1685,305521,10905566,7433366
+139,Manufacture of other textiles,Gujarat,756,573,72066,2820025,1704237
+141,"Wearing apparel, except fur",Gujarat,501,278,27640,663172,380387
+131,"Spinning, weaving and finishing of textiles (1311+1312+1313)",All India,12359,9463,,42580836,27863948
+139,Manufacture of other textiles (1391-1399),All India,5768,4516,,13892238,8048529
+141,"Wearing apparel, except fur (1410)",All India,7730,5234,,15127974,7803887

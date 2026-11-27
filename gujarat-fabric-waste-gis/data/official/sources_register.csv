@@ -1,0 +1,6 @@
+source_id,title,publisher,year,url,used_for,accessed
+S1,Mapping of Textile Waste Value Chain in India,"Ministry of Textiles, Government of India",2026,https://www.texmin.gov.in/static/uploads/2026/03/407c2f186a2044a4497c9c9803d16a2c.pdf,"National waste by stage; Surat cluster 762 TPD; cluster practices",2026-11-27
+S2,Annual Survey of Industries 2022-23 Volume I,"MoSPI (NSO), Government of India",2024,https://mospi.gov.in/sites/default/files/publication_reports/ASI%202022-23%20Volume%20I-compressed.pdf,"Gujarat textile & apparel factories, employment, output; share of India",2026-11-27
+S3,District boundaries of Gujarat (34 districts incl. Vav-Tharad),Census of India boundaries via udit-001/india-maps-data,2025,https://raw.githubusercontent.com/udit-001/india-maps-data/main/geojson/states/gujarat.geojson,Base map & district aggregation,2026-11-27
+S4,OpenStreetMap road network via OSRM,OpenStreetMap contributors / Project OSRM,2026,https://router.project-osrm.org,Road distances and route geometry,2026-11-27
+S5,Gujarat Textile Policy 2024,Government of Gujarat,2024,https://deshgujarat.com/2024/10/15/gujarat-govt-unveils-new-textile-policy,Policy context (incentives),2026-11-27

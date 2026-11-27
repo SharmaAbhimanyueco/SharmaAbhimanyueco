@@ -1,30 +1,30 @@
-tier,route,km_per_trip,tpd,trips_per_day,trips_per_week,vehicle_km_per_day
-T1 collection,Surat milk-run (8 estates),112.6,176.0,18.0,,2027.0
-T2 trunk,Surat -> RH1 Sachin-Palsana (Surat),17.8,176.0,9.0,,160.0
-T1 collection,Ahmedabad milk-run (6 estates),100.8,130.0,13.0,,1310.0
-T2 trunk,Ahmedabad -> RH2 Changodar-Bavla (Ahmedabad),26.6,130.0,7.0,,186.0
-T2 trunk,Jetpur -> RH4 Shapar-Veraval (Rajkot),61.4,22.0,2.0,,123.0
-T1 collection,Vapi–Valsad milk-run (3 estates),128.5,30.75,4.0,,514.0
-T2 trunk,Vapi–Valsad -> RH1 Sachin-Palsana (Surat),103.7,30.75,2.0,,207.0
-T1 collection,Navsari–Vijalpore–Bardoli milk-run (2 estates),69.0,17.0,2.0,,138.0
-T2 trunk,Navsari–Vijalpore–Bardoli -> RH1 Sachin-Palsana (Surat),20.2,17.0,1.0,,20.0
-T1 collection,Bharuch–Ankleshwar milk-run (3 estates),60.2,30.5,4.0,,241.0
-T2 trunk,Bharuch–Ankleshwar -> RH1 Sachin-Palsana (Surat),78.3,30.5,2.0,,157.0
-T1 collection,Rajkot milk-run (3 estates),68.8,28.0,3.0,,206.0
-T2 trunk,Rajkot -> RH4 Shapar-Veraval (Rajkot),21.7,28.0,2.0,,43.0
-T1 collection,Kutch milk-run (3 estates),136.4,53.5,6.0,,818.0
-T2 trunk,Kutch -> RH3 Anjar-Gandhidham (Kutch),7.0,53.5,3.0,,21.0
-T2 trunk,Bhavnagar -> RH1 Sachin-Palsana (Surat),142.7,7.8,1.0,,143.0
-T1 collection,Kalol–Gandhinagar milk-run (3 estates),53.3,20.25,3.0,,160.0
-T2 trunk,Kalol–Gandhinagar -> RH2 Changodar-Bavla (Ahmedabad),48.7,20.25,2.0,,97.0
-T1 collection,Vadodara–Savli–Halol milk-run (3 estates),120.2,18.5,2.0,,240.0
-T2 trunk,Vadodara–Savli–Halol -> RH2 Changodar-Bavla (Ahmedabad),133.4,18.5,1.0,,133.0
-T1 collection,Mehsana–Kadi milk-run (2 estates),87.4,15.0,2.0,,175.0
-T2 trunk,Mehsana–Kadi -> RH2 Changodar-Bavla (Ahmedabad),57.4,15.0,1.0,,57.0
-T2 trunk,Himmatnagar–Prantij -> RH2 Changodar-Bavla (Ahmedabad),123.4,7.2,1.0,,123.0
-T2 trunk,Kheda–Nadiad–Matar -> RH2 Changodar-Bavla (Ahmedabad),66.1,4.8,1.0,,66.0
-T2 trunk,Surendranagar–Wadhwan -> RH2 Changodar-Bavla (Ahmedabad),106.1,12.0,1.0,,106.0
-T3 residue,RH1 -> UltraTech - Kovaya (Rajula),189.0,39.3,,12.0,378.0
-T3 residue,RH2 -> UltraTech - Kovaya (Rajula),305.0,31.2,,10.0,508.0
-T3 residue,RH3 -> Sanghi Cement - Sanghipuram (Kutch),191.0,8.0,,3.0,96.0
-T3 residue,RH4 -> Ambuja Cement - Kodinar,195.0,7.5,,3.0,98.0
+tier,route,road_km_per_trip,tpd,trips_per_day,vehicle_km_per_day,drive_hours,tonne_km_per_day
+T1 milk-run,Surat: 8 estates,112.2,762.0,77,8636,,
+T2 trunk,Surat → RH1,17.6,762.0,39,1372,0.3,13399.0
+T1 milk-run,Ahmedabad: 6 estates,99.7,53.5,6,598,,
+T2 trunk,Ahmedabad → RH2,25.4,53.5,3,153,0.4,1361.0
+T1 milk-run,Kutch (Anjar): 3 estates,115.4,22.0,3,346,,
+T2 trunk,Kutch (Anjar) → RH3,7.3,22.0,2,29,0.2,161.0
+T1 milk-run,Vapi–Valsad: 3 estates,127.2,12.6,2,254,,
+T2 trunk,Vapi–Valsad → RH1,100.9,12.6,1,202,1.2,1272.0
+T1 milk-run,Bharuch–Ankleshwar: 3 estates,71.2,12.5,2,142,,
+T2 trunk,Bharuch–Ankleshwar → RH1,71.4,12.5,1,143,0.9,892.0
+T1 milk-run,Rajkot: 3 estates,68.6,11.5,2,137,,
+T2 trunk,Rajkot → RH4,17.0,11.5,1,34,0.3,195.0
+T2 trunk,Jetpur → RH4,53.8,9.0,1,108,0.7,484.0
+T1 milk-run,Kalol–Gandhinagar: 3 estates,63.1,8.3,1,63,,
+T2 trunk,Kalol–Gandhinagar → RH2,48.2,8.3,1,96,0.7,400.0
+T1 milk-run,Vadodara–Savli: 3 estates,109.5,7.6,1,109,,
+T2 trunk,Vadodara–Savli → RH2,127.0,7.6,1,254,1.6,965.0
+T1 milk-run,Navsari–Bardoli: 2 estates,72.3,7.0,1,72,,
+T2 trunk,Navsari–Bardoli → RH1,24.4,7.0,1,49,0.3,171.0
+T1 milk-run,Mehsana–Kadi: 2 estates,76.9,6.2,1,77,,
+T2 trunk,Mehsana–Kadi → RH2,58.5,6.2,1,117,0.9,363.0
+T2 trunk,Surendranagar → RH2,107.4,4.9,1,215,1.8,526.0
+T2 trunk,Bhavnagar → RH2,162.4,3.2,1,325,1.9,520.0
+T2 trunk,Himmatnagar → RH2,107.1,3.0,1,214,1.4,321.0
+T2 trunk,Kheda–Nadiad → RH2,69.1,2.0,1,138,0.9,138.0
+T3 residue,RH1 → UltraTech - Kovaya (Rajula),472.2,23.8,2,1889,5.9,11239.0
+T3 residue,RH2 → UltraTech - Kovaya (Rajula),284.8,2.7,1,570,3.6,769.0
+T3 residue,RH3 → Sanghi Cement - Sanghipuram (Kutch),169.9,0.7,1,340,2.6,119.0
+T3 residue,RH4 → UltraTech - Kovaya (Rajula),212.1,0.6,1,424,3.1,127.0
