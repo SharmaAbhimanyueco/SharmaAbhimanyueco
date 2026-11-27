@@ -1,0 +1,16 @@
+hub,cluster,qgis_network_km,osrm_km,difference_pct
+RH1,Surat,14.8,17.6,-15.8
+RH1,Vapi–Valsad,97.3,100.9,-3.6
+RH1,Bharuch–Ankleshwar,69.6,71.4,-2.5
+RH1,Navsari–Bardoli,23.7,24.4,-3.0
+RH2,Ahmedabad,23.7,25.4,-6.5
+RH2,Kalol–Gandhinagar,42.7,48.2,-11.3
+RH2,Vadodara–Savli,121.8,127.0,-4.1
+RH2,Mehsana–Kadi,54.4,58.5,-7.0
+RH2,Surendranagar,105.4,107.4,-1.8
+RH2,Bhavnagar,142.4,162.4,-12.3
+RH2,Himmatnagar,100.7,107.1,-6.0
+RH2,Kheda–Nadiad,64.7,69.1,-6.3
+RH3,Kutch (Anjar),6.3,7.3,-14.0
+RH4,Rajkot,16.8,17.0,-0.9
+RH4,Jetpur,51.6,53.8,-4.0

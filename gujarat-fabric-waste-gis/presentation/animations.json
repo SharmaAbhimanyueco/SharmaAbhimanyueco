@@ -6,7 +6,8 @@
     "trigger": "after",
     "effect": "fade",
     "names": [
-     "cover map"
+     "cover map",
+     "cover caption"
     ]
    },
    {
@@ -212,6 +213,17 @@
      "row5 b",
      "row5 chip",
      "row5 chip text"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "wipe",
+    "names": [
+     "row6 stitch",
+     "row6 a",
+     "row6 b",
+     "row6 chip",
+     "row6 chip text"
     ]
    }
   ]
@@ -777,6 +789,16 @@
      "p3 t",
      "p3 items"
     ]
+   },
+   {
+    "trigger": "click",
+    "effect": "wipe",
+    "names": [
+     "live card",
+     "live dot",
+     "live label",
+     "live body"
+    ]
    }
   ]
  },
@@ -788,6 +810,21 @@
     "effect": "fade",
     "names": [
      "close map"
+    ]
+   },
+   {
+    "trigger": "after",
+    "effect": "fade",
+    "names": [
+     "band0 dot",
+     "band0 label",
+     "band1 dot",
+     "band1 label",
+     "band2 dot",
+     "band2 label",
+     "band3 dot",
+     "band3 label",
+     "live caption"
     ]
    },
    {

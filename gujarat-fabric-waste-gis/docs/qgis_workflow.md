@@ -1,44 +1,46 @@
-# QGIS workflow (replicating `analysis/run_analysis.py`)
+# QGIS workflow
 
-QGIS 3.34 LTR or later. Project CRS: **EPSG:32643 (WGS 84 / UTM 43N)**.
+Everything below is automated in `qgis/build_qgis_project.py` (PyQGIS, QGIS 3.34 LTR). This page lists the same steps
+for anyone who wants to repeat or extend them by hand in the QGIS desktop app.
 
-## 0. Load data
-1. Layer › Add Vector Layer › `data/raw/gujarat_districts.geojson`
-2. Layer › Add Delimited Text Layer › `textile_clusters.csv`, `sub_sites.csv`, `candidate_facilities.csv` (X = lon, Y = lat, EPSG:4326)
-3. Reproject all to EPSG:32643 (Processing › Reproject Layer). Run *Fix Geometries* on districts.
+## Open the finished project
 
-## 1. Waste estimate
-Use `outputs/tables/t1_cluster_ranking.csv` (field `waste_tpd`). Surat = 762 t/day (MoT 2026, official); the other
-clusters share the remaining 163 t/day of the derived Gujarat total (see README › Method).
-Join to sub-sites (Join attributes by field value on `cluster_id`) and compute `site_waste_tpd = share * waste_tpd`.
+1. Install QGIS 3.34 LTR or later.
+2. Open `qgis/Gujarat_Fabric_Waste_GIS.qgz` (paths are relative, so keep the repository folder structure).
+3. Project › Layouts lists the ten map layouts. The layer panel is grouped: **Live data**, **Proposed network**,
+   **QGIS processing outputs**, **Analysis layers**, **OpenStreetMap**, **Context**, **Basemaps (Esri)**.
+4. The **LIVE · PM2.5 now** layer reads `live/air_quality_latest.geojson` from GitHub and reloads every hour while the
+   project is open (Layer Properties › Rendering › Refresh layer at interval).
 
-## 2. Top-8 ranking (sort by waste_tpd) and optional priority index
-Field Calculator using `scale_linear()` for min-max normalisation:
+Project CRS: **EPSG:32643 (WGS 84 / UTM 43N)**. Basemaps are Esri XYZ tiles and need an internet connection.
+
+## Rebuild from scratch
+
+```bash
+QT_QPA_PLATFORM=offscreen python3.12 qgis/build_qgis_project.py              # full run (network analysis ≈ 5 min)
+REUSE_NETWORK=1 QT_QPA_PLATFORM=offscreen python3.12 qgis/build_qgis_project.py   # reuse saved network outputs
 ```
-FWHI = 100*(0.70*scale_linear(sqrt("waste_tpd"), ...min, ...max, 0, 1)
-          + 0.20*hard_share_norm + 0.10*recycling_gap_norm)
-```
-Sort descending; style with Graduated symbology; label `rank`.
 
-## 3. Kernel density
-Processing › Interpolation › **Heatmap (Kernel Density Estimation)** – input `sub_sites`, radius 75 000 m (≈3σ of 25 km), pixel 3000 m, weight `site_waste_tpd`, kernel *Quartic* or *Triweight*. Clip by Gujarat mask.
+## Steps and the Processing algorithms behind them
 
-## 4. Getis-Ord Gi*
-Plugin **Hotspot Analysis** (requires PySAL). Aggregate waste to districts first (*Join attributes by location (summary)*, sum of `waste_tpd`). Run with queen contiguity; classify z at ±1.65 / 1.96 / 2.58.
+| Step | QGIS tool (Processing id) | Settings | Output |
+|---|---|---|---|
+| Road network | `ogr2ogr` from the OSM Gujarat extract | highway = motorway … tertiary; landuse = industrial | `qgis/data/osm_gujarat.gpkg` |
+| State boundary | Dissolve (`native:dissolve`) | all 34 districts | `processing/gujarat_boundary.gpkg` |
+| Density | Heatmap (Kernel Density Estimation) (`qgis:heatmapkerneldensityestimation`) | quartic kernel, radius 20 000 m, pixel 1 000 m, weight `site_waste_tpd` | `processing/kde_raw.tif` |
+| Clip density | Clip raster by mask layer (`gdal:cliprasterbymasklayer`) | mask = boundary (UTM), nodata 0 | `processing/kde_fabric_waste_density.tif` |
+| Buffers | Buffer (`native:buffer`, dissolved) + Clip (`native:clip`) | 10 / 25 / 50 km around rank ≤ 8 | `processing/buffer_*km_top8.gpkg` |
+| Catchments | Service area (from layer) (`native:serviceareafromlayer`) | shortest distance, 25 / 50 km, tolerance 25 m, both directions | `processing/service_area_*km_roads.gpkg` |
+| Trunk routes | Shortest path (point to layer) (`native:shortestpathpointtolayer`) | from each hub to its assigned clusters | `processing/network_shortest_paths.gpkg` |
+| Route check | compare QGIS path cost with OSRM road distance | | `processing/network_validation_qgis_vs_osrm.csv` |
 
-## 5. Buffer & proximity
-- Vector › Geoprocessing › **Buffer** 10 / 25 / 50 km around top-8 (dissolve).
-- *Join attributes by location (summary)* to sum waste inside each ring.
-- Vector › Analysis › **Distance Matrix** clusters → candidate hubs.
+Getis-Ord Gi\*, the p-median facility choice and the OSRM milk-runs come from `analysis/run_analysis.py`
+(`data/processed/*.geojson`). In the desktop app, Gi\* can be repeated with the *Hotspot Analysis* plugin
+(queen contiguity on `districts_gi.geojson`, field `waste_tpd`).
 
-## 6. Location-allocation
-Use the exported `outputs/tables/t4_pmedian_location_allocation.csv`, or the *Location Allocation* / *QNEAT3 OD-matrix* + Field Calculator to evaluate combinations on network distance.
+## Layout design
 
-## 7. Routing
-- Download OSM roads (QuickOSM: `highway` in motorway, trunk, primary, secondary).
-- **QNEAT3** or **ORS Tools** › Shortest Path (point to point / layer to point) for Tier-2 trunks.
-- Tier-1 milk-runs: ORS Tools › *Optimization* (VROOM) with vehicle capacity 10 t.
-- Network Analysis › **Service Area** (from hubs) 30 / 60 / 90 min.
-
-## 8. Layouts
-Project › New Print Layout per map (m01–m07): map, legend, north arrow, scale bar, title, data note. Export at 300 dpi.
+Every layout is A4 landscape with the same parts, so the ten maps read as one series:
+map frame with a WGS 84 graticule (zebra frame, degree labels), kicker, title and subtitle, legend, scale bar (km),
+north arrow, India locator inset with the map extent in gold, CRS note and sources. Fonts: Instrument Serif (titles),
+Atkinson Hyperlegible (labels), IBM Plex Mono (data and notes), installed from `presentation/fonts/`.
