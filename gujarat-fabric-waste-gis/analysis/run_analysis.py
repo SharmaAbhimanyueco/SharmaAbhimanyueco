@@ -341,6 +341,8 @@ for ci, c in gcl_u.iterrows():
 base = pd.DataFrame(base_rows)
 base.to_csv(TABLES / "t9_baseline_to_panipat.csv", index=False)
 gbase = gpd.GeoDataFrame(base_geoms, crs=4326)
+if not SLIDE:
+    gbase.merge(base, left_on="label", right_on="cluster").drop(columns="label").to_file(PROC / "baseline_routes_panipat.geojson", driver="GeoJSON")
 
 prop_tkm = rt.tonne_km_per_day.sum()
 base_tkm = base.tonne_km_per_day.sum()

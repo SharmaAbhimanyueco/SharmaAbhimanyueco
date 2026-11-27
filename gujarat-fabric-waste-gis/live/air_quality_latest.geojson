@@ -1,0 +1,540 @@
+{
+ "type": "FeatureCollection",
+ "name": "air_quality_latest",
+ "fetched_utc": "2026-11-27T14:41:12+00:00",
+ "observed_local": "2026-11-27T19:30",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.83,
+     21.17
+    ]
+   },
+   "properties": {
+    "id": "C01",
+    "name": "Surat",
+    "kind": "Textile cluster",
+    "rank": 1,
+    "waste_tpd": 762.0,
+    "pm2_5": 63.6,
+    "pm10": 65.2,
+    "us_aqi": 154,
+    "nitrogen_dioxide": 58.7,
+    "carbon_monoxide": 355.0,
+    "naqi_pm25_band": "Moderately polluted",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 21.200005,
+    "grid_lon": 72.8,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.6,
+     22.99
+    ]
+   },
+   "properties": {
+    "id": "C02",
+    "name": "Ahmedabad",
+    "kind": "Textile cluster",
+    "rank": 2,
+    "waste_tpd": 53.5,
+    "pm2_5": 49.9,
+    "pm10": 51.3,
+    "us_aqi": 115,
+    "nitrogen_dioxide": 33.0,
+    "carbon_monoxide": 491.0,
+    "naqi_pm25_band": "Satisfactory",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 23.0,
+    "grid_lon": 72.600006,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     70.03,
+     23.115
+    ]
+   },
+   "properties": {
+    "id": "C03",
+    "name": "Kutch (Anjar)",
+    "kind": "Textile cluster",
+    "rank": 3,
+    "waste_tpd": 22.0,
+    "pm2_5": 20.7,
+    "pm10": 21.4,
+    "us_aqi": 96,
+    "nitrogen_dioxide": 13.1,
+    "carbon_monoxide": 289.0,
+    "naqi_pm25_band": "Good",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 23.099998,
+    "grid_lon": 70.0,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.91,
+     20.37
+    ]
+   },
+   "properties": {
+    "id": "C04",
+    "name": "Vapi–Valsad",
+    "kind": "Textile cluster",
+    "rank": 4,
+    "waste_tpd": 12.6,
+    "pm2_5": 53.2,
+    "pm10": 55.5,
+    "us_aqi": 151,
+    "nitrogen_dioxide": 22.5,
+    "carbon_monoxide": 545.0,
+    "naqi_pm25_band": "Satisfactory",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 20.400002,
+    "grid_lon": 72.90001,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.0,
+     21.63
+    ]
+   },
+   "properties": {
+    "id": "C05",
+    "name": "Bharuch–Ankleshwar",
+    "kind": "Textile cluster",
+    "rank": 5,
+    "waste_tpd": 12.5,
+    "pm2_5": 44.4,
+    "pm10": 45.9,
+    "us_aqi": 135,
+    "nitrogen_dioxide": 24.9,
+    "carbon_monoxide": 355.0,
+    "naqi_pm25_band": "Satisfactory",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 21.599998,
+    "grid_lon": 73.0,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     70.8,
+     22.3
+    ]
+   },
+   "properties": {
+    "id": "C06",
+    "name": "Rajkot",
+    "kind": "Textile cluster",
+    "rank": 6,
+    "waste_tpd": 11.5,
+    "pm2_5": 29.5,
+    "pm10": 30.5,
+    "us_aqi": 114,
+    "nitrogen_dioxide": 10.1,
+    "carbon_monoxide": 296.0,
+    "naqi_pm25_band": "Good",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 22.300003,
+    "grid_lon": 70.8,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     70.62,
+     21.755
+    ]
+   },
+   "properties": {
+    "id": "C07",
+    "name": "Jetpur",
+    "kind": "Textile cluster",
+    "rank": 7,
+    "waste_tpd": 9.0,
+    "pm2_5": 28.3,
+    "pm10": 29.3,
+    "us_aqi": 115,
+    "nitrogen_dioxide": 12.0,
+    "carbon_monoxide": 264.0,
+    "naqi_pm25_band": "Good",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 21.800003,
+    "grid_lon": 70.600006,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.5,
+     23.24
+    ]
+   },
+   "properties": {
+    "id": "C08",
+    "name": "Kalol–Gandhinagar",
+    "kind": "Textile cluster",
+    "rank": 8,
+    "waste_tpd": 8.3,
+    "pm2_5": 47.8,
+    "pm10": 49.4,
+    "us_aqi": 146,
+    "nitrogen_dioxide": 30.8,
+    "carbon_monoxide": 823.0,
+    "naqi_pm25_band": "Satisfactory",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 23.200005,
+    "grid_lon": 72.5,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.18,
+     22.31
+    ]
+   },
+   "properties": {
+    "id": "C09",
+    "name": "Vadodara–Savli",
+    "kind": "Textile cluster",
+    "rank": 9,
+    "waste_tpd": 7.6,
+    "pm2_5": 65.4,
+    "pm10": 66.8,
+    "us_aqi": 115,
+    "nitrogen_dioxide": 75.9,
+    "carbon_monoxide": 731.0,
+    "naqi_pm25_band": "Moderately polluted",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 22.300003,
+    "grid_lon": 73.2,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.93,
+     20.95
+    ]
+   },
+   "properties": {
+    "id": "C10",
+    "name": "Navsari–Bardoli",
+    "kind": "Textile cluster",
+    "rank": 10,
+    "waste_tpd": 7.0,
+    "pm2_5": 54.2,
+    "pm10": 56.3,
+    "us_aqi": 153,
+    "nitrogen_dioxide": 29.4,
+    "carbon_monoxide": 478.0,
+    "naqi_pm25_band": "Satisfactory",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 21.0,
+    "grid_lon": 72.90001,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.33,
+     23.3
+    ]
+   },
+   "properties": {
+    "id": "C11",
+    "name": "Mehsana–Kadi",
+    "kind": "Textile cluster",
+    "rank": 11,
+    "waste_tpd": 6.2,
+    "pm2_5": 47.8,
+    "pm10": 49.4,
+    "us_aqi": 146,
+    "nitrogen_dioxide": 30.8,
+    "carbon_monoxide": 361.0,
+    "naqi_pm25_band": "Satisfactory",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 23.300003,
+    "grid_lon": 72.3,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     71.65,
+     22.73
+    ]
+   },
+   "properties": {
+    "id": "C12",
+    "name": "Surendranagar",
+    "kind": "Textile cluster",
+    "rank": 12,
+    "waste_tpd": 4.9,
+    "pm2_5": 37.4,
+    "pm10": 39.1,
+    "us_aqi": 111,
+    "nitrogen_dioxide": 10.4,
+    "carbon_monoxide": 312.0,
+    "naqi_pm25_band": "Satisfactory",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 22.700005,
+    "grid_lon": 71.7,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.15,
+     21.76
+    ]
+   },
+   "properties": {
+    "id": "C13",
+    "name": "Bhavnagar",
+    "kind": "Textile cluster",
+    "rank": 13,
+    "waste_tpd": 3.2,
+    "pm2_5": 39.6,
+    "pm10": 41.0,
+    "us_aqi": 100,
+    "nitrogen_dioxide": 17.2,
+    "carbon_monoxide": 306.0,
+    "naqi_pm25_band": "Satisfactory",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 21.800003,
+    "grid_lon": 72.2,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.97,
+     23.6
+    ]
+   },
+   "properties": {
+    "id": "C14",
+    "name": "Himmatnagar",
+    "kind": "Textile cluster",
+    "rank": 14,
+    "waste_tpd": 3.0,
+    "pm2_5": 46.2,
+    "pm10": 47.5,
+    "us_aqi": 121,
+    "nitrogen_dioxide": 18.7,
+    "carbon_monoxide": 421.0,
+    "naqi_pm25_band": "Satisfactory",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 23.599998,
+    "grid_lon": 73.0,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.86,
+     22.7
+    ]
+   },
+   "properties": {
+    "id": "C15",
+    "name": "Kheda–Nadiad",
+    "kind": "Textile cluster",
+    "rank": 15,
+    "waste_tpd": 2.0,
+    "pm2_5": 49.9,
+    "pm10": 51.3,
+    "us_aqi": 115,
+    "nitrogen_dioxide": 33.0,
+    "carbon_monoxide": 395.0,
+    "naqi_pm25_band": "Satisfactory",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 22.700005,
+    "grid_lon": 72.90001,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.93,
+     21.09
+    ]
+   },
+   "properties": {
+    "id": "RH1",
+    "name": "Sachin-Palsana (Surat)",
+    "kind": "Recycling hub",
+    "rank": null,
+    "waste_tpd": 794.1,
+    "pm2_5": 63.6,
+    "pm10": 65.2,
+    "us_aqi": 154,
+    "nitrogen_dioxide": 58.7,
+    "carbon_monoxide": 402.0,
+    "naqi_pm25_band": "Moderately polluted",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 21.099998,
+    "grid_lon": 72.90001,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.42,
+     22.91
+    ]
+   },
+   "properties": {
+    "id": "RH2",
+    "name": "Changodar-Bavla (Ahmedabad)",
+    "kind": "Recycling hub",
+    "rank": null,
+    "waste_tpd": 88.7,
+    "pm2_5": 50.8,
+    "pm10": 52.3,
+    "us_aqi": 124,
+    "nitrogen_dioxide": 34.5,
+    "carbon_monoxide": 499.0,
+    "naqi_pm25_band": "Satisfactory",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 22.900002,
+    "grid_lon": 72.40001,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     70.08,
+     23.1
+    ]
+   },
+   "properties": {
+    "id": "RH3",
+    "name": "Anjar-Gandhidham (Kutch)",
+    "kind": "Recycling hub",
+    "rank": null,
+    "waste_tpd": 22.0,
+    "pm2_5": 20.7,
+    "pm10": 21.4,
+    "us_aqi": 96,
+    "nitrogen_dioxide": 13.1,
+    "carbon_monoxide": 409.0,
+    "naqi_pm25_band": "Good",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 23.099998,
+    "grid_lon": 70.100006,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     70.79,
+     22.15
+    ]
+   },
+   "properties": {
+    "id": "RH4",
+    "name": "Shapar-Veraval (Rajkot)",
+    "kind": "Recycling hub",
+    "rank": null,
+    "waste_tpd": 20.5,
+    "pm2_5": 31.2,
+    "pm10": 32.2,
+    "us_aqi": 93,
+    "nitrogen_dioxide": 15.1,
+    "carbon_monoxide": 300.0,
+    "naqi_pm25_band": "Satisfactory",
+    "observed_local": "2026-11-27T19:30",
+    "fetched_utc": "2026-11-27T14:41:12+00:00",
+    "grid_lat": 22.200005,
+    "grid_lon": 70.8,
+    "source": "CAMS global atmospheric composition forecast via Open-Meteo (model, not a ground station)"
+   }
+  }
+ ]
+}

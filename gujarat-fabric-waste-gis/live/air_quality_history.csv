@@ -1,0 +1,20 @@
+fetched_utc,observed_local,id,name,kind,pm2_5,pm10,us_aqi,naqi_pm25_band
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,C01,Surat,Textile cluster,63.6,65.2,154,Moderately polluted
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,C02,Ahmedabad,Textile cluster,49.9,51.3,115,Satisfactory
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,C03,Kutch (Anjar),Textile cluster,20.7,21.4,96,Good
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,C04,Vapi–Valsad,Textile cluster,53.2,55.5,151,Satisfactory
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,C05,Bharuch–Ankleshwar,Textile cluster,44.4,45.9,135,Satisfactory
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,C06,Rajkot,Textile cluster,29.5,30.5,114,Good
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,C07,Jetpur,Textile cluster,28.3,29.3,115,Good
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,C08,Kalol–Gandhinagar,Textile cluster,47.8,49.4,146,Satisfactory
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,C09,Vadodara–Savli,Textile cluster,65.4,66.8,115,Moderately polluted
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,C10,Navsari–Bardoli,Textile cluster,54.2,56.3,153,Satisfactory
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,C11,Mehsana–Kadi,Textile cluster,47.8,49.4,146,Satisfactory
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,C12,Surendranagar,Textile cluster,37.4,39.1,111,Satisfactory
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,C13,Bhavnagar,Textile cluster,39.6,41.0,100,Satisfactory
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,C14,Himmatnagar,Textile cluster,46.2,47.5,121,Satisfactory
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,C15,Kheda–Nadiad,Textile cluster,49.9,51.3,115,Satisfactory
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,RH1,Sachin-Palsana (Surat),Recycling hub,63.6,65.2,154,Moderately polluted
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,RH2,Changodar-Bavla (Ahmedabad),Recycling hub,50.8,52.3,124,Satisfactory
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,RH3,Anjar-Gandhidham (Kutch),Recycling hub,20.7,21.4,96,Good
+2026-11-27T14:41:12+00:00,2026-11-27T19:30,RH4,Shapar-Veraval (Rajkot),Recycling hub,31.2,32.2,93,Satisfactory
