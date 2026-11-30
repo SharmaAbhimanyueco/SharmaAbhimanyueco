@@ -1,0 +1,13 @@
+service_display_name,name,quantity,region,service_id,sku,"total_price, USD",notes
+Managed MySQL HA - Cloud SQL Enterpr (Cloud SQL),Cloud SQL for MySQL: Regional - vCPU in Mumbai,5840.0,asia-south1,9662-B51E-5089,C6EC-0069-3076,578.744,
+Managed MySQL HA - Cloud SQL Enterpr (Cloud SQL),Cloud SQL for MySQL: Regional - RAM in Mumbai,23360.0,asia-south1,9662-B51E-5089,CF65-6199-3E00,392.448,
+Managed MySQL HA - Cloud SQL Enterpr (Cloud SQL),Cloud SQL for MySQL: Regional - Standard storage in Mumbai,747520.0,asia-south1,9662-B51E-5089,4029-EDEA-4294,417.792,
+Managed MySQL HA - Cloud SQL Enterpr (Cloud SQL),Cloud SQL: Backups in Mumbai,747520.0,asia-south1,9662-B51E-5089,D737-A9D2-80AB,98.304,
+,,,,,,,
+,,,,,Total Price:,1487.288,
+,,,,,,,
+"Prices are in US dollars, effective date is 2026-11-30T10:13:35.058Z",,,,,,,
+,,,,,,,
+The estimated fees provided by Google Cloud Pricing Calculator are for discussion purposes only and are not binding on either you or Google. Your actual fees may be higher or lower than the estimate.,,,,,,,
+,,,,,,,
+Url to the estimate:,https://cloud.google.com/calculator?dl=CjhDaVF5TjJJMk5EUmhOeTA1T0daakxUUTBPV1l0T0RGbE15MHpOR0l3Wm1VNVpXTmlaVE1RQVE9PRokNURBRjM0NUMtQTkxNC00MDFELTg2Q0MtMTY0QzYzMzNEMThD,,,,,,
