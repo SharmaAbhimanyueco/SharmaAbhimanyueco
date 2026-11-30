@@ -148,3 +148,33 @@ Google Cloud's two estimates were built in the Google Cloud Pricing Calculator a
 | | Cloud Storage | Region Mumbai; Standard; 1,024 GiB | 23.55 |
 | | **Total** | | **958.19** |
 | Google managed | Cloud SQL | MySQL; Mumbai; Enterprise; custom 8 vCPU / 32 GiB; HA on; SSD 1,024 GiB; backup 1,024 GiB; no CUD | **1,487.29** |
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# Appendix B: Evidence Screenshots
+
+![](fig1.png){width=14cm}
+
+**Figure 1. Google Cloud Pricing Calculator, managed option: Cloud SQL for MySQL, Enterprise edition, HA, Mumbai (asia-south1), custom 8 vCPU / 32 GiB, 1,024 GiB SSD, 1,024 GiB backups — US$1,487.29 per month.**
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+![](fig2.png){width=16cm}
+
+**Figure 2. Google Cloud Pricing Calculator, self-managed option: Compute Engine 2 × n2-standard-8, 2 × 1 TiB balanced persistent disk and 1 TiB Cloud Storage, Mumbai — US$958.19 per month.**
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+![](fig3.png){width=17cm}
+
+**Figure 3. AWS Price List API, Asia Pacific (Mumbai): the On-Demand unit prices used for EC2, EBS, S3, data transfer and RDS for MySQL.**
+
+![](fig4.png){width=17cm}
+
+**Figure 4. Azure Retail Prices API, Central India: the pay-as-you-go unit prices used for Virtual Machines, Managed Disks, Blob Storage and Azure Database for MySQL – Flexible Server.**
