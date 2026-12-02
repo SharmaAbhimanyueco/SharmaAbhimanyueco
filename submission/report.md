@@ -3,7 +3,7 @@ title: "Self-Managed vs Managed MySQL: Cloud Cost Comparison"
 subtitle: "AWS vs Microsoft Azure vs Google Cloud — Cloud Computing CIA 3"
 ---
 
-**Name:** Abhimanyu Sharma  **Register No.:** ____________  **Date:** 30 November 2026
+**Name:** Abhimanyu Sharma  **Register No.:** 24112309  **Date:** 30 November 2026
 
 **Summary.** On cost alone, the managed service is not worth its premium: even with 20 admin hours (₹20,000) a month counted, self-managing stays US$314–657 a month cheaper on every cloud. I still recommend **Google Cloud SQL for MySQL with high availability** at US$1,487.29 a month (₹1.38 lakh): it is the cheapest managed option, and its smaller premium buys automated failover, backups and patching.
 
