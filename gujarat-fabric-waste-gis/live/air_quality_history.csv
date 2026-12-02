@@ -930,3 +930,22 @@ fetched_utc,observed_local,id,name,kind,pm2_5,pm10,us_aqi,naqi_pm25_band
 2026-12-02T03:19:49+00:00,2026-12-02T08:30,RH2,Changodar-Bavla (Ahmedabad),Recycling hub,61.0,61.7,148,Moderately polluted
 2026-12-02T03:19:49+00:00,2026-12-02T08:30,RH3,Anjar-Gandhidham (Kutch),Recycling hub,29.7,30.0,81,Good
 2026-12-02T03:19:49+00:00,2026-12-02T08:30,RH4,Shapar-Veraval (Rajkot),Recycling hub,54.1,55.1,96,Satisfactory
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,C01,Surat,Textile cluster,62.6,63.3,154,Moderately polluted
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,C02,Ahmedabad,Textile cluster,60.1,60.8,147,Moderately polluted
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,C03,Kutch (Anjar),Textile cluster,29.2,29.6,82,Good
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,C04,Vapi–Valsad,Textile cluster,39.2,39.9,146,Satisfactory
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,C05,Bharuch–Ankleshwar,Textile cluster,43.9,44.6,128,Satisfactory
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,C06,Rajkot,Textile cluster,54.2,54.9,100,Satisfactory
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,C07,Jetpur,Textile cluster,54.0,54.8,100,Satisfactory
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,C08,Kalol–Gandhinagar,Textile cluster,68.0,68.9,153,Moderately polluted
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,C09,Vadodara–Savli,Textile cluster,52.6,53.6,139,Satisfactory
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,C10,Navsari–Bardoli,Textile cluster,41.3,41.9,147,Satisfactory
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,C11,Mehsana–Kadi,Textile cluster,68.0,68.9,153,Moderately polluted
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,C12,Surendranagar,Textile cluster,62.4,63.1,134,Moderately polluted
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,C13,Bhavnagar,Textile cluster,54.6,55.5,127,Satisfactory
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,C14,Himmatnagar,Textile cluster,70.3,71.2,157,Moderately polluted
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,C15,Kheda–Nadiad,Textile cluster,60.1,60.8,147,Moderately polluted
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,RH1,Sachin-Palsana (Surat),Recycling hub,62.6,63.3,154,Moderately polluted
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,RH2,Changodar-Bavla (Ahmedabad),Recycling hub,61.5,62.4,150,Moderately polluted
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,RH3,Anjar-Gandhidham (Kutch),Recycling hub,29.2,29.6,82,Good
+2026-12-02T04:19:39+00:00,2026-12-02T09:30,RH4,Shapar-Veraval (Rajkot),Recycling hub,55.4,56.2,98,Satisfactory
