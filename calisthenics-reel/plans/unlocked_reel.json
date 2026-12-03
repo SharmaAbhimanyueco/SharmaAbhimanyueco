@@ -1,0 +1,42 @@
+{
+  "name": "inverted_hang_unlocked",
+  "fps": 30,
+  "grade": "moody",
+  "music": {"synth": true, "bpm": 140, "intro_bars": 3},
+  "sfx_volume": 0.55,
+  "segments": [
+    {"clip": "raw/VID_20261203_081619844.mp4", "in": 49.0, "beats": 4, "zoom": [1.4, 1.55], "impact": 0.45,
+     "text": [{"text": "{\\fs150}~155 KG~ → *78 KG*", "style": "hook", "anim": "pop", "dur": 1.71, "pos": [540, 330]},
+              {"text": "AND I JUST *UNLOCKED THIS*", "style": "hook2", "anim": "pop", "at": 0.3, "dur": 1.41,
+               "pos": [540, 515]}]},
+
+    {"clip": "raw/VID_20261203_081202216.mp4", "in": 32.8, "beats": 4, "bw": true, "zoom": [1.08, 1.0],
+     "glitch": true, "whoosh": 0.6,
+     "text": [{"text": "AT *155 KG*\nI COULDN'T\nEVEN HANG.", "style": "hook", "anim": "pop", "dur": 1.71}]},
+
+    {"clip": "raw/VID_20261203_081250972.mp4", "in": 22.4, "beats": 4, "speed": 2.0, "bw": true,
+     "zoom": [1.25, 1.35], "gamma": 0.72,
+     "text": [{"text": "IT TOOK\n*PRACTICE…*", "style": "hook", "anim": "pop", "dur": 1.71}]},
+
+    {"clip": "raw/VID_20261203_081250972.mp4", "in": 27.2, "beats": 4, "zoom": [1.35, 1.65], "gamma": 0.72,
+     "speed": [[0, 3.0], [0.42, 3.0], [0.5, 0.45], [0.85, 0.45], [1, 1.0]],
+     "impact": true, "flash": true, "punch": 0.1, "riser": 1.5,
+     "text": [{"text": "BUT I FINALLY\n*DID IT.*", "style": "hook", "anim": "pop", "at": 0.05, "dur": 1.66}]},
+
+    {"clip": "raw/VID_20261203_081619844.mp4", "in": 27.5, "out": 35.0, "beats": 8, "zoom": [1.4, 1.6],
+     "speed": [[0, 3.0], [0.55, 3.0], [0.65, 1.0], [1, 1.0]],
+     "whip_in": true, "whoosh": true, "beat_pulse": 0.02,
+     "sfx": [{"kind": "unlock", "at": 0.12, "gain": 0.75}],
+     "text": [{"text": "SKILL UNLOCKED", "style": "box", "at": 0.1, "dur": 2.7, "pos": [540, 320]},
+              {"text": "*INVERTED HANG*", "style": "hook", "at": 0.25, "dur": 2.55, "pos": [540, 430]}]},
+
+    {"clip": "raw/VID_20261203_081250972.mp4", "in": 32.1, "beats": 4, "speed": 0.5, "zoom": [1.6, 1.75],
+     "gamma": 0.72, "glitch": true, "whoosh": 0.5,
+     "text": [{"text": "*WORTH IT.*", "style": "hook", "at": 0.1, "dur": 1.6}]},
+
+    {"clip": "raw/VID_20261203_081202216.mp4", "in": 29.2, "beats": 8, "zoom": [1.0, 1.08], "flash": true, "impact": 0.6,
+     "text": [{"text": "IF I CAN,\nSO CAN *YOU.*", "style": "hook", "anim": "pop", "at": 0.0},
+              {"text": "WHAT SHOULD I\nUNLOCK NEXT?", "style": "box", "anim": "fade", "at": 1.4, "pos": [540, 1180]}]}
+  ],
+  "cover_t": 0.7
+}

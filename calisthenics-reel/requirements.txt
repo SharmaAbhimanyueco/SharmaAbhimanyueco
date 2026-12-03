@@ -1,0 +1,6 @@
+# all free / open source
+mediapipe>=0.10        # Apache-2.0  pose landmarks
+opencv-python-headless # Apache-2.0  frames, optical flow, compositing
+librosa                # ISC         beat + drop detection
+scipy                  # BSD         signal processing, SFX synthesis
+numpy                  # BSD

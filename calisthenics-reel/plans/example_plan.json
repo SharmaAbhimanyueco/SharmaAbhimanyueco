@@ -1,0 +1,27 @@
+{
+  "name": "example_reel",
+  "fps": 30,
+  "grade": "moody",
+  "music": {"synth": true, "bpm": 140, "intro_bars": 1},
+  "sfx_volume": 0.55,
+  "segments": [
+    {"clip": "raw/clip_best_skill.mov", "in": 2.0, "beats": 4, "bw": true, "zoom": [1.0, 1.12],
+     "text": [{"text": "NO GYM.\nNO *EXCUSES.*", "style": "hook", "anim": "words", "dur": 1.6}]},
+
+    {"clip": "raw/clip_pullups.mov", "in": 1.0, "beats": 4, "impact": true, "flash": true, "punch": 0.12,
+     "speed": [[0, 1.3], [0.35, 1.3], [0.45, 0.35], [0.75, 0.35], [0.85, 1.6]],
+     "counter": {"suffix": ""}, "rep_pulse": 0.05,
+     "text": [{"text": "*MUSCLE-UPS*", "style": "label"}]},
+
+    {"clip": "raw/clip_handstand.mov", "in": 0.5, "beats": 2, "whip_in": true, "whoosh": true, "beat_pulse": 0.04},
+
+    {"clip": "raw/clip_handstand.mov", "in": 3.0, "beats": 2, "glitch": true, "zoom": "auto"},
+
+    {"clip": "raw/clip_planche.mov", "in": 1.5, "beats": 4, "crop": "auto", "whoosh": true,
+     "timer": {"from": 2.0, "to": 4.5}, "text": [{"text": "*PLANCHE* HOLD", "style": "label"}]},
+
+    {"clip": "raw/clip_best_skill.mov", "in": 5.0, "beats": 4, "speed": 0.5, "zoom": [1.0, 1.2], "shake": [0.0],
+     "text": [{"text": "FOLLOW FOR DAY 2", "style": "box", "at": 0.4, "anim": "fade"}]}
+  ],
+  "cover_t": 0.8
+}
