@@ -1538,3 +1538,22 @@ fetched_utc,observed_local,id,name,kind,pm2_5,pm10,us_aqi,naqi_pm25_band
 2026-12-03T11:20:21+00:00,2026-12-03T16:30,RH2,Changodar-Bavla (Ahmedabad),Recycling hub,38.6,39.2,147,Satisfactory
 2026-12-03T11:20:21+00:00,2026-12-03T16:30,RH3,Anjar-Gandhidham (Kutch),Recycling hub,49.7,50.5,112,Satisfactory
 2026-12-03T11:20:21+00:00,2026-12-03T16:30,RH4,Shapar-Veraval (Rajkot),Recycling hub,28.8,29.2,132,Good
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,C01,Surat,Textile cluster,45.8,46.2,126,Satisfactory
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,C02,Ahmedabad,Textile cluster,38.8,39.2,139,Satisfactory
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,C03,Kutch (Anjar),Textile cluster,49.6,50.4,112,Satisfactory
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,C04,Vapi–Valsad,Textile cluster,25.7,26.6,127,Good
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,C05,Bharuch–Ankleshwar,Textile cluster,22.6,23.1,112,Good
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,C06,Rajkot,Textile cluster,36.2,36.6,131,Satisfactory
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,C07,Jetpur,Textile cluster,33.3,33.6,130,Satisfactory
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,C08,Kalol–Gandhinagar,Textile cluster,46.9,47.5,149,Satisfactory
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,C09,Vadodara–Savli,Textile cluster,31.7,32.2,131,Satisfactory
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,C10,Navsari–Bardoli,Textile cluster,32.0,33.1,126,Satisfactory
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,C11,Mehsana–Kadi,Textile cluster,46.9,47.5,149,Satisfactory
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,C12,Surendranagar,Textile cluster,36.8,37.3,149,Satisfactory
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,C13,Bhavnagar,Textile cluster,33.3,33.6,135,Satisfactory
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,C14,Himmatnagar,Textile cluster,45.1,45.9,147,Satisfactory
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,C15,Kheda–Nadiad,Textile cluster,38.8,39.2,139,Satisfactory
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,RH1,Sachin-Palsana (Surat),Recycling hub,45.8,46.2,126,Satisfactory
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,RH2,Changodar-Bavla (Ahmedabad),Recycling hub,41.9,42.5,146,Satisfactory
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,RH3,Anjar-Gandhidham (Kutch),Recycling hub,49.6,50.4,112,Satisfactory
+2026-12-03T12:20:08+00:00,2026-12-03T17:30,RH4,Shapar-Veraval (Rajkot),Recycling hub,33.3,33.6,130,Satisfactory
