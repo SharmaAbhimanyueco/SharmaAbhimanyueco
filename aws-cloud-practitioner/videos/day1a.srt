@@ -1,0 +1,352 @@
+1
+00:00:00,250 --> 00:00:01,587
+Welcome to day one.
+
+2
+00:00:01,587 --> 00:00:13,199
+Cloud concepts make up twenty-four percent of the exam, and this first video covers the very foundation: what the cloud is, and the six advantages AWS loves to test.
+
+3
+00:00:13,983 --> 00:00:16,155
+Before we start, a quick question.
+
+4
+00:00:16,155 --> 00:00:22,478
+A company buys servers for its once-a-year holiday rush, and they sit idle the other eleven months.
+
+5
+00:00:22,478 --> 00:00:24,586
+Which cloud advantage fixes that?
+
+6
+00:00:30,383 --> 00:00:32,347
+It's B, stop guessing capacity.
+
+7
+00:00:32,347 --> 00:00:34,437
+Keep that in mind; we'll see why.
+
+8
+00:00:35,250 --> 00:00:36,978
+Four terms to lock in today.
+
+9
+00:00:37,783 --> 00:00:44,226
+Cloud computing is the on-demand delivery of IT resources over the internet, with pay-as-you-go pricing.
+
+10
+00:00:45,017 --> 00:00:48,451
+Hybrid means the cloud and your own data center, connected.
+
+11
+00:00:49,250 --> 00:00:53,051
+I-a-a-S, P-a-a-S and S-a-a-S describe who manages what.
+
+12
+00:00:53,051 --> 00:00:54,157
+We'll use pizza.
+
+13
+00:00:54,950 --> 00:00:57,361
+And the six advantages of cloud computing.
+
+14
+00:00:58,150 --> 00:00:59,432
+Think of electricity.
+
+15
+00:00:59,432 --> 00:01:03,584
+You don't build a power plant; you plug in and pay for what you use.
+
+16
+00:01:03,584 --> 00:01:07,003
+Cloud is the same, for computers, storage and databases.
+
+17
+00:01:07,817 --> 00:01:09,587
+There are three deployment models.
+
+18
+00:01:10,383 --> 00:01:15,333
+Cloud-native: everything runs in the cloud, like a startup fully on AWS.
+
+19
+00:01:16,117 --> 00:01:19,445
+On-premises, or private cloud: your own data center.
+
+20
+00:01:19,445 --> 00:01:21,365
+Think of a bank's own servers.
+
+21
+00:01:22,150 --> 00:01:25,406
+Hybrid: cloud and on-premises connected.
+
+22
+00:01:25,406 --> 00:01:29,721
+A legacy app stays on-prem while new apps run on AWS.
+
+23
+00:01:29,721 --> 00:01:34,523
+Exam tip: some workloads on-premises plus AWS means hybrid.
+
+24
+00:01:35,317 --> 00:01:36,874
+Three ways to get a pizza.
+
+25
+00:01:37,683 --> 00:01:41,306
+I-a-a-S is buying ingredients and cooking at home.
+
+26
+00:01:41,306 --> 00:01:44,711
+You manage the operating system, apps and data.
+
+27
+00:01:44,711 --> 00:01:45,001
+EC2.
+
+28
+00:01:45,817 --> 00:01:49,451
+P-a-a-S, platform as a service, is take-and-bake.
+
+29
+00:01:49,451 --> 00:01:51,972
+You manage only your app and data.
+
+30
+00:01:51,972 --> 00:01:53,901
+Elastic Beanstalk and RDS.
+
+31
+00:01:53,901 --> 00:01:58,425
+Exam tip: no servers to patch, just app and data, means PaaS.
+
+32
+00:01:59,217 --> 00:02:01,542
+S-a-a-S is eating at the restaurant.
+
+33
+00:02:01,542 --> 00:02:02,770
+You manage nothing.
+
+34
+00:02:02,770 --> 00:02:03,803
+Amazon WorkMail.
+
+35
+00:02:04,617 --> 00:02:10,796
+A company wants full control of the operating system on its servers, but no physical hardware to buy.
+
+36
+00:02:10,796 --> 00:02:12,019
+Which service model?
+
+37
+00:02:18,817 --> 00:02:19,815
+IaaS, like EC2.
+
+38
+00:02:19,815 --> 00:02:23,809
+You manage the operating system, so you are cooking at home.
+
+39
+00:02:24,617 --> 00:02:28,148
+Number one: trade fixed expense for variable expense.
+
+40
+00:02:28,148 --> 00:02:33,011
+Capital expense becomes operating expense; you pay only for what you use.
+
+41
+00:02:33,011 --> 00:02:36,009
+The trigger phrase is no up-front investment.
+
+42
+00:02:36,817 --> 00:02:39,687
+Number two: massive economies of scale.
+
+43
+00:02:39,687 --> 00:02:44,838
+AWS buys in huge volume, so prices are lower, and they drop over time.
+
+44
+00:02:45,650 --> 00:02:48,141
+Number three: stop guessing capacity.
+
+45
+00:02:48,141 --> 00:02:49,959
+Scale up or down as needed.
+
+46
+00:02:49,959 --> 00:02:51,709
+That holiday-rush company?
+
+47
+00:02:51,709 --> 00:02:52,989
+This is its answer.
+
+48
+00:02:53,783 --> 00:02:55,767
+Number four: speed and agility.
+
+49
+00:02:55,767 --> 00:02:59,415
+New resources in minutes, not weeks, so failing is cheap.
+
+50
+00:03:00,217 --> 00:03:03,583
+Number five: stop spending money running data centers.
+
+51
+00:03:03,583 --> 00:03:05,017
+Focus on your business.
+
+52
+00:03:05,817 --> 00:03:07,847
+Number six: go global in minutes.
+
+53
+00:03:07,847 --> 00:03:09,507
+Many Regions, a few clicks.
+
+54
+00:03:10,317 --> 00:03:11,172
+Here is a hook.
+
+55
+00:03:11,172 --> 00:03:13,453
+Very Eager Seals Swim Straight Globally.
+
+56
+00:03:14,250 --> 00:03:15,871
+V, variable expense.
+
+57
+00:03:16,683 --> 00:03:18,241
+E, economies of scale.
+
+58
+00:03:19,050 --> 00:03:20,949
+S, stop guessing capacity.
+
+59
+00:03:21,750 --> 00:03:23,350
+S, speed and agility.
+
+60
+00:03:24,150 --> 00:03:26,113
+S, stop running data centers.
+
+61
+00:03:26,917 --> 00:03:28,218
+G, go global.
+
+62
+00:03:29,017 --> 00:03:32,686
+Say it out loud with me: Very Eager Seals Swim Straight Globally.
+
+63
+00:03:36,483 --> 00:03:37,251
+Exam style.
+
+64
+00:03:37,251 --> 00:03:46,457
+After moving to AWS, a company's hardware purchases vanish from the budget, replaced by monthly bills that rise and fall with usage.
+
+65
+00:03:46,457 --> 00:03:48,131
+Which advantage is that?
+
+66
+00:03:54,917 --> 00:03:58,009
+A, trade fixed expense for variable expense.
+
+67
+00:03:58,009 --> 00:04:00,890
+Capital expense became operating expense.
+
+68
+00:04:01,683 --> 00:04:03,561
+Six more words the exam loves.
+
+69
+00:04:04,350 --> 00:04:09,406
+Elasticity: scale out and back in automatically with demand, like Auto Scaling.
+
+70
+00:04:10,217 --> 00:04:12,122
+Scalability: handling growth.
+
+71
+00:04:12,122 --> 00:04:15,934
+Vertical is a bigger machine; horizontal is more machines.
+
+72
+00:04:16,750 --> 00:04:22,958
+High availability: the system stays up even if parts fail, by using multiple Availability Zones.
+
+73
+00:04:23,750 --> 00:04:28,955
+Fault tolerance is stricter: it keeps working with zero interruption when a component fails.
+
+74
+00:04:29,750 --> 00:04:33,462
+Agility: fast experimentation with a low cost of failure.
+
+75
+00:04:34,250 --> 00:04:36,613
+Durability: data won't be lost.
+
+76
+00:04:36,613 --> 00:04:39,052
+S3 is designed for eleven nines.
+
+77
+00:04:39,052 --> 00:04:43,167
+Exam tip: durability is not one of the six advantages.
+
+78
+00:04:43,983 --> 00:04:45,609
+Last one, and choose two.
+
+79
+00:04:45,609 --> 00:04:49,641
+A store's traffic jumps tenfold for two days, then drops back.
+
+80
+00:04:49,641 --> 00:04:52,047
+Which two advantages best solve this?
+
+81
+00:04:58,850 --> 00:04:59,370
+B and C.
+
+82
+00:04:59,370 --> 00:05:06,786
+Stop guessing capacity, so you don't pre-buy for the peak, and variable expense, so you pay only for what you use.
+
+83
+00:05:07,583 --> 00:05:08,543
+Let's recap.
+
+84
+00:05:09,350 --> 00:05:12,913
+Three deployment models: cloud, on-premises and hybrid.
+
+85
+00:05:13,717 --> 00:05:18,389
+Pizza: IaaS is cooking at home, PaaS is take-and-bake, SaaS is the restaurant.
+
+86
+00:05:19,183 --> 00:05:22,810
+The six advantages: Very Eager Seals Swim Straight Globally.
+
+87
+00:05:23,617 --> 00:05:30,314
+And remember that high availability allows a brief blip, while fault tolerance means no interruption.
+
+88
+00:05:30,314 --> 00:05:37,078
+Next up: video two, where we explore how AWS is physically built, with Regions and Availability Zones.
+

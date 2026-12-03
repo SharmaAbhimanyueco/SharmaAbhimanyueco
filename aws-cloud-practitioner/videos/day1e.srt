@@ -1,0 +1,444 @@
+1
+00:00:00,250 --> 00:00:02,739
+Welcome to the last video of Day 1.
+
+2
+00:00:02,739 --> 00:00:11,343
+Today we cover how companies move to AWS, the seven Rs and the migration tools, and then the money side: cloud economics.
+
+3
+00:00:12,150 --> 00:00:13,293
+Before we start.
+
+4
+00:00:13,293 --> 00:00:17,151
+A company moves its app to EC2 with no changes at all.
+
+5
+00:00:17,151 --> 00:00:18,508
+What's that called?
+
+6
+00:00:18,508 --> 00:00:21,366
+Refactor, Rehost, Repurchase, or Retire?
+
+7
+00:00:27,150 --> 00:00:29,270
+Rehost, also called lift and shift.
+
+8
+00:00:29,270 --> 00:00:32,057
+Keep that in mind; we'll see its six siblings.
+
+9
+00:00:32,850 --> 00:00:33,622
+Five terms.
+
+10
+00:00:33,622 --> 00:00:40,573
+The seven Rs are migration strategies, and migration tools help you discover, plan, move and track.
+
+11
+00:00:41,383 --> 00:00:43,615
+TCO is total cost of ownership.
+
+12
+00:00:43,615 --> 00:00:47,719
+Right-sizing is picking the smallest instance that works.
+
+13
+00:00:47,719 --> 00:00:51,751
+A managed service is one where AWS does the boring work.
+
+14
+00:00:52,550 --> 00:00:55,224
+Seven strategies, and they all start with R.
+
+15
+00:00:55,224 --> 00:00:56,987
+Here's a chant for the order.
+
+16
+00:00:56,987 --> 00:01:00,998
+Move it, tweak it, rebuild it, buy it, bin it, keep it, VMware it.
+
+17
+00:01:01,783 --> 00:01:02,837
+Rehost: move it.
+
+18
+00:01:02,837 --> 00:01:04,219
+Replatform: tweak it.
+
+19
+00:01:04,219 --> 00:01:05,602
+Refactor: rebuild it.
+
+20
+00:01:06,417 --> 00:01:07,858
+Repurchase: buy it.
+
+21
+00:01:07,858 --> 00:01:08,997
+Retire: bin it.
+
+22
+00:01:08,997 --> 00:01:10,211
+Retain: keep it.
+
+23
+00:01:10,211 --> 00:01:11,729
+Relocate: VMware it.
+
+24
+00:01:12,517 --> 00:01:17,786
+Say it out loud with me: move it, tweak it, rebuild it, buy it, bin it, keep it, VMware it.
+
+25
+00:01:21,583 --> 00:01:25,935
+Rehost is lift and shift: move the server as-is onto EC2.
+
+26
+00:01:26,750 --> 00:01:29,459
+Replatform is lift, tinker and shift.
+
+27
+00:01:29,459 --> 00:01:36,926
+A small optimization, like moving your self-managed database to Amazon RDS, without rewriting the app.
+
+28
+00:01:37,717 --> 00:01:43,030
+Refactor, or re-architect, means rewriting for the cloud, for example serverless.
+
+29
+00:01:43,030 --> 00:01:44,735
+Most effort, most benefit.
+
+30
+00:01:45,550 --> 00:01:46,430
+Exam-style.
+
+31
+00:01:46,430 --> 00:01:55,954
+A company moves its app to EC2 unchanged, but moves its self-managed MySQL database to Amazon RDS to reduce admin work.
+
+32
+00:01:55,954 --> 00:01:57,154
+Which strategy?
+
+33
+00:01:57,154 --> 00:02:00,675
+Repurchase, Rehost, Refactor, or Replatform?
+
+34
+00:02:07,483 --> 00:02:08,255
+Replatform.
+
+35
+00:02:08,255 --> 00:02:10,993
+A small optimization without rewriting.
+
+36
+00:02:10,993 --> 00:02:14,502
+Rehost would have moved the database to EC2 as-is.
+
+37
+00:02:15,317 --> 00:02:17,109
+Repurchase is drop and shop.
+
+38
+00:02:17,109 --> 00:02:22,933
+You switch to a SaaS product, like replacing your own CRM with a software-as-a-service one.
+
+39
+00:02:23,717 --> 00:02:25,270
+Retire means turn it off.
+
+40
+00:02:25,270 --> 00:02:28,005
+If nobody uses an app, don't pay to move it.
+
+41
+00:02:28,817 --> 00:02:35,242
+Retain means keep it on-premises for now, like an app needing specialized hardware that can't move yet.
+
+42
+00:02:35,242 --> 00:02:38,673
+Retire switches it off for good; Retain revisits later.
+
+43
+00:02:39,483 --> 00:02:48,681
+Relocate moves VMware workloads to VMware Cloud on AWS, with no new hardware and no converting the virtual machines.
+
+44
+00:02:48,681 --> 00:02:53,201
+Exam tip: the word VMware points to Relocate, not Rehost.
+
+45
+00:02:54,017 --> 00:02:55,975
+Now the tools, as a journey.
+
+46
+00:02:55,975 --> 00:03:03,948
+AWS Application Discovery Service collects data about your on-premises servers, like utilization and dependencies.
+
+47
+00:03:03,948 --> 00:03:05,067
+What do we have?
+
+48
+00:03:05,883 --> 00:03:12,433
+Migration Evaluator builds the business case, projecting AWS costs from your servers' real usage.
+
+49
+00:03:13,217 --> 00:03:18,273
+AWS Application Migration Service, MGN, does the lift and shift.
+
+50
+00:03:19,083 --> 00:03:23,435
+And AWS Migration Hub tracks all your migrations in one place.
+
+51
+00:03:24,250 --> 00:03:29,797
+Database Migration Service, DMS, migrates databases with minimal downtime.
+
+52
+00:03:30,583 --> 00:03:38,416
+The Schema Conversion Tool, SCT, converts the database schema when engines differ, like Oracle to Aurora.
+
+53
+00:03:38,416 --> 00:03:42,594
+Think DMS moves the data and SCT converts the structure.
+
+54
+00:03:43,383 --> 00:03:47,364
+AWS Snowball Edge is a rugged device AWS ships to you.
+
+55
+00:03:47,364 --> 00:03:53,041
+It moves tens of terabytes per device, offline, when the network is too slow.
+
+56
+00:03:53,041 --> 00:03:55,842
+For bigger moves, use several devices.
+
+57
+00:03:56,650 --> 00:04:01,155
+And AWS DataSync transfers data online into AWS storage.
+
+58
+00:04:01,155 --> 00:04:06,705
+Exam tip: huge data, slow network and a deadline means Snowball Edge.
+
+59
+00:04:06,705 --> 00:04:09,279
+A good fast link means DataSync.
+
+60
+00:04:10,083 --> 00:04:11,784
+One real-world warning.
+
+61
+00:04:11,784 --> 00:04:15,259
+AWS retires tools faster than the exam changes.
+
+62
+00:04:15,259 --> 00:04:22,284
+Snowball Edge, Migration Hub and Application Discovery Service are now closed to new customers.
+
+63
+00:04:22,284 --> 00:04:27,608
+AWS points people to DataSync, and to a newer tool called AWS Transform.
+
+64
+00:04:27,608 --> 00:04:32,931
+But the exam still uses the old names, so on test day, answer with them.
+
+65
+00:04:33,717 --> 00:04:34,445
+Quick one.
+
+66
+00:04:34,445 --> 00:04:41,943
+A company must migrate 500 terabytes within two weeks, and its only connection is a slow internet link.
+
+67
+00:04:41,943 --> 00:04:43,254
+What should it do?
+
+68
+00:04:43,254 --> 00:04:49,951
+DataSync over the internet, S3 Transfer Acceleration, several Snowball Edge devices, or DMS?
+
+69
+00:04:56,750 --> 00:04:58,799
+Several Snowball Edge devices.
+
+70
+00:04:58,799 --> 00:05:03,513
+DataSync and Transfer Acceleration are limited by the same slow link.
+
+71
+00:05:04,317 --> 00:05:05,750
+Now cloud economics.
+
+72
+00:05:05,750 --> 00:05:09,619
+Total cost of ownership, or TCO, is the whole iceberg.
+
+73
+00:05:09,619 --> 00:05:11,983
+The server price is just the tip.
+
+74
+00:05:11,983 --> 00:05:18,503
+Under the water you pay for power, cooling, floor space, staff time and hardware refreshes.
+
+75
+00:05:18,503 --> 00:05:21,656
+Moving to AWS removes the data center costs.
+
+76
+00:05:21,656 --> 00:05:25,095
+Exam trigger words: power, cooling, real estate.
+
+77
+00:05:25,883 --> 00:05:27,425
+Fixed versus variable.
+
+78
+00:05:27,425 --> 00:05:30,299
+On-premises means big up-front purchases.
+
+79
+00:05:30,299 --> 00:05:32,262
+That's CapEx, or fixed cost.
+
+80
+00:05:33,050 --> 00:05:34,906
+The cloud is pay as you go.
+
+81
+00:05:34,906 --> 00:05:36,762
+That's OpEx, variable cost.
+
+82
+00:05:37,550 --> 00:05:41,966
+Exam tip: the phrase no up-front investment means variable expense.
+
+83
+00:05:42,750 --> 00:05:47,530
+BYOL means bring your own license: reuse licenses you already own.
+
+84
+00:05:47,530 --> 00:05:51,731
+Dedicated Hosts help with per-socket or per-core licenses.
+
+85
+00:05:51,731 --> 00:05:54,121
+Trigger words: existing licenses.
+
+86
+00:05:54,917 --> 00:05:59,525
+License-included means the license cost is built into the hourly price.
+
+87
+00:06:00,317 --> 00:06:07,388
+Right-sizing means picking the smallest instance type that does the job, and resizing when usage changes.
+
+88
+00:06:07,388 --> 00:06:10,621
+Trigger words: over-provisioned, or low CPU use.
+
+89
+00:06:11,417 --> 00:06:18,542
+And managed services mean AWS does the patching, backups and scaling, so your staff spend less time on them.
+
+90
+00:06:18,542 --> 00:06:21,379
+Trigger words: reduce operational overhead.
+
+91
+00:06:22,183 --> 00:06:22,817
+Last one.
+
+92
+00:06:22,817 --> 00:06:27,819
+Monitoring shows an EC2 instance using only five percent CPU all month.
+
+93
+00:06:27,819 --> 00:06:29,861
+How can the company cut cost?
+
+94
+00:06:29,861 --> 00:06:37,117
+Right-size to a smaller instance, buy a bigger instance, move to another Region, or retire the account?
+
+95
+00:06:42,917 --> 00:06:45,096
+Right-size to a smaller instance.
+
+96
+00:06:45,096 --> 00:06:47,738
+Low CPU use means it's over-provisioned.
+
+97
+00:06:48,550 --> 00:06:48,964
+Recap.
+
+98
+00:06:48,964 --> 00:06:54,203
+Seven Rs: move it, tweak it, rebuild it, buy it, bin it, keep it, VMware it.
+
+99
+00:06:55,017 --> 00:06:58,307
+Tools in order: discover, evaluate, move, track.
+
+100
+00:06:58,307 --> 00:07:01,459
+Huge data and a slow link means Snowball Edge.
+
+101
+00:07:02,250 --> 00:07:04,069
+TCO is the whole iceberg.
+
+102
+00:07:04,069 --> 00:07:06,544
+Over-provisioned means right-size.
+
+103
+00:07:06,544 --> 00:07:10,037
+Managed services mean less operational overhead.
+
+104
+00:07:10,850 --> 00:07:12,295
+That's Day 1 finished.
+
+105
+00:07:12,295 --> 00:07:13,017
+Great work.
+
+106
+00:07:13,017 --> 00:07:18,204
+Now take the Day 1 hard test: fifteen questions, twenty-five minutes, no notes.
+
+107
+00:07:18,204 --> 00:07:20,962
+It's harder than the real exam on purpose.
+
+108
+00:07:21,750 --> 00:07:24,135
+Write every miss in your my-mistakes file.
+
+109
+00:07:24,135 --> 00:07:26,123
+Those are your most valuable notes.
+
+110
+00:07:26,917 --> 00:07:31,245
+And tomorrow, Day 2 starts with a ten-minute warm-up on today's material.
+
+111
+00:07:31,245 --> 00:07:32,015
+See you then.
+

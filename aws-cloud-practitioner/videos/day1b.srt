@@ -1,0 +1,328 @@
+1
+00:00:00,250 --> 00:00:01,078
+Welcome back.
+
+2
+00:00:01,078 --> 00:00:05,539
+In this video we look at how AWS is physically built around the world.
+
+3
+00:00:05,539 --> 00:00:09,935
+It's a favorite exam topic, and it's simple once you see the picture.
+
+4
+00:00:10,750 --> 00:00:11,790
+Before we start.
+
+5
+00:00:11,790 --> 00:00:16,859
+An app runs in one Availability Zone, and a power failure there takes it down.
+
+6
+00:00:16,859 --> 00:00:19,198
+What is the most cost-effective fix?
+
+7
+00:00:24,983 --> 00:00:27,019
+A, multiple Availability Zones.
+
+8
+00:00:27,019 --> 00:00:29,186
+Keep that in mind; we'll see why.
+
+9
+00:00:29,983 --> 00:00:31,583
+Four ideas to lock in.
+
+10
+00:00:32,383 --> 00:00:34,495
+A Region is a geographic area.
+
+11
+00:00:35,283 --> 00:00:39,550
+An Availability Zone is one or more data centers inside a Region.
+
+12
+00:00:40,350 --> 00:00:43,401
+An edge location is a cache site close to your users.
+
+13
+00:00:44,217 --> 00:00:48,910
+And two ways to survive failures: high availability and disaster recovery.
+
+14
+00:00:49,717 --> 00:00:52,277
+Think of a country, with cities, with buildings.
+
+15
+00:00:53,083 --> 00:00:57,878
+A Region is a geographic area, like Mumbai, which has the code ap-south-1.
+
+16
+00:00:57,878 --> 00:01:03,515
+Regions are fully independent, and your data doesn't leave a Region unless you move it.
+
+17
+00:01:04,317 --> 00:01:10,162
+Each Region has at least three Availability Zones, and each AZ has separate power and networking.
+
+18
+00:01:10,950 --> 00:01:17,333
+An AZ is one or more discrete data centers, so if one loses power the others keep running.
+
+19
+00:01:17,333 --> 00:01:21,446
+Exam tip: an AZ is not a geographic area; that's a Region.
+
+20
+00:01:22,250 --> 00:01:23,705
+Now the classic pairing.
+
+21
+00:01:23,705 --> 00:01:31,402
+High availability means the system stays up even if parts fail, and you get it by spreading across multiple Availability Zones.
+
+22
+00:01:32,217 --> 00:01:38,414
+Disaster recovery means surviving a whole Region going down, and you get it with multiple Regions.
+
+23
+00:01:38,414 --> 00:01:39,299
+It costs more.
+
+24
+00:01:40,083 --> 00:01:46,998
+Exam tip: if the question says an entire Region becomes unavailable, the answer is a second Region.
+
+25
+00:01:46,998 --> 00:01:51,049
+Anything smaller, like a data center failure, is multi-AZ.
+
+26
+00:01:51,850 --> 00:01:52,664
+Another trap.
+
+27
+00:01:52,664 --> 00:01:59,615
+High availability keeps downtime very low, but may allow a short pause, for example while a standby takes over.
+
+28
+00:02:00,417 --> 00:02:04,641
+Fault tolerance keeps working with zero interruption when a component fails.
+
+29
+00:02:05,450 --> 00:02:08,053
+So a failover pause is high availability.
+
+30
+00:02:08,053 --> 00:02:10,719
+No interruption at all is fault tolerance.
+
+31
+00:02:11,517 --> 00:02:12,318
+Exam style.
+
+32
+00:02:12,318 --> 00:02:17,784
+The app must keep running even if an entire AWS Region becomes unavailable.
+
+33
+00:02:17,784 --> 00:02:18,877
+What is needed?
+
+34
+00:02:25,683 --> 00:02:27,251
+C, more than one Region.
+
+35
+00:02:27,251 --> 00:02:28,883
+That's disaster recovery.
+
+36
+00:02:29,683 --> 00:02:32,435
+Four more pieces of the AWS footprint.
+
+37
+00:02:33,250 --> 00:02:36,698
+Edge locations are cache sites close to users.
+
+38
+00:02:36,698 --> 00:02:42,845
+CloudFront, the content delivery network, uses them, and so does Route 53 for DNS.
+
+39
+00:02:42,845 --> 00:02:46,669
+You can't launch EC2 instances in an edge location.
+
+40
+00:02:47,483 --> 00:02:53,878
+Local Zones put AWS compute close to big cities, for ultra-low latency in that metro area.
+
+41
+00:02:53,878 --> 00:02:56,294
+No data center of your own needed.
+
+42
+00:02:57,083 --> 00:03:03,227
+Wavelength Zones put AWS inside five-G telecom networks, for mobile low latency.
+
+43
+00:03:04,017 --> 00:03:08,934
+And Outposts is AWS hardware inside your own data center.
+
+44
+00:03:08,934 --> 00:03:11,953
+Hybrid: on-premises, with AWS APIs.
+
+45
+00:03:12,750 --> 00:03:13,398
+Scenario.
+
+46
+00:03:13,398 --> 00:03:20,384
+A film studio in Los Angeles needs single-digit-millisecond latency to AWS compute for rendering.
+
+47
+00:03:20,384 --> 00:03:23,480
+It doesn't want to run its own data center.
+
+48
+00:03:23,480 --> 00:03:24,633
+Which fits best?
+
+49
+00:03:31,417 --> 00:03:32,349
+D, Local Zones.
+
+50
+00:03:32,349 --> 00:03:35,705
+Outposts would put racks in the studio's own building.
+
+51
+00:03:36,517 --> 00:03:38,137
+How do you choose a Region?
+
+52
+00:03:38,137 --> 00:03:40,058
+Four factors, in priority order.
+
+53
+00:03:40,850 --> 00:03:41,582
+Compliance.
+
+54
+00:03:41,582 --> 00:03:44,911
+Data residency laws, like data must stay in India.
+
+55
+00:03:44,911 --> 00:03:46,375
+This beats everything.
+
+56
+00:03:47,183 --> 00:03:47,793
+Proximity.
+
+57
+00:03:47,793 --> 00:03:51,087
+Pick a Region close to your customers for low latency.
+
+58
+00:03:51,883 --> 00:03:53,239
+Service availability.
+
+59
+00:03:53,239 --> 00:03:56,982
+Not every service is in every Region, especially new ones.
+
+60
+00:03:57,783 --> 00:03:58,664
+And pricing.
+
+61
+00:03:58,664 --> 00:04:00,279
+Prices vary by Region.
+
+62
+00:04:01,083 --> 00:04:04,219
+Say it out loud: Customers Prefer Speedy Pizza.
+
+63
+00:04:08,017 --> 00:04:13,027
+Lawyers say customer data must stay in India, but most users are in Singapore.
+
+64
+00:04:13,027 --> 00:04:13,862
+Which Region?
+
+65
+00:04:20,650 --> 00:04:21,290
+B, Mumbai.
+
+66
+00:04:21,290 --> 00:04:22,762
+Compliance comes first.
+
+67
+00:04:22,762 --> 00:04:26,218
+Encryption doesn't change where data physically lives.
+
+68
+00:04:27,017 --> 00:04:27,753
+Choose two.
+
+69
+00:04:27,753 --> 00:04:36,985
+A game studio’s players are all in Japan, there are no rules about where data lives, and the game uses an AWS feature released last month.
+
+70
+00:04:36,985 --> 00:04:39,326
+Which two factors drive the choice?
+
+71
+00:04:46,117 --> 00:04:46,650
+A and C.
+
+72
+00:04:46,650 --> 00:04:48,982
+Service availability and proximity.
+
+73
+00:04:48,982 --> 00:04:50,981
+Compliance doesn't apply here.
+
+74
+00:04:51,783 --> 00:04:52,807
+Recap time.
+
+75
+00:04:53,617 --> 00:04:58,715
+A Region holds at least three AZs, and each AZ is one or more data centers.
+
+76
+00:04:59,517 --> 00:05:02,036
+High availability is multiple AZs.
+
+77
+00:05:02,036 --> 00:05:04,852
+Disaster recovery is multiple Regions.
+
+78
+00:05:04,852 --> 00:05:07,815
+Fault tolerance means zero interruption.
+
+79
+00:05:08,617 --> 00:05:11,686
+Edge locations serve CloudFront and Route 53.
+
+80
+00:05:11,686 --> 00:05:16,937
+Local Zones for cities, Wavelength for five-G, Outposts in your own building.
+
+81
+00:05:17,750 --> 00:05:22,475
+Choose a Region by compliance, proximity, service availability and price.
+
+82
+00:05:22,475 --> 00:05:27,201
+Next up: video three, the Well-Architected Framework and its six pillars.
+

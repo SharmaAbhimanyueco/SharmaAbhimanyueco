@@ -1,0 +1,416 @@
+1
+00:00:00,250 --> 00:00:01,068
+Welcome back!
+
+2
+00:00:01,068 --> 00:00:04,087
+Today: where data lives, and how computers talk.
+
+3
+00:00:04,087 --> 00:00:07,546
+Every word gets a picture, so nothing needs memorizing.
+
+4
+00:00:08,350 --> 00:00:12,844
+Before we start: your laptop's hard drive is which kind of storage?
+
+5
+00:00:12,844 --> 00:00:13,448
+A, block.
+
+6
+00:00:13,448 --> 00:00:13,985
+B, file.
+
+7
+00:00:13,985 --> 00:00:14,857
+Or C, object?
+
+8
+00:00:20,650 --> 00:00:21,904
+It's A, block storage.
+
+9
+00:00:21,904 --> 00:00:23,786
+Keep that in mind; we'll see why.
+
+10
+00:00:24,583 --> 00:00:29,917
+Four groups today: storage, databases, network basics, and private networks plus speed.
+
+11
+00:00:30,717 --> 00:00:33,376
+Storage is simply where files and data are kept.
+
+12
+00:00:33,376 --> 00:00:34,429
+Think of cupboards.
+
+13
+00:00:35,217 --> 00:00:40,699
+Block storage is a raw disk attached to one computer, like the hard drive inside your laptop.
+
+14
+00:00:41,483 --> 00:00:46,838
+File storage is a shared folder many computers can open at once, like a shared office drive.
+
+15
+00:00:47,650 --> 00:00:52,151
+Object storage keeps any file with a unique address, nearly unlimited.
+
+16
+00:00:52,151 --> 00:00:56,973
+A valet coat check: hand in a coat, get a ticket, get that exact coat back.
+
+17
+00:00:57,783 --> 00:01:01,611
+A backup or snapshot is a copy of your data at a moment in time.
+
+18
+00:01:01,611 --> 00:01:04,183
+A photo of your cupboard, in case it burns.
+
+19
+00:01:04,983 --> 00:01:06,370
+Block, laptop drive.
+
+20
+00:01:07,183 --> 00:01:08,506
+File, office drive.
+
+21
+00:01:09,317 --> 00:01:10,618
+Object, coat check.
+
+22
+00:01:11,417 --> 00:01:11,993
+B, F, O.
+
+23
+00:01:11,993 --> 00:01:13,721
+Say it out loud with me.
+
+24
+00:01:17,517 --> 00:01:18,138
+Scenario.
+
+25
+00:01:18,138 --> 00:01:22,557
+A company stores millions of photos, each with a unique address.
+
+26
+00:01:22,557 --> 00:01:24,213
+Which storage type fits?
+
+27
+00:01:24,213 --> 00:01:24,835
+A, block.
+
+28
+00:01:24,835 --> 00:01:25,387
+B, file.
+
+29
+00:01:25,387 --> 00:01:26,285
+Or C, object?
+
+30
+00:01:32,083 --> 00:01:33,328
+C, object storage.
+
+31
+00:01:33,328 --> 00:01:34,366
+The coat check.
+
+32
+00:01:35,150 --> 00:01:39,250
+A database is an organized system for storing and searching data.
+
+33
+00:01:39,250 --> 00:01:41,017
+A super-fast filing cabinet.
+
+34
+00:01:41,817 --> 00:01:46,554
+A relational, or SQL, database keeps data in tables that link to each other.
+
+35
+00:01:46,554 --> 00:01:48,985
+Excel sheets that reference each other.
+
+36
+00:01:49,783 --> 00:01:54,200
+NoSQL is flexible, not strict tables, and very fast at huge scale.
+
+37
+00:01:54,200 --> 00:01:57,613
+Sticky notes with a label: grab any note instantly.
+
+38
+00:01:58,417 --> 00:02:02,256
+A data warehouse analyzes huge amounts of historical data.
+
+39
+00:02:02,256 --> 00:02:04,838
+A library archive for research reports.
+
+40
+00:02:05,650 --> 00:02:09,562
+A cache is a small, super-fast copy of frequently used data.
+
+41
+00:02:09,562 --> 00:02:12,562
+Spices next to the stove, not in the basement.
+
+42
+00:02:13,350 --> 00:02:14,024
+Scenario.
+
+43
+00:02:14,024 --> 00:02:19,263
+A company wants to analyze years of historical sales to write reports.
+
+44
+00:02:19,263 --> 00:02:19,937
+A, cache.
+
+45
+00:02:19,937 --> 00:02:21,284
+B, data warehouse.
+
+46
+00:02:21,284 --> 00:02:22,182
+Or C, NoSQL?
+
+47
+00:02:27,983 --> 00:02:29,206
+B, data warehouse.
+
+48
+00:02:29,206 --> 00:02:30,565
+The library archive.
+
+49
+00:02:31,350 --> 00:02:34,612
+A network is computers connected so they can talk.
+
+50
+00:02:34,612 --> 00:02:35,525
+A road system.
+
+51
+00:02:35,525 --> 00:02:38,200
+The internet is the giant public network.
+
+52
+00:02:38,200 --> 00:02:39,243
+Public highways.
+
+53
+00:02:40,050 --> 00:02:46,690
+An IP address is a computer's number address on a network, like fifty-four dot twenty-three dot ten dot eight.
+
+54
+00:02:46,690 --> 00:02:48,199
+A house's street address.
+
+55
+00:02:48,983 --> 00:02:53,357
+DNS converts names like amazon dot com into IP addresses.
+
+56
+00:02:53,357 --> 00:02:57,730
+Your phone's contacts list: tap Mom, it dials the number.
+
+57
+00:02:58,517 --> 00:02:59,755
+What does DNS do?
+
+58
+00:02:59,755 --> 00:03:01,431
+A, scrambles your data.
+
+59
+00:03:01,431 --> 00:03:03,835
+B, turns names into IP addresses.
+
+60
+00:03:03,835 --> 00:03:05,365
+Or C, blocks hackers?
+
+61
+00:03:11,150 --> 00:03:11,273
+B.
+
+62
+00:03:11,273 --> 00:03:14,030
+The phone contacts list: name in, number out.
+
+63
+00:03:14,817 --> 00:03:18,099
+A private network can't be reached from the public internet.
+
+64
+00:03:18,099 --> 00:03:19,083
+A gated community.
+
+65
+00:03:19,883 --> 00:03:22,562
+A subnet is a smaller section of a network.
+
+66
+00:03:22,562 --> 00:03:24,555
+One street inside the community.
+
+67
+00:03:25,350 --> 00:03:29,781
+A public subnet can reach the internet: a street with a gate to the highway.
+
+68
+00:03:29,781 --> 00:03:33,571
+A private subnet is hidden: an inner street with no outside gate.
+
+69
+00:03:33,571 --> 00:03:35,611
+That's where you keep the database.
+
+70
+00:03:36,417 --> 00:03:39,956
+A gateway is the entry and exit point between two networks.
+
+71
+00:03:39,956 --> 00:03:41,515
+The community's main gate.
+
+72
+00:03:42,317 --> 00:03:46,398
+A firewall is a set of rules about which traffic is allowed in or out.
+
+73
+00:03:46,398 --> 00:03:48,439
+A security guard with a guest list.
+
+74
+00:03:49,250 --> 00:03:52,816
+Where would you keep your database, away from the internet?
+
+75
+00:03:52,816 --> 00:03:55,415
+A, a public subnet, or B, a private subnet?
+
+76
+00:04:01,217 --> 00:04:02,321
+B, private subnet.
+
+77
+00:04:02,321 --> 00:04:04,651
+The inner street with no outside gate.
+
+78
+00:04:05,450 --> 00:04:08,754
+Latency is delay, how long data takes to travel.
+
+79
+00:04:08,754 --> 00:04:11,094
+Closer warehouse, faster delivery.
+
+80
+00:04:11,094 --> 00:04:14,260
+Bandwidth is how much data can travel at once.
+
+81
+00:04:14,260 --> 00:04:16,394
+How many lanes the highway has.
+
+82
+00:04:17,183 --> 00:04:22,985
+A CDN, content delivery network, stores copies of your images and videos in many cities.
+
+83
+00:04:22,985 --> 00:04:25,951
+Local delivery hubs instead of one warehouse.
+
+84
+00:04:26,750 --> 00:04:30,642
+A VPN is an encrypted private tunnel over the public internet.
+
+85
+00:04:30,642 --> 00:04:33,278
+A secret armored tunnel under the highway.
+
+86
+00:04:34,083 --> 00:04:38,253
+And on-premises, or on-prem, means your own servers in your own building.
+
+87
+00:04:38,253 --> 00:04:41,337
+Owning your house, versus renting, which is the cloud.
+
+88
+00:04:42,150 --> 00:04:43,120
+Rapid round.
+
+89
+00:04:43,120 --> 00:04:46,112
+Videos load slowly for faraway users.
+
+90
+00:04:46,112 --> 00:04:49,427
+Which idea copies content to many cities?
+
+91
+00:04:49,427 --> 00:04:49,993
+A, CDN.
+
+92
+00:04:49,993 --> 00:04:50,964
+B, firewall.
+
+93
+00:04:50,964 --> 00:04:52,177
+Or C, snapshot?
+
+94
+00:04:57,983 --> 00:04:58,586
+A, CDN.
+
+95
+00:04:58,586 --> 00:05:00,309
+Local delivery hubs.
+
+96
+00:05:01,117 --> 00:05:01,601
+Recap.
+
+97
+00:05:01,601 --> 00:05:05,964
+Block, file, object: laptop, office drive, coat check.
+
+98
+00:05:05,964 --> 00:05:10,326
+Databases: SQL tables, NoSQL notes, warehouse archive.
+
+99
+00:05:10,326 --> 00:05:12,507
+Cache, spices by the stove.
+
+100
+00:05:12,507 --> 00:05:14,849
+DNS, names into IP addresses.
+
+101
+00:05:14,849 --> 00:05:17,515
+Private subnets, no outside gate.
+
+102
+00:05:17,515 --> 00:05:18,808
+CDN, local hubs.
+
+103
+00:05:18,808 --> 00:05:20,423
+VPN, armored tunnel.
+
+104
+00:05:21,217 --> 00:05:25,099
+Next step: watch video three, security, software and money words.
+

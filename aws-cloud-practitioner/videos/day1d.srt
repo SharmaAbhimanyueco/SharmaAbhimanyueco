@@ -1,0 +1,348 @@
+1
+00:00:00,250 --> 00:00:01,142
+Welcome back.
+
+2
+00:00:01,142 --> 00:00:06,218
+In this video we cover the AWS Cloud Adoption Framework, or CAF for short.
+
+3
+00:00:06,218 --> 00:00:13,626
+It's a small topic, but it's an easy win on exam day, if you know the six perspectives and one classic trap.
+
+4
+00:00:14,417 --> 00:00:16,467
+Before we start, a quick question.
+
+5
+00:00:16,467 --> 00:00:22,799
+When a company moves to the cloud, which side of the company worries about staff training and new skills?
+
+6
+00:00:22,799 --> 00:00:27,985
+The security team, the finance team, the people and culture side, or the network team?
+
+7
+00:00:33,783 --> 00:00:35,671
+It's the people and culture side.
+
+8
+00:00:35,671 --> 00:00:37,559
+Keep that in mind; we'll see why.
+
+9
+00:00:38,350 --> 00:00:39,792
+Five terms to start.
+
+10
+00:00:39,792 --> 00:00:45,774
+CAF is the Cloud Adoption Framework: AWS's guide for companies moving to the cloud.
+
+11
+00:00:46,583 --> 00:00:48,870
+It looks at the move through perspectives.
+
+12
+00:00:48,870 --> 00:00:50,722
+A perspective is just a viewpoint.
+
+13
+00:00:51,517 --> 00:00:56,871
+Each perspective has capabilities, which are the skills and areas a company has to get right.
+
+14
+00:00:57,683 --> 00:01:00,537
+There are six perspectives, split into two groups.
+
+15
+00:01:00,537 --> 00:01:02,078
+Three on the business side.
+
+16
+00:01:02,883 --> 00:01:04,654
+And three on the technical side.
+
+17
+00:01:05,450 --> 00:01:08,432
+Think of the cloud move like opening a restaurant.
+
+18
+00:01:08,432 --> 00:01:13,621
+On the business side you have the owners and managers: Business, People and Governance.
+
+19
+00:01:14,417 --> 00:01:19,089
+On the technical side you have the kitchen: Platform, Security and Operations.
+
+20
+00:01:19,883 --> 00:01:21,683
+Three plus three makes six.
+
+21
+00:01:21,683 --> 00:01:26,347
+Exam tip: if a question asks how many perspectives, the answer is six.
+
+22
+00:01:27,150 --> 00:01:28,871
+Business is about strategy.
+
+23
+00:01:28,871 --> 00:01:34,418
+Capabilities here are strategy management, portfolio management and product management.
+
+24
+00:01:34,418 --> 00:01:38,179
+It makes sure cloud spending drives real business outcomes.
+
+25
+00:01:38,983 --> 00:01:40,443
+People is about humans.
+
+26
+00:01:40,443 --> 00:01:43,173
+Training, culture, and organization design.
+
+27
+00:01:43,173 --> 00:01:46,791
+If the sentence says staff need new skills, think People.
+
+28
+00:01:47,583 --> 00:01:50,010
+Governance keeps things under control.
+
+29
+00:01:50,010 --> 00:01:57,098
+It covers cloud financial management, benefits management, risk management, and program and project management.
+
+30
+00:01:57,883 --> 00:01:58,745
+Now the trap.
+
+31
+00:01:58,745 --> 00:02:02,789
+Business and Governance sound alike, and the exam loves that.
+
+32
+00:02:02,789 --> 00:02:06,899
+Business decides why and what to move: strategy and portfolio.
+
+33
+00:02:06,899 --> 00:02:11,274
+Governance keeps the move under control: spend, benefits and risk.
+
+34
+00:02:11,274 --> 00:02:13,926
+Spend, benefits, risk, think Governance.
+
+35
+00:02:14,717 --> 00:02:15,367
+Your turn.
+
+36
+00:02:15,367 --> 00:02:21,997
+A company must manage cloud spending, measure the benefits of the migration, and manage project risks.
+
+37
+00:02:21,997 --> 00:02:24,207
+Which CAF perspective covers this?
+
+38
+00:02:24,207 --> 00:02:27,197
+Business, Operations, Governance, or Platform?
+
+39
+00:02:34,983 --> 00:02:35,693
+Governance.
+
+40
+00:02:35,693 --> 00:02:38,468
+Spending, benefits and risk all live there.
+
+41
+00:02:38,468 --> 00:02:45,309
+Business is the tempting wrong answer, because it sounds financial, but it's about strategy and portfolio.
+
+42
+00:02:46,117 --> 00:02:49,174
+Platform is building the cloud environment.
+
+43
+00:02:49,174 --> 00:02:53,157
+Platform architecture, engineering, and CI/CD pipelines.
+
+44
+00:02:53,950 --> 00:03:00,649
+Security covers identity and access, threat detection, data protection, and security incident response.
+
+45
+00:03:01,450 --> 00:03:04,215
+Operations is running workloads day to day.
+
+46
+00:03:04,215 --> 00:03:10,517
+Observability, which means monitoring, plus incident and problem management, and patch management.
+
+47
+00:03:11,317 --> 00:03:12,670
+One more small trap.
+
+48
+00:03:12,670 --> 00:03:16,055
+Incidents show up in both Security and Operations.
+
+49
+00:03:16,055 --> 00:03:19,033
+Security handles security incident response.
+
+50
+00:03:19,033 --> 00:03:24,245
+If you also see observability or patch management, that points to Operations.
+
+51
+00:03:25,050 --> 00:03:25,831
+Quick check.
+
+52
+00:03:25,831 --> 00:03:32,342
+Which CAF perspective includes observability, incident and problem management, and patch management?
+
+53
+00:03:32,342 --> 00:03:35,077
+Security, Operations, Platform, or People?
+
+54
+00:03:41,883 --> 00:03:42,567
+Operations.
+
+55
+00:03:42,567 --> 00:03:46,918
+Monitoring, incidents and patching are the daily running of workloads.
+
+56
+00:03:47,717 --> 00:03:48,735
+Here's the hook.
+
+57
+00:03:48,735 --> 00:03:51,727
+Big People Govern; Platforms Secure Operations.
+
+58
+00:03:52,517 --> 00:03:56,549
+Big stands for Business, People for People, and Govern for Governance.
+
+59
+00:03:57,350 --> 00:04:01,510
+Platforms Secure Operations: Platform, Security, Operations.
+
+60
+00:04:02,317 --> 00:04:06,818
+Say it out loud with me: Big People Govern; Platforms Secure Operations.
+
+61
+00:04:10,617 --> 00:04:11,881
+A last small fact.
+
+62
+00:04:11,881 --> 00:04:15,886
+CAF also has four phases: Envision, Align, Launch, Scale.
+
+63
+00:04:16,683 --> 00:04:17,473
+Align.
+
+64
+00:04:18,283 --> 00:04:19,073
+Launch.
+
+65
+00:04:19,883 --> 00:04:20,539
+And Scale.
+
+66
+00:04:20,539 --> 00:04:22,112
+Just remember the order.
+
+67
+00:04:22,112 --> 00:04:28,011
+There are also four transformation domains: Technology, Process, Organization and Product.
+
+68
+00:04:28,817 --> 00:04:29,608
+Rapid round.
+
+69
+00:04:29,608 --> 00:04:34,160
+A company says its staff need new skills and its culture must change.
+
+70
+00:04:34,160 --> 00:04:35,347
+Which perspective?
+
+71
+00:04:35,347 --> 00:04:38,118
+People, Platform, Governance, or Security?
+
+72
+00:04:43,917 --> 00:04:44,326
+People.
+
+73
+00:04:44,326 --> 00:04:45,554
+Training and culture.
+
+74
+00:04:45,554 --> 00:04:47,309
+That was our opening question.
+
+75
+00:04:48,117 --> 00:04:48,458
+Next.
+
+76
+00:04:48,458 --> 00:04:54,937
+Building the cloud environment, with architecture, engineering and CI/CD, is which perspective?
+
+77
+00:04:54,937 --> 00:04:57,802
+Business, Platform, Operations, or People?
+
+78
+00:05:03,617 --> 00:05:04,205
+Platform.
+
+79
+00:05:04,205 --> 00:05:07,542
+It builds the environment; Operations then runs it.
+
+80
+00:05:08,350 --> 00:05:08,806
+Recap.
+
+81
+00:05:08,806 --> 00:05:11,315
+Business: strategy and portfolio.
+
+82
+00:05:12,117 --> 00:05:13,802
+People: training and culture.
+
+83
+00:05:14,617 --> 00:05:16,899
+Governance: spend, benefits and risk.
+
+84
+00:05:17,683 --> 00:05:19,646
+Platform: build the environment.
+
+85
+00:05:20,450 --> 00:05:22,989
+Security: identity, data and threats.
+
+86
+00:05:23,783 --> 00:05:26,340
+Operations: monitor, patch and run.
+
+87
+00:05:26,340 --> 00:05:31,015
+Next up, the last video of Day 1: migration and cloud economics.
+
