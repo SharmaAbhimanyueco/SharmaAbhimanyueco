@@ -21,6 +21,7 @@ None of the existing text was changed.
 | [`FORMATTING_RULES.md`](FORMATTING_RULES.md) | The exact formatting rules for every section: fonts, sizes, spacing, indents, tables, headers and footers |
 | [`FIXES.md`](FIXES.md) | What was wrong, section by section, how each problem was fixed, and nine points to check before submitting |
 | [`PROGRESS_REPORT.md`](PROGRESS_REPORT.md) | The week-by-week progress report, 22 June to 16 November 2026. The report has the same text in Appendix 2. |
+| [`APPENDIX_1_HANDWRITTEN.md`](APPENDIX_1_HANDWRITTEN.md) | The text to write by hand in the five Appendix 1 reflection boxes, with how much fits on each page |
 | [`content/`](content) | The new text: `sdg_alignment.json` (chapter 4) and `progress_reports.json` (Appendix 2) |
 | [`source/`](source) | The original report, untouched |
 | [`tools/`](tools) | The scripts that build and check the report |
@@ -114,6 +115,9 @@ The project skill `.claude/skills/internship-report-formatting` explains the who
 the next report.
 
 ## Before you submit
+
+Write the five Appendix 1 boxes by hand after printing. The text is in
+[APPENDIX_1_HANDWRITTEN.md](APPENDIX_1_HANDWRITTEN.md).
 
 Read the last section of [FIXES.md](FIXES.md). It lists nine content points that were left
 unchanged on purpose:
