@@ -334,7 +334,7 @@
   },
   {
    "type": "quiz",
-   "question": "All customers are in Brazil, no law limits data location, and the app needs a newly launched AWS service. Which TWO factors drive the choice?",
+   "question": "A game studio’s players are all in Japan, there are no data-location rules, and the game uses an AWS feature released last month. Which TWO factors drive the choice?",
    "options": [
     "A) Service availability in the Region",
     "B) Most AZs wherever it is",
@@ -348,7 +348,7 @@
    "answer": "A and C",
    "explain": "Compliance doesn't apply here, so latency and service availability decide.",
    "pause": 6,
-   "say": "Choose two. All customers are in Brazil, no law limits where data lives, and the app needs a newly launched AWS service. Which two factors drive the choice?",
+   "say": "Choose two. A game studio’s players are all in Japan, there are no rules about where data lives, and the game uses an AWS feature released last month. Which two factors drive the choice?",
    "say_answer": "A and C. Service availability and proximity. Compliance doesn't apply here."
   },
   {

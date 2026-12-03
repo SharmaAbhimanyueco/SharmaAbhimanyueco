@@ -1,0 +1,132 @@
+{
+  "title": "Security, software and money words",
+  "kicker": "Day 0 · Video 3 of 3",
+  "voice": "af_heart",
+  "speed": 1.05,
+  "scenes": [
+    {"type": "title", "icon": "🔐", "kicker": "Day 0 · Video 3 of 3", "title": "Security, software and money words", "subtitle": "Plus how exam questions are written",
+     "beats": [{"say": "Last Day zero video! Security words, software and money words, and the secret to how exam questions are written."}]},
+
+    {"type": "quiz", "question": "Before we start: your hotel key card opens only your room. That is which idea?",
+     "options": ["A) Authentication", "B) Authorization", "C) Encryption"],
+     "answer_index": 1, "answer": "B) Authorization",
+     "explain": "What you are allowed to do once inside", "pause": 5,
+     "say": "Before we start: your hotel key card opens only your room. Is that A, authentication, B, authorization, or C, encryption?",
+     "say_answer": "It's B, authorization. Keep that in mind; we'll see why."},
+
+    {"type": "table", "heading": "Who are you, and what can you do?", "columns": ["Word", "Plain English", "Analogy"],
+     "rows": [
+       ["**Authentication**", "Proving who you are", "ID at the door"],
+       ["**Authorization / Permissions**", "What you may do inside", "Key card, your room only"],
+       ["**MFA**", "Password plus phone code", "Key and PIN pad"],
+       ["**Least privilege**", "Only the access you need", "Cleaner gets hallway key"]],
+     "beats": [
+       {"say": "Authentication is proving who you are, with a password or fingerprint. Showing your ID at the door.", "show": 1},
+       {"say": "Authorization, or permissions, is what you're allowed to do once inside. Your key card opens only your room.", "show": 2},
+       {"say": "MFA, multi-factor authentication, is a password plus a code from your phone. A door with a key and a PIN pad.", "show": 3},
+       {"say": "Least privilege means giving people only the access they need, nothing more. The cleaner gets the hallway key, not the safe key.", "show": 4, "final": true}]},
+
+    {"type": "quiz", "question": "A new intern only needs to read reports. Giving only that access is called what?",
+     "options": ["A) Least privilege", "B) MFA", "C) Patching"],
+     "answer_index": 0, "answer": "A) Least privilege",
+     "explain": "The cleaner gets the hallway key, not the safe key", "pause": 5,
+     "say": "Scenario. A new intern only needs to read reports, so you give only that access. What is that called? A, least privilege. B, MFA. Or C, patching?",
+     "say_answer": "A, least privilege. The hallway key, not the safe key."},
+
+    {"type": "table", "heading": "Encryption: secret code", "columns": ["Word", "Plain English", "Analogy"],
+     "rows": [
+       ["**Encryption**", "Scramble data; key to read it", "Writing in secret code"],
+       ["**At rest**", "Scrambled while stored", "A locked safe"],
+       ["**In transit**", "Scrambled while moving (HTTPS)", "An armored truck"],
+       ["**Encryption key**", "Secret to lock and unlock", "The safe's actual key"]],
+     "beats": [
+       {"say": "Encryption scrambles data so only someone with the key can read it. Writing in secret code.", "show": 1},
+       {"say": "Encryption at rest means scrambled while stored. A locked safe.", "show": 2},
+       {"say": "Encryption in transit means scrambled while moving across a network, like HTTPS. An armored truck. Exam tip: rest is the safe, transit is the truck.", "show": 3},
+       {"say": "The encryption key is the secret used to lock and unlock data. The actual key to the safe.", "show": 4, "final": true}]},
+
+    {"type": "quiz", "question": "Data is scrambled while travelling across the internet. Which kind of encryption is that?",
+     "options": ["A) At rest", "B) In transit"],
+     "answer_index": 1, "answer": "B) In transit",
+     "explain": "The armored truck", "pause": 5,
+     "say": "Data is scrambled while travelling across the internet. A, at rest, or B, in transit?",
+     "say_answer": "B, in transit. The armored truck."},
+
+    {"type": "table", "heading": "Threats and proof", "columns": ["Word", "Plain English", "Analogy"],
+     "rows": [
+       ["**DDoS attack**", "Fake traffic crashes a site", "10,000 fake customers"],
+       ["**Vulnerability**", "A weakness to exploit", "An unlocked window"],
+       ["**Compliance**", "Following laws and rules", "Passing an inspection"],
+       ["**Audit log**", "Who did what, and when", "CCTV plus sign-in book"]],
+     "beats": [
+       {"say": "A DDoS attack floods a website with fake traffic until it crashes. Ten thousand fake customers blocking the shop door.", "show": 1},
+       {"say": "A vulnerability is a weakness attackers could exploit. An unlocked window.", "show": 2},
+       {"say": "Compliance means following laws and industry rules, for banking or health data. Passing a health inspection.", "show": 3},
+       {"say": "An audit log is a record of who did what and when. CCTV footage plus a visitor sign-in book.", "show": 4, "final": true}]},
+
+    {"type": "table", "heading": "Software words", "columns": ["Word", "Plain English", "Analogy / example"],
+     "rows": [
+       ["**API**", "How programs talk; all AWS uses it", "Everything, even console clicks"],
+       ["**Application**", "Software customers use", "Your shoe shop site"],
+       ["**Infrastructure**", "Servers, storage, network", "Everything underneath"],
+       ["**IaC**", "Setup written as a file", "A recipe, same every time"],
+       ["**Decoupling**", "Parts fail alone", "One failure, no crash"]],
+     "beats": [
+       {"say": "An API is a defined way for programs to talk to each other. Everything in AWS is done through API calls, even clicking in the console.", "show": 1},
+       {"say": "An application is the software your customers use, like your shoe shop website. Infrastructure is everything underneath: servers, storage and network.", "show": 3},
+       {"say": "Infrastructure as Code means writing your setup as a file, so it's created automatically and identically every time. Like a recipe.", "show": 4},
+       {"say": "Decoupling splits an app into parts, so one part failing doesn't crash the rest.", "show": 5, "final": true}]},
+
+    {"type": "quiz", "question": "A company writes its server setup as a file, so it is built the same way every time. What is that?",
+     "options": ["A) Decoupling", "B) Infrastructure as Code", "C) DDoS"],
+     "answer_index": 1, "answer": "B) Infrastructure as Code",
+     "explain": "A recipe that is identical every time", "pause": 5,
+     "say": "Scenario. A company writes its server setup as a file, built the same way every time. A, decoupling. B, Infrastructure as Code. Or C, DDoS?",
+     "say_answer": "B, Infrastructure as Code. A recipe."},
+
+    {"type": "table", "heading": "Money and AI words", "columns": ["Word", "Plain English", "Remember"],
+     "rows": [
+       ["**CapEx**", "Big upfront purchases", "Buying servers"],
+       ["**OpEx**", "Ongoing pay-as-you-go", "Renting cloud"],
+       ["**SaaS / PaaS / IaaS**", "How much provider manages", "Day 1 explains"],
+       ["**Machine Learning**", "Learns patterns from data", "Not hand-written rules"],
+       ["**Generative AI**", "Creates text, images, code", "Like ChatGPT or Claude"]],
+     "beats": [
+       {"say": "CapEx, capital expense, is big upfront purchases, like buying servers. OpEx, operational expense, is ongoing pay-as-you-go cost, like renting cloud.", "show": 2},
+       {"say": "SaaS, PaaS and IaaS mean software, platform and infrastructure as a service. They describe how much the provider manages for you. Day one explains this.", "show": 3},
+       {"say": "Machine learning is software that learns patterns from data instead of following hand-written rules. Generative AI creates new text, images or code.", "show": 5, "final": true}]},
+
+    {"type": "key", "icon": "🎯", "statement": "\"A company wants to **[business need]**. Which AWS **service**?\"",
+     "sub": "The exam is not technical. Your job: need → service",
+     "beats": [{"say": "Now the secret. The exam isn't a technical test. You'll never write code or configure anything. Almost every question reads: a company wants to, some business need. Which AWS service should they use? So your job over the next five days is a mental map of need to service. That's it.", "pause": 2}]},
+
+    {"type": "quiz", "question": "Buying servers is CapEx. Renting cloud is what?",
+     "options": ["A) CapEx", "B) OpEx"],
+     "answer_index": 1, "answer": "B) OpEx",
+     "explain": "Ongoing pay-as-you-go", "pause": 5,
+     "say": "Rapid round. Buying servers is CapEx. Renting cloud is A, CapEx, or B, OpEx?",
+     "say_answer": "B, OpEx. Pay as you go."},
+
+    {"type": "quiz", "question": "Password plus a phone code is called what?",
+     "options": ["A) MFA", "B) DNS", "C) CDN"],
+     "answer_index": 0, "answer": "A) MFA",
+     "explain": "A door with a key and a PIN pad", "pause": 5,
+     "say": "Next. A password plus a code from your phone is called what? A, MFA. B, DNS. Or C, CDN?",
+     "say_answer": "A, MFA. Key and PIN pad."},
+
+    {"type": "recap", "heading": "Recap: Day 0 done", "icon": "✅",
+     "items": [
+       {"icon": "🪪", "label": "Authentication", "text": "ID; authorization = key card"},
+       {"icon": "🔒", "label": "Encryption", "text": "At rest = safe, in transit = truck"},
+       {"icon": "🛡️", "label": "Least privilege", "text": "Only the access needed"},
+       {"icon": "📜", "label": "Recipe", "text": "IaC: identical every time"},
+       {"icon": "💰", "label": "CapEx / OpEx", "text": "Buy servers / rent cloud"},
+       {"icon": "🎯", "label": "Exam", "text": "Business need → service"}],
+     "beats": [
+       {"say": "Recap. Authentication is ID, authorization is the key card. Encryption at rest is the safe, in transit is the truck. Least privilege gives only the access needed. Infrastructure as Code is a recipe. CapEx buys servers, OpEx rents cloud. And every exam question is a business need, matched to a service.", "show": 6, "final": true}]},
+
+    {"type": "key", "icon": "🚀", "statement": "Next up: **Day 1**, the real exam content",
+     "sub": "How much the provider manages: SaaS, PaaS, IaaS",
+     "beats": [{"say": "That's Day zero done. You now speak the language. Next up is Day one, where the real exam content begins, including how much the provider manages for you with SaaS, PaaS and IaaS. See you there!"}]}
+  ]
+}

@@ -126,6 +126,6 @@
     {"say": "Stop guessing capacity belongs to Reliability.", "show": 2},
     {"say": "Go global in minutes and serverless belong to Performance Efficiency.", "show": 3},
     {"say": "Consumption model belongs to Cost Optimization.", "show": 4},
-    {"say": "And the Well-Architected Tool is the free review of your workload. Next up: video four, the Cloud Adoption Framework and the seven Rs of migration.", "show": 5, "final": true}]}
+    {"say": "And the Well-Architected Tool is the free review of your workload. Next up: video four, the Cloud Adoption Framework. Then video five: the seven Rs of migration.", "show": 5, "final": true}]}
  ]
 }
