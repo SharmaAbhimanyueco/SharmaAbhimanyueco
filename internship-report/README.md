@@ -4,11 +4,12 @@ This is my industry internship report for the BSc in Economics & Analytics at CH
 be University), Pune Lavasa Campus. The internship was at Navigate Human Resources Consultants,
 Ahmedabad.
 
-The report was reformatted to match a reference report built on the same college template. Two
+The report was reformatted to match a reference report built on the same college template. Three
 things were added:
 
 - an SDG Alignment chapter;
-- week-by-week progress reports.
+- week-by-week progress reports;
+- the final presentation, with a QR code to it in Appendix 3.
 
 None of the existing text was changed.
 
@@ -22,9 +23,10 @@ None of the existing text was changed.
 | [`FIXES.md`](FIXES.md) | What was wrong, section by section, how each problem was fixed, and nine points to check before submitting |
 | [`PROGRESS_REPORT.md`](PROGRESS_REPORT.md) | The week-by-week progress report, 22 June to 16 November 2026. The report has the same text in Appendix 2. |
 | [`APPENDIX_1_HANDWRITTEN.md`](APPENDIX_1_HANDWRITTEN.md) | The text to write by hand in the five Appendix 1 reflection boxes, with how much fits on each page |
-| [`content/`](content) | The new text: `sdg_alignment.json` (chapter 4) and `progress_reports.json` (Appendix 2) |
+| [`presentation/`](presentation) | The final presentation: 18 slides as a PowerPoint file and a PDF, and a page that shows every slide. The QR codes in Appendix 3 and on the last slide open this page. |
+| [`content/`](content) | The new text: `sdg_alignment.json` (chapter 4), `progress_reports.json` (Appendix 2), and `appendix3.json` with `presentation_qr.png` (Appendix 3) |
 | [`source/`](source) | The original report, untouched |
-| [`tools/`](tools) | The scripts that build and check the report |
+| [`tools/`](tools) | The scripts that build and check the report, and `build_deck.js` and `make_qr.py` for the presentation and its QR code |
 
 ## What changed
 
@@ -48,6 +50,8 @@ None of the existing text was changed.
   5. BM25 and hybrid retrieval, which brought the AI cost down from about ₹1.5 lakh to about
      ₹2,500 a month;
   6. stabilisation and handover.
+- **Appendix 3.** A QR code that opens the final presentation, with a line saying what it opens
+  and the URL as a link. The report is still 66 pages.
 
 [FIXES.md](FIXES.md) lists every change.
 
@@ -114,10 +118,77 @@ The `tools/analysis/` folder has the comparison tools:
 The project skill `.claude/skills/internship-report-formatting` explains the whole workflow for
 the next report.
 
+## The presentation
+
+[`presentation/`](presentation) has the final presentation, 18 slides with speaker notes:
+
+- `Final_Presentation_Abhimanyu_Sharma.pptx`, to present from;
+- the same slides as a PDF;
+- `README.md`, the page the QR codes open. It shows every slide and links to both files and to
+  the report.
+
+Both QR codes, in Appendix 3 and on the last slide, encode
+`https://github.com/SharmaAbhimanyueco/SharmaAbhimanyueco/tree/main/internship-report/presentation`.
+The address stays the same when the files in that folder change, so you can replace the slides
+with your own without reprinting the report. Replace both files and the images in `slides/`.
+
+### Rebuilding the slides
+
+`tools/build_deck.js` builds the deck with pptxgenjs. It needs:
+
+- Node.js with `pptxgenjs`, `react`, `react-dom`, `react-icons` and `sharp`;
+- Claude's pptx skill, for its `apply_theme.js`;
+- `segno` for the QR code (`pip install segno`), and `zxing-cpp` and `Pillow` for the check
+  that the code decodes back to its URL.
+
+From this folder, make a working folder:
+
+```bash
+mkdir -p /tmp/deck
+```
+
+Make the navy QR code for the last slide:
+
+```bash
+python3 tools/make_qr.py https://github.com/SharmaAbhimanyueco/SharmaAbhimanyueco/tree/main/internship-report/presentation /tmp/deck/qr.png --color 14213D
+```
+
+Take the university logo from the original report:
+
+```bash
+python3 -I -c 'import sys, zipfile; open(sys.argv[2], "wb").write(zipfile.ZipFile(sys.argv[1]).read("word/media/image9.png"))' source/Internship_Report_Abhimanyu_Sharma_original.docx /tmp/deck/logo.png
+```
+
+Build the deck:
+
+```bash
+NODE_PATH=<node_modules folder> PPTX_SKILL=<pptx skill folder> node tools/build_deck.js /tmp/deck/deck.pptx /tmp/deck/logo.png /tmp/deck/qr.png
+```
+
+Render it to PDF:
+
+```bash
+soffice --headless --convert-to pdf --outdir /tmp/deck /tmp/deck/deck.pptx
+```
+
+Make the slide images for the page:
+
+```bash
+pdftoppm -jpeg -jpegopt quality=85 -scale-to-x 1280 -scale-to-y 720 /tmp/deck/deck.pdf presentation/slides/slide
+```
+
+Then copy `deck.pptx` and `deck.pdf` over the two files in `presentation/`.
+
+The black QR code in the report is `content/presentation_qr.png`. If the address ever changes,
+remake it with `tools/make_qr.py`, change `url` in `content/appendix3.json`, rebuild the report
+and remake the navy code for the deck.
+
 ## Before you submit
 
 Write the five Appendix 1 boxes by hand after printing. The text is in
 [APPENDIX_1_HANDWRITTEN.md](APPENDIX_1_HANDWRITTEN.md).
+
+Scan the printed QR code in Appendix 3 once with your phone to check that it opens the slides.
 
 Read the last section of [FIXES.md](FIXES.md). It lists nine content points that were left
 unchanged on purpose:
@@ -126,7 +197,7 @@ unchanged on purpose:
 - VI vs V semester;
 - 16 vs 18 August as the end of the first term;
 - the missing department line on the cover;
-- Appendix 3, which has no slides yet;
+- Appendix 3, which has a QR code instead of printed slides;
 - the empty screenshot boxes;
 - the NDA scope;
 - two other points.

@@ -27,6 +27,9 @@ The only text changes are these:
 - **Appendix 1.** The five box titles were moved into the five boxes. Their wording is unchanged.
 - **New text.** The SDG Alignment chapter and the six progress reports in Appendix 2 were
   added. Both are in `content/`.
+- **Appendix 3.** A line of text, a QR code and the URL it opens were added under the heading.
+  They lead to the final presentation in [`presentation/`](presentation). The text is in
+  `content/appendix3.json`.
 
 ## Page setup
 
@@ -149,6 +152,14 @@ The original had only the two screenshot boxes. Six progress reports covering 21
 added before them, in the reference's layout. The text is in `content/progress_reports.json`;
 a readable copy is in [PROGRESS_REPORT.md](PROGRESS_REPORT.md).
 
+## Appendix 3: Final Presentation Slides
+
+The original had only the heading. It now has a line saying what the QR code opens, the QR code
+(5 cm) and the URL as a link. The QR code opens [`presentation/`](presentation), which shows
+every slide and has the slides as a PowerPoint file and a PDF. The layout is in
+[FORMATTING_RULES.md](FORMATTING_RULES.md) §16. The report is still 66 pages, and pages 1–65 are
+unchanged.
+
 ## Deliberate differences from the reference
 
 - **Progress-report tables.** Their width is fitted to this report's 15.92 cm text width; the
@@ -178,15 +189,18 @@ These are content questions, so they were left as they are.
    "School of Sciences"; this cover does not.
 5. **Appendix 1 heading.** The contents entry reads "Appendix 1: Learning and Reflection
    (Handwritten)"; the heading has no "(Handwritten)".
-6. **Unfinished appendices.** Appendix 3 (final presentation slides) has no slides yet, and
-   the two screenshot boxes in Appendix 2 (Figures A2.1 and A2.2) are empty.
+6. **Unfinished appendices.** The two screenshot boxes in Appendix 2 (Figures A2.1 and A2.2)
+   are empty. Appendix 3 has a QR code to the slides instead of printed slides. If your
+   department wants the slides on paper, print them from [`presentation/`](presentation) and
+   add them after the QR code.
 7. **Start date.** §1.1 and Internship Details give 13 July 2026 as the start date. Progress
    report 1 covers 22 June to 12 July 2026, the website work done before the formal internship,
    as you described.
 8. **Confidentiality.** Chapter 1 says that, because of the NDA, the report describes Needle
-   "without its internal design". The SDG chapter and the progress reports now name the
-   retrieval methods (BM25, vector search, memory data files) and the cost figures, as you
-   asked. Check that this is within what the NDA allows.
+   "without its internal design". The SDG chapter, the progress reports and the presentation
+   now name the retrieval methods (BM25, vector search, memory data files), the Gemini API and
+   the cost figures, as you asked. The report and the slides are public on GitHub, and the QR
+   code points there. Check that this is within what the NDA allows.
 9. **Page numbers.** They were measured from the LibreOffice rendering. Word or Google Docs can
    break a page a few lines differently, so check the contents page once in the program you
    print from.

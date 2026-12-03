@@ -1,6 +1,6 @@
 ---
 name: internship-report-formatting
-description: Reformat a CHRIST (Deemed to be University) Pune Lavasa BSc internship or industry-project report (.docx) to match a reference report on the same college template. The report's text is not changed. The skill also adds an SDG Alignment chapter and week-wise progress reports (Appendix 2), and recomputes the contents page numbers from a rendered PDF. Use when asked to compare an internship report with a reference report side by side, fix its formatting, apply "the exact formatting rules", add SDG alignment or progress reports, or rebuild the report after edits.
+description: Reformat a CHRIST (Deemed to be University) Pune Lavasa BSc internship or industry-project report (.docx) to match a reference report on the same college template. The report's text is not changed. The skill also adds an SDG Alignment chapter and week-wise progress reports (Appendix 2), builds the final presentation and puts a QR code to it in Appendix 3, and recomputes the contents page numbers from a rendered PDF. Use when asked to compare an internship report with a reference report side by side, fix its formatting, apply "the exact formatting rules", add SDG alignment or progress reports, make the final presentation or attach a QR code to it, or rebuild the report after edits.
 ---
 
 # Internship report formatting
@@ -15,7 +15,10 @@ Everything this skill needs is in `internship-report/` at the repository root:
 | `tools/build.sh` | Full build. Repeats until the contents page numbers stop changing. |
 | `tools/content_check.py` | Proves the text was not changed |
 | `tools/analysis/` | Dumps formatting, renders pages side by side and measures layout |
-| `content/*.json` | Text of the SDG chapter and the progress reports |
+| `content/*.json` | Text of the SDG chapter, the progress reports and the Appendix 3 QR page |
+| `tools/build_deck.js` | Builds the final presentation with pptxgenjs (structured deck, speaker notes) |
+| `tools/make_qr.py` | Makes a QR code PNG and checks that it decodes back to its URL |
+| `presentation/` | The deck, its PDF, slide images and the README page that the QR codes open |
 
 ## Workflow
 
@@ -63,6 +66,18 @@ Everything this skill needs is in `internship-report/` at the repository root:
 8. **Report content problems to the user; do not edit them.** Examples: two course codes,
    VI vs V semester, mismatched dates, NDA scope. Also say that the page numbers come from
    LibreOffice and should be checked once in Word or Google Docs.
+9. **Final presentation and its QR code, when asked.**
+   - Build the deck with `tools/build_deck.js`. Take every fact from the built report, the
+     letters included, and add nothing new. Render every slide and look at it before
+     publishing.
+   - Publish it in `presentation/`: the .pptx, a PDF, 1280 × 720 slide images and a README that
+     shows every slide and links to both files and the report PDF. A GitHub folder page works
+     on any phone, with or without PowerPoint.
+   - Point the QR code at that folder on the default branch. Check first that the repository is
+     public, or everyone else gets a 404. Then the address survives new versions of the slides.
+   - Make the code with `tools/make_qr.py`, set `url` in `content/appendix3.json` and rebuild.
+     Decode the QR code from the rendered last page (zxing-cpp) and check that pages before it
+     did not change.
 
 ## Content schemas
 
@@ -87,6 +102,15 @@ Everything this skill needs is in `internship-report/` at the repository root:
               "learnings": [{"heading": "Conceptual Learning:", "bullets": ["…"]},
                             {"heading": "Technical Skills:", "bullets": ["…"]},
                             {"heading": "Practical Exposure:", "bullets": ["…"]}]}]}
+```
+
+`content/appendix3.json` (optional; without it Appendix 3 keeps only its heading):
+
+```json
+{"intro": "Scan the QR code to view the final presentation slides. …",
+ "url": "https://github.com/<owner>/<repo>/tree/main/internship-report/presentation",
+ "qr_image": "presentation_qr.png",
+ "qr_width_cm": 5.0}
 ```
 
 - `**bold**` inside any string is rendered bold.

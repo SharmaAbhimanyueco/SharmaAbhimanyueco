@@ -222,3 +222,15 @@ The reference's two progress tables are 16.51 cm wide: columns of 4.23 + 12.28 c
 ## 16. Appendix 3
 
 The title "Appendix 3: Final Presentation Slides" is Heading 1 and starts a new page.
+
+This report puts a QR code to the slides under the title instead of printed slides. The layout
+below is this report's own, not taken from the reference:
+
+| Element | Rule |
+|---|---|
+| Line of text | What the QR code opens, 12 pt, centred, 10 / 10 pt, line 1.15 |
+| QR code | Inline picture 5.0 × 5.0 cm, centred, 12 pt before, 6 pt after, line 1.0, kept with the next line |
+| URL | 10 pt, centred, 0 / 10 pt, line 1.0, on one line. A link in the .docx and the PDF, black and not underlined, so it prints as plain text. |
+| QR code image | Black on white, error correction level Q (survives about 25% damage), a quiet zone of 4 modules. `tools/make_qr.py` makes it and checks that it decodes back to the URL. |
+
+At 5 cm each module of the code is about 0.9 mm, which a phone reads easily from a printed page.

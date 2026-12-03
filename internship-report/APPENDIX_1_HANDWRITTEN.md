@@ -226,4 +226,6 @@ These are not for your handwriting:
 - **The two boxes at the end of Appendix 2.** They are captioned "Figure A2.1: Home page of
   navigatehr.in" and "Figure A2.2: Navigate Wisdom blog on navigatehr.in". Paste a printed
   screenshot of each.
-- **Appendix 3: Final Presentation Slides.** Insert your printed slides here.
+- **Appendix 3: Final Presentation Slides.** This page now has a QR code that opens your slides,
+  so nothing needs to be written or inserted there. If your department wants the slides on
+  paper as well, print them from [`presentation/`](presentation) and add them after this page.

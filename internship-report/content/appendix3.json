@@ -1,0 +1,7 @@
+{
+  "_note": "Text placed under the 'Appendix 3: Final Presentation Slides' heading by tools/fix_report.py. qr_image is made from url with tools/make_qr.py and printed qr_width_cm wide; the URL line under it is a link in the .docx and the PDF.",
+  "intro": "Scan the QR code to view the final presentation slides. The page also has the slides as a PowerPoint file and as a PDF, and a copy of this report.",
+  "url": "https://github.com/SharmaAbhimanyueco/SharmaAbhimanyueco/tree/main/internship-report/presentation",
+  "qr_image": "presentation_qr.png",
+  "qr_width_cm": 5.0
+}

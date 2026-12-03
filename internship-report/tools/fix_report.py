@@ -8,7 +8,9 @@ Copies <in_unpacked> (an unzipped .docx) to <out_unpacked> and edits it there:
     captions, source lines, tables, references, appendices), headers and footers, section setup;
   * rebuilds the table of contents with tab-aligned page numbers and links;
   * inserts "4. SDG Alignment" (content_dir/sdg_alignment.json) and renumbers the two chapters
-    after it; inserts the progress reports (content_dir/progress_reports.json) into Appendix 2.
+    after it; inserts the progress reports (content_dir/progress_reports.json) into Appendix 2;
+  * if content_dir/appendix3.json exists, puts its QR code (a PNG in content_dir), a line of
+    text and the linked URL under the Appendix 3 heading.
 Page numbers for the contents page and the lists of figures and tables come from pages.json
 (written by toc_pages.py from a rendered PDF); without it they are left as 0 for a first pass.
 The list of targets toc_pages.py needs is written next to <out_unpacked> as toc_targets.json.
@@ -802,6 +804,61 @@ def main():
             elif t.startswith('Appendix 3'):
                 heading(el, 1, page_break=True)
         el = el.getnext()
+
+    # ---------------------------------------------------------------- Appendix 3: QR code to the slides
+    a3_json = os.path.join(cdir, 'appendix3.json')
+    if os.path.exists(a3_json):
+        a3c = json.load(open(a3_json, encoding='utf-8'))
+        a3 = find('Appendix 3: Final Presentation Slides')
+        media = 'presentation_qr.png'
+        png = open(os.path.join(cdir, a3c['qr_image']), 'rb').read()
+        assert png[:8] == b'\x89PNG\r\n\x1a\n', 'qr_image must be a PNG'
+        px_w, px_h = int.from_bytes(png[16:20], 'big'), int.from_bytes(png[20:24], 'big')
+        os.makedirs(os.path.join(wd, 'media'), exist_ok=True)
+        open(os.path.join(wd, 'media', media), 'wb').write(png)
+        rels_path = os.path.join(wd, '_rels', 'document.xml.rels')
+        rt = etree.parse(rels_path)
+        used = {e.get('Id') for e in rt.getroot()}
+
+        def new_rid():
+            n = 1
+            while 'rId%d' % n in used:
+                n += 1
+            used.add('rId%d' % n)
+            return 'rId%d' % n
+
+        img_rid, link_rid = new_rid(), new_rid()
+        rel = '{http://schemas.openxmlformats.org/package/2006/relationships}Relationship'
+        etree.SubElement(rt.getroot(), rel, Id=img_rid, Type=R + '/image', Target='media/' + media)
+        etree.SubElement(rt.getroot(), rel, Id=link_rid, Type=R + '/hyperlink', Target=a3c['url'],
+                         TargetMode='External')
+        rt.write(rels_path, xml_declaration=True, encoding='UTF-8', standalone=True)
+        cx = int(round(a3c['qr_width_cm'] * 360000))           # 360000 EMU to the centimetre
+        cy = int(round(cx * px_h / px_w))
+        doc_pr = 1 + max([int(e.get('id')) for e in body.iter('{%s}docPr' % WP)] or [0])
+        pic = ('<w:r><w:drawing><wp:inline xmlns:wp="%s" xmlns:a="%s" '
+               'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" '
+               'distT="0" distB="0" distL="0" distR="0"><wp:extent cx="%d" cy="%d"/>'
+               '<wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="%d" name="%s" descr="%s"/>'
+               '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>'
+               '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+               '<pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="%s"/><pic:cNvPicPr/></pic:nvPicPr>'
+               '<pic:blipFill><a:blip r:embed="%s"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+               '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="%d" cy="%d"/></a:xfrm>'
+               '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData>'
+               '</a:graphic></wp:inline></w:drawing></w:r>') % (
+            WP, A, cx, cy, doc_pr, media, escape('QR code: ' + a3c['url'], {'"': '&quot;'}), media,
+            img_rid, cx, cy)
+        r20 = rpr_xml(20)
+        link = '<w:hyperlink r:id="%s" w:history="1"><w:r>%s<w:t xml:space="preserve">%s</w:t></w:r></w:hyperlink>' % (
+            link_rid, r20, escape(a3c['url']))
+        xml = (p_xml(r_xml(a3c['intro']), 200, 200, 276, 'center')
+               + p_xml(pic, 240, 120, 240, 'center', keep_next=True)
+               + p_xml(link, 0, 200, 240, 'center', mark=r20))
+        prev = a3
+        for e in frag(xml):
+            prev.addnext(e)
+            prev = e
 
     # ---------------------------------------------------------------- headers and footers
     rels = etree.parse(os.path.join(wd, '_rels', 'document.xml.rels')).getroot()
