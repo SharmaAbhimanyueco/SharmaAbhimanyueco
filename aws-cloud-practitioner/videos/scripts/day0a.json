@@ -1,0 +1,481 @@
+{
+ "title": "What the cloud replaces",
+ "kicker": "Day 0 · Video 1 of 3",
+ "voice": "af_heart",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "title",
+   "icon": "☁️",
+   "kicker": "Day 0 · Video 1 of 3",
+   "title": "What the cloud replaces",
+   "subtitle": "The big picture and the computing words",
+   "beats": [
+    {
+     "say": "Welcome to Day zero! No exam content yet, just the everyday words that every AWS service is built on. Don't memorize anything. Just make each picture make sense."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "Before we start: what does AWS actually do for a company?",
+   "options": [
+    "A) Sells companies their own servers to keep",
+    "B) Rents servers, storage, networking and security over the internet",
+    "C) Only builds websites for customers"
+   ],
+   "answer_index": 1,
+   "answer": "B) It rents IT over the internet, by the hour",
+   "explain": "AWS rents the IT pieces, you don't buy them",
+   "pause": 5,
+   "say": "Before we start: what does AWS actually do for a company? A, sells them servers to keep. B, rents servers, storage, networking and security over the internet. Or C, only builds websites?",
+   "say_answer": "It's B. AWS rents it all. Keep that in mind; we'll see exactly why in a moment."
+  },
+  {
+   "type": "points",
+   "heading": "Open an online shoe shop (before the cloud)",
+   "icon": "👟",
+   "items": [
+    {
+     "icon": "🖥️",
+     "label": "Servers",
+     "text": "Buy powerful computers"
+    },
+    {
+     "icon": "🏢",
+     "label": "Data center",
+     "text": "A cold room to keep them in"
+    },
+    {
+     "icon": "🌐",
+     "label": "Networking",
+     "text": "Connect them to the internet"
+    },
+    {
+     "icon": "🗄️",
+     "label": "Storage + databases",
+     "text": "Photos and customer data"
+    },
+    {
+     "icon": "🛡️",
+     "label": "Security",
+     "text": "Keep hackers out"
+    },
+    {
+     "icon": "💸",
+     "label": "Pay for idle time",
+     "text": "Power, cooling, guards at 3 AM"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Imagine you open an online shoe shop. Before the cloud, you did everything yourself.",
+     "show": 0
+    },
+    {
+     "say": "First, buy servers. Those are powerful computers.",
+     "show": 1
+    },
+    {
+     "say": "Put them in a cold, secure room: a data center.",
+     "show": 2
+    },
+    {
+     "say": "Connect them to the internet: networking.",
+     "show": 3
+    },
+    {
+     "say": "Store photos and customer data: storage and databases.",
+     "show": 4
+    },
+    {
+     "say": "Protect it all from hackers: security.",
+     "show": 5
+    },
+    {
+     "say": "And pay for power, cooling and guards, even when nobody shops at three in the morning.",
+     "show": 6,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "key",
+   "icon": "🏷️",
+   "statement": "AWS **rents** you all of this over the internet, **by the hour**",
+   "sub": "Every AWS service is one piece of that list, rented",
+   "beats": [
+    {
+     "say": "Here's the entire idea of cloud computing. AWS rents you all of this over the internet, by the hour. Every AWS service is one piece of that list, rented.",
+     "pause": 2
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "heading": "Computing words in this video",
+   "icon": "💻",
+   "cols": 1,
+   "items": [
+    {
+     "icon": "🖥️",
+     "label": "Server + data center",
+     "text": "The computer and its building"
+    },
+    {
+     "icon": "🧱",
+     "label": "OS + patching",
+     "text": "Base software and its updates"
+    },
+    {
+     "icon": "🏠",
+     "label": "Virtual machine",
+     "text": "Many pretend computers in one"
+    },
+    {
+     "icon": "🍱",
+     "label": "Container, serverless",
+     "text": "Lighter ways to run code"
+    },
+    {
+     "icon": "📈",
+     "label": "Scaling + load balancer",
+     "text": "Handling more visitors"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Today's words come in five groups: servers and data centers, the operating system and patching, virtual machines, containers and serverless, and finally scaling and load balancers.",
+     "show": 5,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "heading": "Servers and the basics",
+   "columns": [
+    "Word",
+    "Plain English",
+    "Analogy"
+   ],
+   "rows": [
+    [
+     "**Server**",
+     "Computer that serves requests",
+     "A waiter"
+    ],
+    [
+     "**Data center**",
+     "Building full of servers",
+     "Warehouse of kitchens"
+    ],
+    [
+     "**Operating system**",
+     "Base software: Windows, Linux",
+     "Plumbing and electricity"
+    ],
+    [
+     "**Patching**",
+     "Installing fixes and updates",
+     "Fixing wall cracks"
+    ]
+   ],
+   "beats": [
+    {
+     "say": "A server is a computer that serves requests from other computers, like sending you a web page. Think of a waiter.",
+     "show": 1
+    },
+    {
+     "say": "A data center is a building full of servers, with power, cooling and security. A warehouse of waiters' kitchens.",
+     "show": 2
+    },
+    {
+     "say": "The operating system, or OS, is the base software, like Windows or Linux. The building's plumbing and electricity.",
+     "show": 3
+    },
+    {
+     "say": "Patching means installing updates to fix bugs and security holes. It's fixing the cracks in your walls before burglars find them.",
+     "show": 4,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "heading": "Virtualization: one house, many apartments",
+   "steps": [
+    {
+     "icon": "🏠",
+     "label": "One big computer",
+     "text": "A whole house"
+    },
+    {
+     "icon": "🧱",
+     "label": "Hypervisor",
+     "text": "Landlord builds the walls"
+    },
+    {
+     "icon": "🏢",
+     "label": "Virtual machines",
+     "text": "Separate apartments"
+    },
+    {
+     "icon": "🔑",
+     "label": "Instance",
+     "text": "Your rented apartment"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Virtualization means splitting one physical computer into many pretend computers. Picture one big house.",
+     "show": 1
+    },
+    {
+     "say": "The hypervisor is the software that does the splitting and keeps everyone apart: the landlord who builds the walls.",
+     "show": 2
+    },
+    {
+     "say": "Each apartment is a virtual machine, or VM. It acts like a whole computer, but it's a slice of a bigger one.",
+     "show": 3
+    },
+    {
+     "say": "In AWS, one virtual machine you rent is called an instance. Your rented apartment.",
+     "show": 4,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "A company rents one virtual machine from AWS. What does AWS call it?",
+   "options": [
+    "A) A hypervisor",
+    "B) A data center",
+    "C) An instance"
+   ],
+   "answer_index": 2,
+   "answer": "C) An instance",
+   "explain": "Your rented apartment",
+   "pause": 5,
+   "say": "Next one. A company rents one virtual machine from AWS. What does AWS call it? A, a hypervisor. B, a data center. Or C, an instance?",
+   "say_answer": "C, an instance. Your rented apartment. The hypervisor is the landlord, not the apartment."
+  },
+  {
+   "type": "table",
+   "heading": "Three ways to run your code",
+   "columns": [
+    "Word",
+    "Plain English",
+    "Analogy"
+   ],
+   "rows": [
+    [
+     "**Instance**",
+     "A virtual machine you rent",
+     "Rented apartment"
+    ],
+    [
+     "**Container**",
+     "App plus everything it needs",
+     "A lunchbox"
+    ],
+    [
+     "**Serverless**",
+     "Give code, never see a server",
+     "A taxi"
+    ]
+   ],
+   "beats": [
+    {
+     "say": "Three ways to run code. An instance is your apartment. You look after it.",
+     "show": 1
+    },
+    {
+     "say": "A container packages an app with everything it needs, to run anywhere. A lunchbox: meal plus utensils.",
+     "show": 2
+    },
+    {
+     "say": "Serverless means you give AWS your code and it runs only when needed. You never see or manage a server. Like taking a taxi instead of owning a car. Exam tip: serverless doesn't mean no servers. It means you don't manage them.",
+     "show": 3,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "mnemonic",
+   "heading": "Three ways to run code: say ALT",
+   "letters": [
+    {
+     "letter": "A",
+     "word": "Apartment (instance)"
+    },
+    {
+     "letter": "L",
+     "word": "Lunchbox (container)"
+    },
+    {
+     "letter": "T",
+     "word": "Taxi (serverless)"
+    }
+   ],
+   "phrase": "ALT: Apartment, Lunchbox, Taxi",
+   "beats": [
+    {
+     "say": "Here's a memory trick. A, apartment, that's the instance.",
+     "show": 1
+    },
+    {
+     "say": "L, lunchbox, that's the container.",
+     "show": 2
+    },
+    {
+     "say": "T, taxi, that's serverless.",
+     "show": 3
+    },
+    {
+     "say": "ALT. Apartment, lunchbox, taxi. Say it out loud with me.",
+     "show": 4,
+     "pause": 3
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "A company wants to run code without ever seeing or managing a server. Which idea fits?",
+   "options": [
+    "A) Serverless",
+    "B) Instance",
+    "C) Patching"
+   ],
+   "answer_index": 0,
+   "answer": "A) Serverless",
+   "explain": "The taxi: you don't care which car comes",
+   "pause": 5,
+   "say": "Scenario time. A company wants to run code without ever seeing or managing a server. Which idea fits? A, serverless. B, instance. Or C, patching?",
+   "say_answer": "A, serverless. The taxi. You don't care which car comes."
+  },
+  {
+   "type": "versus",
+   "heading": "Scaling: handling more work",
+   "left": {
+    "icon": "🍳",
+    "label": "Vertical",
+    "text": "A bigger kitchen"
+   },
+   "right": {
+    "icon": "🏘️",
+    "label": "Horizontal",
+    "text": "More kitchens"
+   },
+   "takeaway": "Scaling = handling more (or less) work",
+   "beats": [
+    {
+     "say": "Scaling means handling more, or less, work.",
+     "show": 0
+    },
+    {
+     "say": "Vertical scaling is a bigger kitchen. One server, made more powerful.",
+     "show": 1
+    },
+    {
+     "say": "Horizontal scaling is more kitchens. More servers, sharing the work.",
+     "show": 2
+    },
+    {
+     "say": "Vertical, bigger. Horizontal, more.",
+     "show": 3,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "key",
+   "icon": "🍽️",
+   "statement": "**Load balancer** = the restaurant host",
+   "sub": "Spreads visitors across many servers so none is overloaded",
+   "beats": [
+    {
+     "say": "With many kitchens, who decides which one gets each customer? The load balancer. It spreads visitors across many servers so none is overloaded, like a restaurant host seating guests.",
+     "pause": 2
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "Your shop adds MORE servers to cope with a sale. Which kind of scaling is that?",
+   "options": [
+    "A) Vertical: a bigger kitchen",
+    "B) Horizontal: more kitchens"
+   ],
+   "answer_index": 1,
+   "answer": "B) Horizontal",
+   "explain": "More servers means more kitchens",
+   "pause": 5,
+   "say": "Rapid round. Your shop adds more servers to cope with a sale. Is that A, vertical, a bigger kitchen? Or B, horizontal, more kitchens?",
+   "say_answer": "B, horizontal. More kitchens."
+  },
+  {
+   "type": "quiz",
+   "question": "Which tool seats visitors at different servers so none is overloaded?",
+   "options": [
+    "A) Load balancer",
+    "B) Hypervisor",
+    "C) Container"
+   ],
+   "answer_index": 0,
+   "answer": "A) Load balancer",
+   "explain": "The restaurant host",
+   "pause": 5,
+   "say": "Next. Which tool seats visitors at different servers so none is overloaded? A, load balancer. B, hypervisor. Or C, container?",
+   "say_answer": "A, load balancer. The restaurant host."
+  },
+  {
+   "type": "recap",
+   "heading": "Recap: what the cloud replaces",
+   "icon": "✅",
+   "items": [
+    {
+     "icon": "🏷️",
+     "label": "Cloud",
+     "text": "Rent IT by the hour"
+    },
+    {
+     "icon": "🖥️",
+     "label": "Server",
+     "text": "Waiter, in a data center"
+    },
+    {
+     "icon": "🏠",
+     "label": "VM / instance",
+     "text": "Apartment; hypervisor = landlord"
+    },
+    {
+     "icon": "🍱",
+     "label": "ALT",
+     "text": "Apartment, Lunchbox, Taxi"
+    },
+    {
+     "icon": "📈",
+     "label": "Scaling",
+     "text": "Bigger kitchen or more kitchens"
+    },
+    {
+     "icon": "🍽️",
+     "label": "Load balancer",
+     "text": "The restaurant host"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Recap. The cloud rents IT by the hour. A server is a waiter in a data center. An instance is an apartment, and the hypervisor is the landlord. Apartment, lunchbox, taxi. Scaling is a bigger kitchen or more kitchens, and the load balancer is the restaurant host.",
+     "show": 6,
+     "final": true
+    },
+    {
+     "say": "Next step: watch video two, about storage, databases and networks."
+    }
+   ]
+  }
+ ]
+}

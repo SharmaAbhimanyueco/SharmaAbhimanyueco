@@ -1,0 +1,512 @@
+{
+ "title": "Storage, databases and networks",
+ "kicker": "Day 0 · Video 2 of 3",
+ "voice": "af_heart",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "title",
+   "icon": "🗄️",
+   "kicker": "Day 0 · Video 2 of 3",
+   "title": "Storage, databases and networks",
+   "subtitle": "Cupboards, filing cabinets and roads",
+   "beats": [
+    {
+     "say": "Welcome back! Today: where data lives, and how computers talk. Every word gets a picture, so nothing needs memorizing."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "Before we start: your laptop's hard drive is which kind of storage?",
+   "options": [
+    "A) Block storage",
+    "B) File storage",
+    "C) Object storage"
+   ],
+   "answer_index": 0,
+   "answer": "A) Block storage",
+   "explain": "A raw disk attached to one computer",
+   "pause": 5,
+   "say": "Before we start: your laptop's hard drive is which kind of storage? A, block. B, file. Or C, object?",
+   "say_answer": "It's A, block storage. Keep that in mind; we'll see why."
+  },
+  {
+   "type": "points",
+   "heading": "Four groups of words",
+   "icon": "🧭",
+   "cols": 1,
+   "items": [
+    {
+     "icon": "🗄️",
+     "label": "Storage",
+     "text": "Where files are kept"
+    },
+    {
+     "icon": "📚",
+     "label": "Databases",
+     "text": "Searchable data"
+    },
+    {
+     "icon": "🛣️",
+     "label": "Network basics",
+     "text": "Roads, addresses, names"
+    },
+    {
+     "icon": "🏘️",
+     "label": "Private networks",
+     "text": "Gated communities and speed"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Four groups today: storage, databases, network basics, and private networks plus speed.",
+     "show": 4,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "heading": "Storage: where data is kept",
+   "columns": [
+    "Word",
+    "Plain English",
+    "Analogy"
+   ],
+   "rows": [
+    [
+     "**Storage**",
+     "Where files and data are kept",
+     "Cupboards"
+    ],
+    [
+     "**Block**",
+     "Raw disk on one computer",
+     "Laptop hard drive"
+    ],
+    [
+     "**File**",
+     "Shared folder, many users",
+     "Office S: drive"
+    ],
+    [
+     "**Object**",
+     "Any file, unique URL, huge",
+     "Valet coat check"
+    ],
+    [
+     "**Backup / Snapshot**",
+     "Copy at a moment in time",
+     "Photo of your cupboard"
+    ]
+   ],
+   "beats": [
+    {
+     "say": "Storage is simply where files and data are kept. Think of cupboards.",
+     "show": 1
+    },
+    {
+     "say": "Block storage is a raw disk attached to one computer, like the hard drive inside your laptop.",
+     "show": 2
+    },
+    {
+     "say": "File storage is a shared folder many computers can open at once, like a shared office drive.",
+     "show": 3
+    },
+    {
+     "say": "Object storage keeps any file with a unique address, nearly unlimited. A valet coat check: hand in a coat, get a ticket, get that exact coat back.",
+     "show": 4
+    },
+    {
+     "say": "A backup or snapshot is a copy of your data at a moment in time. A photo of your cupboard, in case it burns.",
+     "show": 5,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "mnemonic",
+   "heading": "Three kinds of storage: say BFO",
+   "letters": [
+    {
+     "letter": "B",
+     "word": "Block = Laptop drive"
+    },
+    {
+     "letter": "F",
+     "word": "File = Office drive"
+    },
+    {
+     "letter": "O",
+     "word": "Object = Coat check"
+    }
+   ],
+   "phrase": "BFO: Laptop, Office, Coat check",
+   "beats": [
+    {
+     "say": "Block, laptop drive.",
+     "show": 1
+    },
+    {
+     "say": "File, office drive.",
+     "show": 2
+    },
+    {
+     "say": "Object, coat check.",
+     "show": 3
+    },
+    {
+     "say": "B, F, O. Say it out loud with me.",
+     "show": 4,
+     "pause": 3
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "A company stores millions of photos, each with a unique URL. Which storage type fits?",
+   "options": [
+    "A) Block",
+    "B) File",
+    "C) Object"
+   ],
+   "answer_index": 2,
+   "answer": "C) Object storage",
+   "explain": "The coat check: ticket in, exact coat back",
+   "pause": 5,
+   "say": "Scenario. A company stores millions of photos, each with a unique address. Which storage type fits? A, block. B, file. Or C, object?",
+   "say_answer": "C, object storage. The coat check."
+  },
+  {
+   "type": "table",
+   "heading": "Databases and cache",
+   "columns": [
+    "Word",
+    "Plain English",
+    "Analogy"
+   ],
+   "rows": [
+    [
+     "**Database**",
+     "Organized, searchable data",
+     "Searchable filing cabinet"
+    ],
+    [
+     "**Relational (SQL)**",
+     "Linked tables of rows and columns",
+     "Excel sheets that link"
+    ],
+    [
+     "**NoSQL**",
+     "Flexible, very fast at huge scale",
+     "Sticky notes with labels"
+    ],
+    [
+     "**Data warehouse**",
+     "Analyzing historical data",
+     "Library archive"
+    ],
+    [
+     "**Cache**",
+     "Fast copy of popular data",
+     "Spices by the stove"
+    ]
+   ],
+   "beats": [
+    {
+     "say": "A database is an organized system for storing and searching data. A super-fast filing cabinet.",
+     "show": 1
+    },
+    {
+     "say": "A relational, or SQL, database keeps data in tables that link to each other. Excel sheets that reference each other.",
+     "show": 2
+    },
+    {
+     "say": "NoSQL is flexible, not strict tables, and very fast at huge scale. Sticky notes with a label: grab any note instantly.",
+     "show": 3
+    },
+    {
+     "say": "A data warehouse analyzes huge amounts of historical data. A library archive for research reports.",
+     "show": 4
+    },
+    {
+     "say": "A cache is a small, super-fast copy of frequently used data. Spices next to the stove, not in the basement.",
+     "show": 5,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "A company wants to analyze years of historical sales to write reports. Which word fits?",
+   "options": [
+    "A) Cache",
+    "B) Data warehouse",
+    "C) NoSQL"
+   ],
+   "answer_index": 1,
+   "answer": "B) Data warehouse",
+   "explain": "The library archive, built for research",
+   "pause": 5,
+   "say": "Scenario. A company wants to analyze years of historical sales to write reports. A, cache. B, data warehouse. Or C, NoSQL?",
+   "say_answer": "B, data warehouse. The library archive."
+  },
+  {
+   "type": "table",
+   "heading": "Network basics",
+   "columns": [
+    "Word",
+    "Plain English",
+    "Analogy"
+   ],
+   "rows": [
+    [
+     "**Network**",
+     "Computers connected to talk",
+     "Road system"
+    ],
+    [
+     "**Internet**",
+     "Giant public network",
+     "Public highways"
+    ],
+    [
+     "**IP address**",
+     "A computer's number address",
+     "House street address"
+    ],
+    [
+     "**DNS**",
+     "Names into IP addresses",
+     "Phone contacts list"
+    ]
+   ],
+   "beats": [
+    {
+     "say": "A network is computers connected so they can talk. A road system. The internet is the giant public network. Public highways.",
+     "show": 2
+    },
+    {
+     "say": "An IP address is a computer's number address on a network, like fifty-four dot twenty-three dot ten dot eight. A house's street address.",
+     "show": 3
+    },
+    {
+     "say": "DNS converts names like amazon dot com into IP addresses. Your phone's contacts list: tap Mom, it dials the number.",
+     "show": 4,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "What does DNS do?",
+   "options": [
+    "A) Scrambles your data",
+    "B) Turns names like amazon.com into IP addresses",
+    "C) Blocks hackers"
+   ],
+   "answer_index": 1,
+   "answer": "B) Names into IP addresses",
+   "explain": "Your phone's contacts list",
+   "pause": 5,
+   "say": "What does DNS do? A, scrambles your data. B, turns names into IP addresses. Or C, blocks hackers?",
+   "say_answer": "B. The phone contacts list: name in, number out."
+  },
+  {
+   "type": "table",
+   "heading": "The gated community",
+   "columns": [
+    "Word",
+    "Plain English",
+    "Analogy"
+   ],
+   "rows": [
+    [
+     "**Private network**",
+     "Not reachable from internet",
+     "Gated community"
+    ],
+    [
+     "**Subnet**",
+     "A smaller section of a network",
+     "One street inside"
+    ],
+    [
+     "**Public subnet**",
+     "Can reach the internet",
+     "Street with highway gate"
+    ],
+    [
+     "**Private subnet**",
+     "Hidden from the internet",
+     "Inner street, no gate"
+    ],
+    [
+     "**Gateway**",
+     "Entry/exit between networks",
+     "The main gate"
+    ],
+    [
+     "**Firewall**",
+     "Rules for traffic in and out",
+     "Guard with a guest list"
+    ]
+   ],
+   "beats": [
+    {
+     "say": "A private network can't be reached from the public internet. A gated community.",
+     "show": 1
+    },
+    {
+     "say": "A subnet is a smaller section of a network. One street inside the community.",
+     "show": 2
+    },
+    {
+     "say": "A public subnet can reach the internet: a street with a gate to the highway. A private subnet is hidden: an inner street with no outside gate. That's where you keep the database.",
+     "show": 4
+    },
+    {
+     "say": "A gateway is the entry and exit point between two networks. The community's main gate.",
+     "show": 5
+    },
+    {
+     "say": "A firewall is a set of rules about which traffic is allowed in or out. A security guard with a guest list.",
+     "show": 6,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "Where would you keep your database, away from the internet?",
+   "options": [
+    "A) Public subnet",
+    "B) Private subnet"
+   ],
+   "answer_index": 1,
+   "answer": "B) Private subnet",
+   "explain": "The inner street with no outside gate",
+   "pause": 5,
+   "say": "Where would you keep your database, away from the internet? A, a public subnet, or B, a private subnet?",
+   "say_answer": "B, private subnet. The inner street with no outside gate."
+  },
+  {
+   "type": "table",
+   "heading": "Speed, reach and tunnels",
+   "columns": [
+    "Word",
+    "Plain English",
+    "Analogy"
+   ],
+   "rows": [
+    [
+     "**Latency**",
+     "Delay: travel time of data",
+     "Delivery time"
+    ],
+    [
+     "**Bandwidth**",
+     "How much data at once",
+     "Lanes on the highway"
+    ],
+    [
+     "**CDN**",
+     "Copies stored in many cities",
+     "Local delivery hubs"
+    ],
+    [
+     "**VPN**",
+     "Encrypted tunnel over internet",
+     "Armored tunnel"
+    ],
+    [
+     "**On-premises**",
+     "Your servers, your building",
+     "Owning your house"
+    ]
+   ],
+   "beats": [
+    {
+     "say": "Latency is delay, how long data takes to travel. Closer warehouse, faster delivery. Bandwidth is how much data can travel at once. How many lanes the highway has.",
+     "show": 2
+    },
+    {
+     "say": "A CDN, content delivery network, stores copies of your images and videos in many cities. Local delivery hubs instead of one warehouse.",
+     "show": 3
+    },
+    {
+     "say": "A VPN is an encrypted private tunnel over the public internet. A secret armored tunnel under the highway.",
+     "show": 4
+    },
+    {
+     "say": "And on-premises, or on-prem, means your own servers in your own building. Owning your house, versus renting, which is the cloud.",
+     "show": 5,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "Videos load slowly for users far away. Which idea copies content to many cities?",
+   "options": [
+    "A) CDN",
+    "B) Firewall",
+    "C) Snapshot"
+   ],
+   "answer_index": 0,
+   "answer": "A) CDN",
+   "explain": "Local delivery hubs cut latency",
+   "pause": 5,
+   "say": "Rapid round. Videos load slowly for faraway users. Which idea copies content to many cities? A, CDN. B, firewall. Or C, snapshot?",
+   "say_answer": "A, CDN. Local delivery hubs."
+  },
+  {
+   "type": "recap",
+   "heading": "Recap: storage and networks",
+   "icon": "✅",
+   "items": [
+    {
+     "icon": "🗄️",
+     "label": "BFO",
+     "text": "Laptop, office drive, coat check"
+    },
+    {
+     "icon": "📚",
+     "label": "Databases",
+     "text": "SQL tables, NoSQL notes, warehouse"
+    },
+    {
+     "icon": "⚡",
+     "label": "Cache",
+     "text": "Spices by the stove"
+    },
+    {
+     "icon": "📇",
+     "label": "DNS",
+     "text": "Names into IP addresses"
+    },
+    {
+     "icon": "🏘️",
+     "label": "Subnets",
+     "text": "Private = no outside gate"
+    },
+    {
+     "icon": "🌍",
+     "label": "CDN / VPN",
+     "text": "Hubs and armored tunnel"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Recap. Block, file, object: laptop, office drive, coat check. Databases: SQL tables, NoSQL notes, warehouse archive. Cache, spices by the stove. DNS, names into IP addresses. Private subnets, no outside gate. CDN, local hubs. VPN, armored tunnel.",
+     "show": 6,
+     "final": true
+    },
+    {
+     "say": "Next step: watch video three, security, software and money words."
+    }
+   ]
+  }
+ ]
+}

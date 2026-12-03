@@ -1,0 +1,497 @@
+{
+ "title": "What Cloud Computing Is + The 6 Advantages",
+ "kicker": "Day 1 · Video 1 of 5",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "scenes": [
+  {
+   "type": "title",
+   "icon": "☁️",
+   "kicker": "Day 1 · Video 1 of 5",
+   "title": "What Is Cloud Computing?",
+   "subtitle": "Deployment models, IaaS/PaaS/SaaS and the 6 advantages",
+   "beats": [
+    {
+     "say": "Welcome to day one. Cloud concepts make up twenty-four percent of the exam, and this first video covers the very foundation: what the cloud is, and the six advantages AWS loves to test."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "A company buys servers for its once-a-year holiday rush. They sit idle the other eleven months. Which cloud advantage fixes that?",
+   "options": [
+    "A) Go global in minutes",
+    "B) Stop guessing capacity",
+    "C) Massive economies of scale",
+    "D) Increased durability"
+   ],
+   "answer_index": 1,
+   "answer": "B) Stop guessing capacity",
+   "explain": "You scale up for the rush and back down after.",
+   "pause": 5,
+   "say": "Before we start, a quick question. A company buys servers for its once-a-year holiday rush, and they sit idle the other eleven months. Which cloud advantage fixes that?",
+   "say_answer": "It's B, stop guessing capacity. Keep that in mind; we'll see why."
+  },
+  {
+   "type": "points",
+   "heading": "4 terms for this video",
+   "icon": "🔑",
+   "items": [
+    {
+     "icon": "☁️",
+     "label": "Cloud computing",
+     "text": "IT resources on demand, pay as you go"
+    },
+    {
+     "icon": "🔀",
+     "label": "Hybrid",
+     "text": "Cloud plus on-premises, connected"
+    },
+    {
+     "icon": "🍕",
+     "label": "IaaS / PaaS / SaaS",
+     "text": "Who manages what"
+    },
+    {
+     "icon": "✅",
+     "label": "6 advantages",
+     "text": "Why companies move"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Four terms to lock in today.",
+     "show": 0
+    },
+    {
+     "say": "Cloud computing is the on-demand delivery of IT resources over the internet, with pay-as-you-go pricing.",
+     "show": 1
+    },
+    {
+     "say": "Hybrid means the cloud and your own data center, connected.",
+     "show": 2
+    },
+    {
+     "say": "I-a-a-S, P-a-a-S and S-a-a-S describe who manages what. We'll use pizza.",
+     "show": 3
+    },
+    {
+     "say": "And the six advantages of cloud computing.",
+     "show": 4,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "key",
+   "icon": "💡",
+   "statement": "On-demand IT over the internet, **pay-as-you-go**",
+   "sub": "Like electricity: you don't own a power plant, you pay for what you use",
+   "beats": [
+    {
+     "say": "Think of electricity. You don't build a power plant; you plug in and pay for what you use. Cloud is the same, for computers, storage and databases."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "heading": "3 deployment models",
+   "columns": [
+    "Model",
+    "Meaning",
+    "Example"
+   ],
+   "rows": [
+    [
+     "**Cloud**",
+     "Everything runs in the cloud",
+     "Startup fully on AWS"
+    ],
+    [
+     "**On-premises**",
+     "Your own data center",
+     "A bank's own servers"
+    ],
+    [
+     "**Hybrid**",
+     "Cloud + on-prem, connected",
+     "Legacy app + new AWS apps"
+    ]
+   ],
+   "beats": [
+    {
+     "say": "There are three deployment models.",
+     "show": 0
+    },
+    {
+     "say": "Cloud-native: everything runs in the cloud, like a startup fully on AWS.",
+     "show": 1
+    },
+    {
+     "say": "On-premises, or private cloud: your own data center. Think of a bank's own servers.",
+     "show": 2
+    },
+    {
+     "say": "Hybrid: cloud and on-premises connected. A legacy app stays on-prem while new apps run on AWS. Exam tip: some workloads on-premises plus AWS means **hybrid**.",
+     "show": 3,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "heading": "The pizza analogy",
+   "steps": [
+    {
+     "icon": "🛒",
+     "label": "IaaS",
+     "text": "Buy ingredients, cook at home"
+    },
+    {
+     "icon": "🍕",
+     "label": "PaaS",
+     "text": "Take-and-bake pizza"
+    },
+    {
+     "icon": "🍽️",
+     "label": "SaaS",
+     "text": "Eat at the restaurant"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Three ways to get a pizza.",
+     "show": 0
+    },
+    {
+     "say": "I-a-a-S is buying ingredients and cooking at home. You manage the operating system, apps and data. EC2.",
+     "show": 1
+    },
+    {
+     "say": "P-a-a-S, platform as a service, is take-and-bake. You manage only your app and data. Elastic Beanstalk and RDS. Exam tip: no servers to patch, just app and data, means **PaaS**.",
+     "show": 2
+    },
+    {
+     "say": "S-a-a-S is eating at the restaurant. You manage nothing. Amazon WorkMail.",
+     "show": 3,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "A company wants full control of the operating system on its servers, but no physical hardware. Which model?",
+   "options": [
+    "A) IaaS",
+    "B) PaaS",
+    "C) SaaS",
+    "D) On-premises"
+   ],
+   "answer_index": 0,
+   "answer": "A) IaaS",
+   "explain": "You manage the OS, like EC2. Cooking at home!",
+   "pause": 6,
+   "say": "A company wants full control of the operating system on its servers, but no physical hardware to buy. Which service model?",
+   "say_answer": "IaaS, like EC2. You manage the operating system, so you are cooking at home."
+  },
+  {
+   "type": "points",
+   "heading": "Advantages 1 to 3",
+   "icon": "💰",
+   "items": [
+    {
+     "icon": "💳",
+     "label": "Variable expense",
+     "text": "CapEx becomes OpEx"
+    },
+    {
+     "icon": "📦",
+     "label": "Economies of scale",
+     "text": "Lower prices from huge volume"
+    },
+    {
+     "icon": "📏",
+     "label": "Stop guessing capacity",
+     "text": "Scale up or down as needed"
+    }
+   ],
+   "cols": 1,
+   "beats": [
+    {
+     "say": "Number one: trade fixed expense for variable expense. Capital expense becomes operating expense; you pay only for what you use. The trigger phrase is no up-front investment.",
+     "show": 1
+    },
+    {
+     "say": "Number two: massive economies of scale. AWS buys in huge volume, so prices are lower, and they drop over time.",
+     "show": 2
+    },
+    {
+     "say": "Number three: stop guessing capacity. Scale up or down as needed. That holiday-rush company? This is its answer.",
+     "show": 3,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "heading": "Advantages 4 to 6",
+   "icon": "🚀",
+   "items": [
+    {
+     "icon": "⚡",
+     "label": "Speed and agility",
+     "text": "Resources in minutes, not weeks"
+    },
+    {
+     "icon": "🏢",
+     "label": "No data center chores",
+     "text": "Focus on your business"
+    },
+    {
+     "icon": "🌍",
+     "label": "Go global in minutes",
+     "text": "Many Regions, a few clicks"
+    }
+   ],
+   "cols": 1,
+   "beats": [
+    {
+     "say": "Number four: speed and agility. New resources in minutes, not weeks, so failing is cheap.",
+     "show": 1
+    },
+    {
+     "say": "Number five: stop spending money running data centers. Focus on your business.",
+     "show": 2
+    },
+    {
+     "say": "Number six: go global in minutes. Many Regions, a few clicks.",
+     "show": 3,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "mnemonic",
+   "heading": "Remember the 6 advantages",
+   "letters": [
+    {
+     "letter": "V",
+     "word": "Variable expense"
+    },
+    {
+     "letter": "E",
+     "word": "Economies of scale"
+    },
+    {
+     "letter": "S",
+     "word": "Stop guessing capacity"
+    },
+    {
+     "letter": "S",
+     "word": "Speed and agility"
+    },
+    {
+     "letter": "S",
+     "word": "Stop running data centers"
+    },
+    {
+     "letter": "G",
+     "word": "Go global"
+    }
+   ],
+   "phrase": "**V**ery **E**ager **S**eals **S**wim **S**traight **G**lobally",
+   "beats": [
+    {
+     "say": "Here is a hook. Very Eager Seals Swim Straight Globally.",
+     "show": 0
+    },
+    {
+     "say": "V, variable expense.",
+     "show": 1
+    },
+    {
+     "say": "E, economies of scale.",
+     "show": 2
+    },
+    {
+     "say": "S, stop guessing capacity.",
+     "show": 3
+    },
+    {
+     "say": "S, speed and agility.",
+     "show": 4
+    },
+    {
+     "say": "S, stop running data centers.",
+     "show": 5
+    },
+    {
+     "say": "G, go global.",
+     "show": 6
+    },
+    {
+     "say": "Say it out loud with me: Very Eager Seals Swim Straight Globally.",
+     "show": 7,
+     "pause": 3
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "After moving to AWS, a company's hardware purchases vanish from the budget and are replaced by monthly bills that rise and fall with usage. Which advantage?",
+   "options": [
+    "A) Trade fixed expense for variable expense",
+    "B) Economies of scale",
+    "C) Go global in minutes",
+    "D) Stop guessing capacity"
+   ],
+   "answer_index": 0,
+   "answer": "A) Trade fixed expense for variable expense",
+   "explain": "CapEx became OpEx: pay only for what you use.",
+   "pause": 6,
+   "say": "Exam style. After moving to AWS, a company's hardware purchases vanish from the budget, replaced by monthly bills that rise and fall with usage. Which advantage is that?",
+   "say_answer": "A, trade fixed expense for variable expense. Capital expense became operating expense."
+  },
+  {
+   "type": "table",
+   "heading": "Key cloud vocabulary",
+   "columns": [
+    "Term",
+    "Meaning",
+    "Hook"
+   ],
+   "rows": [
+    [
+     "**Elasticity**",
+     "Scale out AND in automatically",
+     "Auto Scaling"
+    ],
+    [
+     "**Scalability**",
+     "Handle growth",
+     "Bigger or more"
+    ],
+    [
+     "**High availability**",
+     "Stays up if parts fail",
+     "Multiple AZs"
+    ],
+    [
+     "**Fault tolerance**",
+     "Zero interruption on failure",
+     "No blip at all"
+    ],
+    [
+     "**Agility**",
+     "Fast experiments, cheap failure",
+     "Minutes"
+    ],
+    [
+     "**Durability**",
+     "Data is not lost",
+     "S3: 11 nines"
+    ]
+   ],
+   "beats": [
+    {
+     "say": "Six more words the exam loves.",
+     "show": 0
+    },
+    {
+     "say": "Elasticity: scale out and back in automatically with demand, like Auto Scaling.",
+     "show": 1
+    },
+    {
+     "say": "Scalability: handling growth. Vertical is a bigger machine; horizontal is more machines.",
+     "show": 2
+    },
+    {
+     "say": "High availability: the system stays up even if parts fail, by using multiple Availability Zones.",
+     "show": 3
+    },
+    {
+     "say": "Fault tolerance is stricter: it keeps working with zero interruption when a component fails.",
+     "show": 4
+    },
+    {
+     "say": "Agility: fast experimentation with a low cost of failure.",
+     "show": 5
+    },
+    {
+     "say": "Durability: data won't be lost. S3 is designed for eleven nines. Exam tip: durability is not one of the six advantages.",
+     "show": 6,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "A store's traffic jumps tenfold for two days, then drops. Which TWO advantages best solve this?",
+   "options": [
+    "A) Economies of scale",
+    "B) Trade fixed expense for variable expense",
+    "C) Stop guessing capacity",
+    "D) Go global in minutes"
+   ],
+   "answer_index": [
+    1,
+    2
+   ],
+   "answer": "B and C",
+   "explain": "No pre-buying for the peak, and you pay only for what you use.",
+   "pause": 6,
+   "say": "Last one, and choose two. A store's traffic jumps tenfold for two days, then drops back. Which two advantages best solve this?",
+   "say_answer": "B and C. Stop guessing capacity, so you don't pre-buy for the peak, and variable expense, so you pay only for what you use."
+  },
+  {
+   "type": "recap",
+   "heading": "Day 1, Video 1 recap",
+   "icon": "🧠",
+   "items": [
+    {
+     "icon": "☁️",
+     "label": "Deployment",
+     "text": "Cloud, on-premises, hybrid"
+    },
+    {
+     "icon": "🍕",
+     "label": "Pizza",
+     "text": "IaaS home, PaaS bake, SaaS restaurant"
+    },
+    {
+     "icon": "6️⃣",
+     "label": "Advantages",
+     "text": "Very Eager Seals Swim Straight Globally"
+    },
+    {
+     "icon": "🛡️",
+     "label": "Vocabulary",
+     "text": "HA vs fault tolerance, 11 nines"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Let's recap.",
+     "show": 0
+    },
+    {
+     "say": "Three deployment models: cloud, on-premises and hybrid.",
+     "show": 1
+    },
+    {
+     "say": "Pizza: IaaS is cooking at home, PaaS is take-and-bake, SaaS is the restaurant.",
+     "show": 2
+    },
+    {
+     "say": "The six advantages: Very Eager Seals Swim Straight Globally.",
+     "show": 3
+    },
+    {
+     "say": "And remember that high availability allows a brief blip, while fault tolerance means no interruption. Next up: video two, where we explore how AWS is physically built, with Regions and Availability Zones.",
+     "show": 4,
+     "final": true
+    }
+   ]
+  }
+ ]
+}

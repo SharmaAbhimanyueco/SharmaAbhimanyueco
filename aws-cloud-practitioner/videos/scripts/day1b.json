@@ -1,0 +1,405 @@
+{
+ "title": "AWS Global Infrastructure",
+ "kicker": "Day 1 · Video 2 of 5",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "scenes": [
+  {
+   "type": "title",
+   "icon": "🌍",
+   "kicker": "Day 1 · Video 2 of 5",
+   "title": "AWS Global Infrastructure",
+   "subtitle": "Regions, Availability Zones, edge locations and more",
+   "beats": [
+    {
+     "say": "Welcome back. In this video we look at how AWS is physically built around the world. It's a favorite exam topic, and it's simple once you see the picture."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "An app runs in one Availability Zone and a power failure there takes it down. What is the most cost-effective fix?",
+   "options": [
+    "A) Deploy across multiple AZs in the Region",
+    "B) Put CloudFront in front of it",
+    "C) Use a bigger EC2 instance",
+    "D) Copy everything to a second Region"
+   ],
+   "answer_index": 0,
+   "answer": "A) Deploy across multiple AZs in the Region",
+   "explain": "Multiple AZs = high availability, at lower cost than multi-Region.",
+   "pause": 5,
+   "say": "Before we start. An app runs in one Availability Zone, and a power failure there takes it down. What is the most cost-effective fix?",
+   "say_answer": "A, multiple Availability Zones. Keep that in mind; we'll see why."
+  },
+  {
+   "type": "points",
+   "heading": "Terms for this video",
+   "icon": "🔑",
+   "items": [
+    {
+     "icon": "🗺️",
+     "label": "Region",
+     "text": "A geographic area"
+    },
+    {
+     "icon": "🏢",
+     "label": "Availability Zone",
+     "text": "Data centers inside a Region"
+    },
+    {
+     "icon": "📡",
+     "label": "Edge location",
+     "text": "Cache site near users"
+    },
+    {
+     "icon": "🛡️",
+     "label": "HA vs DR",
+     "text": "Multi-AZ vs multi-Region"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Four ideas to lock in.",
+     "show": 0
+    },
+    {
+     "say": "A Region is a geographic area.",
+     "show": 1
+    },
+    {
+     "say": "An Availability Zone is one or more data centers inside a Region.",
+     "show": 2
+    },
+    {
+     "say": "An edge location is a cache site close to your users.",
+     "show": 3
+    },
+    {
+     "say": "And two ways to survive failures: high availability and disaster recovery.",
+     "show": 4,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "heading": "The hierarchy",
+   "steps": [
+    {
+     "icon": "🗺️",
+     "label": "Region",
+     "text": "e.g. ap-south-1 Mumbai"
+    },
+    {
+     "icon": "🏢",
+     "label": "3+ AZs",
+     "text": "Separate power and network"
+    },
+    {
+     "icon": "🖥️",
+     "label": "Data centers",
+     "text": "1 or more per AZ"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Think of a country, with cities, with buildings.",
+     "show": 0
+    },
+    {
+     "say": "A Region is a geographic area, like Mumbai, which has the code ap-south-1. Regions are fully independent, and your data doesn't leave a Region unless you move it.",
+     "show": 1
+    },
+    {
+     "say": "Each Region has at least three Availability Zones, and each AZ has separate power and networking.",
+     "show": 2
+    },
+    {
+     "say": "An AZ is one or more discrete data centers, so if one loses power the others keep running. Exam tip: an AZ is not a geographic area; that's a Region.",
+     "show": 3,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "versus",
+   "heading": "High availability vs disaster recovery",
+   "left": {
+    "icon": "🏢",
+    "label": "High availability",
+    "text": "Multiple **AZs**, same Region"
+   },
+   "right": {
+    "icon": "🌐",
+    "label": "Disaster recovery",
+    "text": "Multiple **Regions**"
+   },
+   "mid": "vs",
+   "takeaway": "Whole Region down? Only a second Region helps",
+   "beats": [
+    {
+     "say": "Now the classic pairing. High availability means the system stays up even if parts fail, and you get it by spreading across multiple Availability Zones.",
+     "show": 1
+    },
+    {
+     "say": "Disaster recovery means surviving a whole Region going down, and you get it with multiple Regions. It costs more.",
+     "show": 2
+    },
+    {
+     "say": "Exam tip: if the question says an entire Region becomes unavailable, the answer is a **second Region**. Anything smaller, like a data center failure, is multi-AZ.",
+     "show": 3,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "versus",
+   "heading": "HA vs fault tolerance",
+   "left": {
+    "icon": "🔄",
+    "label": "High availability",
+    "text": "Very little downtime; a brief blip is OK"
+   },
+   "right": {
+    "icon": "♾️",
+    "label": "Fault tolerance",
+    "text": "**Zero** interruption"
+   },
+   "mid": "vs",
+   "takeaway": "Failover pause = HA. No pause at all = fault tolerance",
+   "beats": [
+    {
+     "say": "Another trap. High availability keeps downtime very low, but may allow a short pause, for example while a standby takes over.",
+     "show": 1
+    },
+    {
+     "say": "Fault tolerance keeps working with zero interruption when a component fails.",
+     "show": 2
+    },
+    {
+     "say": "So a failover pause is high availability. No interruption at all is fault tolerance.",
+     "show": 3,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "A requirement says the app must keep running even if an entire AWS Region becomes unavailable. What is needed?",
+   "options": [
+    "A) Multiple AZs",
+    "B) A larger instance",
+    "C) A deployment in more than one Region",
+    "D) An edge location"
+   ],
+   "answer_index": 2,
+   "answer": "C) A deployment in more than one Region",
+   "explain": "Only a second Region survives a Region-wide failure: disaster recovery.",
+   "pause": 6,
+   "say": "Exam style. The app must keep running even if an entire AWS Region becomes unavailable. What is needed?",
+   "say_answer": "C, more than one Region. That's disaster recovery."
+  },
+  {
+   "type": "points",
+   "heading": "Beyond Regions",
+   "icon": "📍",
+   "items": [
+    {
+     "icon": "📡",
+     "label": "Edge locations",
+     "text": "CloudFront + Route 53"
+    },
+    {
+     "icon": "🏙️",
+     "label": "Local Zones",
+     "text": "AWS compute in big cities"
+    },
+    {
+     "icon": "📱",
+     "label": "Wavelength",
+     "text": "AWS inside 5G networks"
+    },
+    {
+     "icon": "🏭",
+     "label": "Outposts",
+     "text": "AWS hardware in YOUR data center"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Four more pieces of the AWS footprint.",
+     "show": 0
+    },
+    {
+     "say": "Edge locations are cache sites close to users. CloudFront, the content delivery network, uses them, and so does Route 53 for DNS. You can't launch EC2 instances in an edge location.",
+     "show": 1
+    },
+    {
+     "say": "Local Zones put AWS compute close to big cities, for ultra-low latency in that metro area. No data center of your own needed.",
+     "show": 2
+    },
+    {
+     "say": "Wavelength Zones put AWS inside five-G telecom networks, for mobile low latency.",
+     "show": 3
+    },
+    {
+     "say": "And Outposts is AWS hardware inside your own data center. Hybrid: on-premises, with AWS APIs.",
+     "show": 4,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "A film studio in Los Angeles needs single-digit-millisecond latency to AWS compute. It doesn't want its own data center. Which fits best?",
+   "options": [
+    "A) AWS Outposts",
+    "B) AWS Wavelength",
+    "C) Amazon CloudFront",
+    "D) AWS Local Zones"
+   ],
+   "answer_index": 3,
+   "answer": "D) AWS Local Zones",
+   "explain": "Compute in a big city, no data center of your own.",
+   "pause": 6,
+   "say": "Scenario. A film studio in Los Angeles needs single-digit-millisecond latency to AWS compute for rendering. It doesn't want to run its own data center. Which fits best?",
+   "say_answer": "D, Local Zones. Outposts would put racks in the studio's own building."
+  },
+  {
+   "type": "mnemonic",
+   "heading": "Choosing a Region: C-P-S-P",
+   "letters": [
+    {
+     "letter": "C",
+     "word": "Compliance"
+    },
+    {
+     "letter": "P",
+     "word": "Proximity (latency)"
+    },
+    {
+     "letter": "S",
+     "word": "Service availability"
+    },
+    {
+     "letter": "P",
+     "word": "Pricing"
+    }
+   ],
+   "phrase": "**C**ustomers **P**refer **S**peedy **P**izza",
+   "beats": [
+    {
+     "say": "How do you choose a Region? Four factors, in priority order.",
+     "show": 0
+    },
+    {
+     "say": "Compliance. Data residency laws, like data must stay in India. This beats everything.",
+     "show": 1
+    },
+    {
+     "say": "Proximity. Pick a Region close to your customers for low latency.",
+     "show": 2
+    },
+    {
+     "say": "Service availability. Not every service is in every Region, especially new ones.",
+     "show": 3
+    },
+    {
+     "say": "And pricing. Prices vary by Region.",
+     "show": 4
+    },
+    {
+     "say": "Say it out loud: Customers Prefer Speedy Pizza.",
+     "show": 5,
+     "pause": 3
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "Lawyers say customer data must stay in India, but most users are in Singapore. Which Region?",
+   "options": [
+    "A) Singapore, for latency",
+    "B) Mumbai, for compliance",
+    "C) Any Region if data is encrypted",
+    "D) CloudFront only"
+   ],
+   "answer_index": 1,
+   "answer": "B) Mumbai, for compliance",
+   "explain": "Legal requirements beat latency. Encryption doesn't change where data lives.",
+   "pause": 6,
+   "say": "Lawyers say customer data must stay in India, but most users are in Singapore. Which Region?",
+   "say_answer": "B, Mumbai. Compliance comes first. Encryption doesn't change where data physically lives."
+  },
+  {
+   "type": "quiz",
+   "question": "All customers are in Brazil, no law limits data location, and the app needs a newly launched AWS service. Which TWO factors drive the choice?",
+   "options": [
+    "A) Service availability in the Region",
+    "B) Most AZs wherever it is",
+    "C) Proximity to customers",
+    "D) Number of IAM users per Region"
+   ],
+   "answer_index": [
+    0,
+    2
+   ],
+   "answer": "A and C",
+   "explain": "Compliance doesn't apply here, so latency and service availability decide.",
+   "pause": 6,
+   "say": "Choose two. All customers are in Brazil, no law limits where data lives, and the app needs a newly launched AWS service. Which two factors drive the choice?",
+   "say_answer": "A and C. Service availability and proximity. Compliance doesn't apply here."
+  },
+  {
+   "type": "recap",
+   "heading": "Video 2 recap",
+   "icon": "🧠",
+   "items": [
+    {
+     "icon": "🗺️",
+     "label": "Structure",
+     "text": "Region → AZs (3+) → data centers"
+    },
+    {
+     "icon": "🛡️",
+     "label": "Resilience",
+     "text": "HA = multi-AZ · DR = multi-Region"
+    },
+    {
+     "icon": "📍",
+     "label": "Extras",
+     "text": "Edge, Local Zones, Wavelength, Outposts"
+    },
+    {
+     "icon": "🧭",
+     "label": "Choosing",
+     "text": "Compliance, latency, services, price"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Recap time.",
+     "show": 0
+    },
+    {
+     "say": "A Region holds at least three AZs, and each AZ is one or more data centers.",
+     "show": 1
+    },
+    {
+     "say": "High availability is multiple AZs. Disaster recovery is multiple Regions. Fault tolerance means zero interruption.",
+     "show": 2
+    },
+    {
+     "say": "Edge locations serve CloudFront and Route 53. Local Zones for cities, Wavelength for five-G, Outposts in your own building.",
+     "show": 3
+    },
+    {
+     "say": "Choose a Region by compliance, proximity, service availability and price. Next up: video three, the Well-Architected Framework and its six pillars.",
+     "show": 4,
+     "final": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "The Cloud Adoption Framework (CAF)",
+  "kicker": "Day 1 · Video 4 of 5",
+  "voice": "af_heart",
+  "speed": 1.0,
+  "scenes": [
+    {"type": "title", "icon": "🧭", "kicker": "Day 1 · Video 4 of 5", "title": "The Cloud Adoption Framework", "subtitle": "6 perspectives, 1 mnemonic, 1 big trap",
+     "beats": [{"say": "Welcome back. In this video we cover the AWS Cloud Adoption Framework, or CAF for short. It's a small topic, but it's an easy win on exam day, if you know the six perspectives and one classic trap."}]},
+    {"type": "quiz", "question": "Before we start: which team in a company would worry about staff training for the cloud?", "options": ["A) The security team", "B) The finance team", "C) The people and culture side", "D) The network team"], "answer_index": 2, "answer": "The people and culture side", "explain": "Skills and training are a People matter.", "pause": 5,
+     "say": "Before we start, a quick question. When a company moves to the cloud, which side of the company worries about staff training and new skills? The security team, the finance team, the people and culture side, or the network team?",
+     "say_answer": "It's the people and culture side. Keep that in mind; we'll see why."},
+    {"type": "points", "heading": "Key terms for today", "icon": "🔑",
+     "items": [
+       {"icon": "🧭", "label": "CAF", "text": "Cloud Adoption Framework"},
+       {"icon": "👁️", "label": "Perspective", "text": "A viewpoint with its own capabilities"},
+       {"icon": "🧩", "label": "Capability", "text": "A skill or area to get right"},
+       {"icon": "💼", "label": "Business side", "text": "Business, People, Governance"},
+       {"icon": "🛠️", "label": "Technical side", "text": "Platform, Security, Operations"}
+     ],
+     "beats": [
+       {"say": "Five terms to start. CAF is the Cloud Adoption Framework: AWS's guide for companies moving to the cloud.", "show": 1},
+       {"say": "It looks at the move through perspectives. A perspective is just a viewpoint.", "show": 2},
+       {"say": "Each perspective has capabilities, which are the skills and areas a company has to get right.", "show": 3},
+       {"say": "There are six perspectives, split into two groups. Three on the business side.", "show": 4},
+       {"say": "And three on the technical side.", "show": 5, "final": true}
+     ]},
+    {"type": "versus", "heading": "Six perspectives, two sides",
+     "left": {"icon": "💼", "label": "Business side", "text": "**Business**, **People**, **Governance**"},
+     "right": {"icon": "🛠️", "label": "Technical side", "text": "**Platform**, **Security**, **Operations**"},
+     "mid": "+", "takeaway": "3 + 3 = 6 perspectives",
+     "beats": [
+       {"say": "Think of the cloud move like opening a restaurant. On the business side you have the owners and managers: Business, People and Governance.", "show": 1},
+       {"say": "On the technical side you have the kitchen: Platform, Security and Operations.", "show": 2},
+       {"say": "Three plus three makes six. Exam tip: if a question asks how many perspectives, the answer is six.", "show": 3}
+     ]},
+    {"type": "points", "heading": "Business side", "icon": "💼",
+     "items": [
+       {"icon": "🎯", "label": "Business", "text": "Strategy, portfolio, product management"},
+       {"icon": "🎓", "label": "People", "text": "Training, culture, org design"},
+       {"icon": "⚖️", "label": "Governance", "text": "Spend, benefits, risk, projects"}
+     ],
+     "beats": [
+       {"say": "Business is about strategy. Capabilities here are strategy management, portfolio management and product management. It makes sure cloud spending drives real business outcomes.", "show": 1},
+       {"say": "People is about humans. Training, culture, and organization design. If the sentence says staff need new skills, think People.", "show": 2},
+       {"say": "Governance keeps things under control. It covers cloud financial management, benefits management, risk management, and program and project management.", "show": 3, "final": true}
+     ]},
+    {"type": "key", "icon": "⚠️", "statement": "**Business** = why and what. **Governance** = keep it under control.", "sub": "Strategy and portfolio vs spend, benefits and risk",
+     "beats": [{"say": "Now the trap. Business and Governance sound alike, and the exam loves that. Business decides why and what to move: strategy and portfolio. Governance keeps the move under control: spend, benefits and risk. Spend, benefits, risk, think Governance."}]},
+    {"type": "quiz", "question": "A company must manage cloud spending, measure the benefits of the migration, and manage project risks. Which CAF perspective covers this?", "options": ["A) Business", "B) Operations", "C) Governance", "D) Platform"], "answer_index": 2, "answer": "Governance", "explain": "Spend, benefits and risk are Governance capabilities.", "pause": 7,
+     "say": "Your turn. A company must manage cloud spending, measure the benefits of the migration, and manage project risks. Which CAF perspective covers this? Business, Operations, Governance, or Platform?",
+     "say_answer": "Governance. Spending, benefits and risk all live there. Business is the tempting wrong answer, because it sounds financial, but it's about strategy and portfolio."},
+    {"type": "points", "heading": "Technical side", "icon": "🛠️",
+     "items": [
+       {"icon": "🏗️", "label": "Platform", "text": "Architecture, engineering, CI/CD"},
+       {"icon": "🔒", "label": "Security", "text": "Identity, threats, data, incidents"},
+       {"icon": "📟", "label": "Operations", "text": "Monitoring, incidents, patching"}
+     ],
+     "beats": [
+       {"say": "Platform is building the cloud environment. Platform architecture, engineering, and CI/CD pipelines.", "show": 1},
+       {"say": "Security covers identity and access, threat detection, data protection, and security incident response.", "show": 2},
+       {"say": "Operations is running workloads day to day. Observability, which means monitoring, plus incident and problem management, and patch management.", "show": 3, "final": true}
+     ]},
+    {"type": "key", "icon": "🚨", "statement": "Both Security and Operations mention **incidents**", "sub": "Security = security incident response · Operations = observability + patching",
+     "beats": [{"say": "One more small trap. Incidents show up in both Security and Operations. Security handles security incident response. If you also see observability or patch management, that points to Operations."}]},
+    {"type": "quiz", "question": "Which CAF perspective includes observability, incident and problem management, and patch management?", "options": ["A) Security", "B) Operations", "C) Platform", "D) People"], "answer_index": 1, "answer": "Operations", "explain": "Observability, incidents and patching = running workloads day to day.", "pause": 6,
+     "say": "Quick check. Which CAF perspective includes observability, incident and problem management, and patch management? Security, Operations, Platform, or People?",
+     "say_answer": "Operations. Monitoring, incidents and patching are the daily running of workloads."},
+    {"type": "mnemonic", "heading": "Remember all six", "letters": [
+       {"letter": "B", "word": "Business"}, {"letter": "P", "word": "People"}, {"letter": "G", "word": "Governance"},
+       {"letter": "P", "word": "Platform"}, {"letter": "S", "word": "Security"}, {"letter": "O", "word": "Operations"}],
+     "phrase": "Big People Govern; Platforms Secure Operations",
+     "beats": [
+       {"say": "Here's the hook. Big People Govern; Platforms Secure Operations.", "show": 1},
+       {"say": "Big stands for Business, People for People, and Govern for Governance.", "show": 3},
+       {"say": "Platforms Secure Operations: Platform, Security, Operations.", "show": 6},
+       {"say": "Say it out loud with me: Big People Govern; Platforms Secure Operations.", "show": 7, "pause": 3}
+     ]},
+    {"type": "flow", "heading": "CAF phases", "steps": [
+       {"icon": "🔭", "label": "Envision", "text": "See the goal"},
+       {"icon": "🤝", "label": "Align", "text": "Find the gaps"},
+       {"icon": "🚀", "label": "Launch", "text": "Start pilots"},
+       {"icon": "📈", "label": "Scale", "text": "Grow it"}],
+     "beats": [
+       {"say": "A last small fact. CAF also has four phases: Envision, Align, Launch, Scale.", "show": 1},
+       {"say": "Align.", "show": 2},
+       {"say": "Launch.", "show": 3},
+       {"say": "And Scale. Just remember the order. There are also four transformation domains: Technology, Process, Organization and Product.", "show": 4, "final": true}
+     ]},
+    {"type": "quiz", "question": "A company says its staff need new skills and its culture must change for the cloud. Which perspective?", "options": ["A) People", "B) Platform", "C) Governance", "D) Security"], "answer_index": 0, "answer": "People", "explain": "Training, culture and org design = People.", "pause": 5,
+     "say": "Rapid round. A company says its staff need new skills and its culture must change. Which perspective? People, Platform, Governance, or Security?",
+     "say_answer": "People. Training and culture. That was our opening question."},
+    {"type": "quiz", "question": "Building the cloud environment with architecture, engineering and CI/CD is which perspective?", "options": ["A) Business", "B) Platform", "C) Operations", "D) People"], "answer_index": 1, "answer": "Platform", "explain": "Platform = building the environment.", "pause": 5,
+     "say": "Next. Building the cloud environment, with architecture, engineering and CI/CD, is which perspective? Business, Platform, Operations, or People?",
+     "say_answer": "Platform. It builds the environment; Operations then runs it."},
+    {"type": "recap", "heading": "Recap", "icon": "✅",
+     "items": [
+       {"icon": "💼", "label": "Business", "text": "Strategy, portfolio"},
+       {"icon": "🎓", "label": "People", "text": "Training, culture"},
+       {"icon": "⚖️", "label": "Governance", "text": "Spend, benefits, risk"},
+       {"icon": "🏗️", "label": "Platform", "text": "Build, CI/CD"},
+       {"icon": "🔒", "label": "Security", "text": "Identity, data, threats"},
+       {"icon": "📟", "label": "Operations", "text": "Monitor, patch, run"}
+     ],
+     "beats": [
+       {"say": "Recap. Business: strategy and portfolio.", "show": 1},
+       {"say": "People: training and culture.", "show": 2},
+       {"say": "Governance: spend, benefits and risk.", "show": 3},
+       {"say": "Platform: build the environment.", "show": 4},
+       {"say": "Security: identity, data and threats.", "show": 5},
+       {"say": "Operations: monitor, patch and run. Next up, the last video of Day 1: migration and cloud economics.", "show": 6, "final": true}
+     ]}
+  ]
+}

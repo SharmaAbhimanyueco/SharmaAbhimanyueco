@@ -1,0 +1,550 @@
+{
+ "title": "Migration and cloud economics",
+ "kicker": "Day 1 · Video 5 of 5",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "scenes": [
+  {
+   "type": "title",
+   "icon": "🚚",
+   "kicker": "Day 1 · Video 5 of 5",
+   "title": "Migration and cloud economics",
+   "subtitle": "The 7 Rs, the tools, and what it really costs",
+   "beats": [
+    {
+     "say": "Welcome to the last video of Day 1. Today we cover how companies move to AWS, the seven Rs and the migration tools, and then the money side: cloud economics."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "A company moves its app to EC2 with no changes at all. What is that called?",
+   "options": [
+    "A) Refactor",
+    "B) Rehost",
+    "C) Repurchase",
+    "D) Retire"
+   ],
+   "answer_index": 1,
+   "answer": "Rehost",
+   "explain": "Lift and shift.",
+   "pause": 5,
+   "say": "Before we start. A company moves its app to EC2 with no changes at all. What's that called? Refactor, Rehost, Repurchase, or Retire?",
+   "say_answer": "Rehost, also called lift and shift. Keep that in mind; we'll see its six siblings."
+  },
+  {
+   "type": "points",
+   "heading": "Key terms",
+   "icon": "🔑",
+   "items": [
+    {
+     "icon": "7️⃣",
+     "label": "7 Rs",
+     "text": "Seven migration strategies"
+    },
+    {
+     "icon": "🧰",
+     "label": "Migration tools",
+     "text": "Discover, plan, move, track"
+    },
+    {
+     "icon": "💰",
+     "label": "TCO",
+     "text": "Total cost of ownership"
+    },
+    {
+     "icon": "📏",
+     "label": "Right-sizing",
+     "text": "Smallest instance that works"
+    },
+    {
+     "icon": "🛡️",
+     "label": "Managed service",
+     "text": "AWS runs it for you"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Five terms. The seven Rs are migration strategies, and migration tools help you discover, plan, move and track.",
+     "show": 2
+    },
+    {
+     "say": "TCO is total cost of ownership. Right-sizing is picking the smallest instance that works. A managed service is one where AWS does the boring work.",
+     "show": 5,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "mnemonic",
+   "heading": "The 7 Rs",
+   "letters": [
+    {
+     "letter": "R",
+     "word": "Rehost"
+    },
+    {
+     "letter": "R",
+     "word": "Replatform"
+    },
+    {
+     "letter": "R",
+     "word": "Refactor"
+    },
+    {
+     "letter": "R",
+     "word": "Repurchase"
+    },
+    {
+     "letter": "R",
+     "word": "Retire"
+    },
+    {
+     "letter": "R",
+     "word": "Retain"
+    },
+    {
+     "letter": "R",
+     "word": "Relocate"
+    }
+   ],
+   "phrase": "Move it, tweak it, rebuild it, buy it, bin it, keep it, VMware it",
+   "beats": [
+    {
+     "say": "Seven strategies, and they all start with R. Here's a chant for the order. Move it, tweak it, rebuild it, buy it, bin it, keep it, VMware it.",
+     "show": 1
+    },
+    {
+     "say": "Rehost: move it. Replatform: tweak it. Refactor: rebuild it.",
+     "show": 3
+    },
+    {
+     "say": "Repurchase: buy it. Retire: bin it. Retain: keep it. Relocate: VMware it.",
+     "show": 7
+    },
+    {
+     "say": "Say it out loud with me: move it, tweak it, rebuild it, buy it, bin it, keep it, VMware it.",
+     "show": 8,
+     "pause": 3
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "heading": "The first three",
+   "columns": [
+    "Strategy",
+    "Nickname",
+    "Example"
+   ],
+   "rows": [
+    [
+     "**Rehost**",
+     "Lift and shift",
+     "Move the server as-is to EC2"
+    ],
+    [
+     "**Replatform**",
+     "Lift, tinker and shift",
+     "Move the database to RDS"
+    ],
+    [
+     "**Refactor**",
+     "Re-architect",
+     "Rewrite as serverless"
+    ]
+   ],
+   "beats": [
+    {
+     "say": "Rehost is lift and shift: move the server as-is onto EC2.",
+     "show": 1
+    },
+    {
+     "say": "Replatform is lift, tinker and shift. A small optimization, like moving your self-managed database to Amazon RDS, without rewriting the app.",
+     "show": 2
+    },
+    {
+     "say": "Refactor, or re-architect, means rewriting for the cloud, for example serverless. Most effort, most benefit.",
+     "show": 3
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "A company moves its app to EC2 unchanged, but moves its self-managed MySQL database to Amazon RDS. Which strategy?",
+   "options": [
+    "A) Repurchase",
+    "B) Rehost",
+    "C) Refactor",
+    "D) Replatform"
+   ],
+   "answer_index": 3,
+   "answer": "Replatform",
+   "explain": "A small optimization without rewriting = lift, tinker and shift.",
+   "pause": 6,
+   "say": "Exam-style. A company moves its app to EC2 unchanged, but moves its self-managed MySQL database to Amazon RDS to reduce admin work. Which strategy? Repurchase, Rehost, Refactor, or Replatform?",
+   "say_answer": "Replatform. A small optimization without rewriting. Rehost would have moved the database to EC2 as-is."
+  },
+  {
+   "type": "table",
+   "heading": "The last four",
+   "columns": [
+    "Strategy",
+    "Nickname",
+    "Example"
+   ],
+   "rows": [
+    [
+     "**Repurchase**",
+     "Drop and shop",
+     "Swap on-prem CRM for a SaaS CRM"
+    ],
+    [
+     "**Retire**",
+     "Turn it off",
+     "Switch off an unused app"
+    ],
+    [
+     "**Retain**",
+     "Keep for now",
+     "Special hardware, revisit later"
+    ],
+    [
+     "**Relocate**",
+     "VMware to AWS",
+     "VMware Cloud on AWS"
+    ]
+   ],
+   "beats": [
+    {
+     "say": "Repurchase is drop and shop. You switch to a SaaS product, like replacing your own CRM with a software-as-a-service one.",
+     "show": 1
+    },
+    {
+     "say": "Retire means turn it off. If nobody uses an app, don't pay to move it.",
+     "show": 2
+    },
+    {
+     "say": "Retain means keep it on-premises for now, like an app needing specialized hardware that can't move yet. Retire switches it off for good; Retain revisits later.",
+     "show": 3
+    },
+    {
+     "say": "Relocate moves VMware workloads to VMware Cloud on AWS, with no new hardware and no converting the virtual machines. Exam tip: the word **VMware** points to Relocate, not Rehost.",
+     "show": 4
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "heading": "Migration tools: the journey",
+   "steps": [
+    {
+     "icon": "🔍",
+     "label": "Discovery Service",
+     "text": "What do we have?"
+    },
+    {
+     "icon": "📊",
+     "label": "Migration Evaluator",
+     "text": "Business case"
+    },
+    {
+     "icon": "🚚",
+     "label": "Application Migration Service",
+     "text": "Move it"
+    },
+    {
+     "icon": "🗺️",
+     "label": "Migration Hub",
+     "text": "Track it"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Now the tools, as a journey. AWS Application Discovery Service collects data about your on-premises servers, like utilization and dependencies. What do we have?",
+     "show": 1
+    },
+    {
+     "say": "Migration Evaluator builds the business case, projecting AWS costs from your servers' real usage.",
+     "show": 2
+    },
+    {
+     "say": "AWS Application Migration Service, MGN, does the lift and shift.",
+     "show": 3
+    },
+    {
+     "say": "And AWS Migration Hub tracks all your migrations in one place.",
+     "show": 4,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "heading": "More migration tools",
+   "icon": "🧰",
+   "items": [
+    {
+     "icon": "🗄️",
+     "label": "DMS",
+     "text": "Move databases, minimal downtime"
+    },
+    {
+     "icon": "🔄",
+     "label": "SCT",
+     "text": "Convert schema, Oracle to Aurora"
+    },
+    {
+     "icon": "📦",
+     "label": "Snowball Edge",
+     "text": "Tens of TBs per device, offline"
+    },
+    {
+     "icon": "🌐",
+     "label": "DataSync",
+     "text": "Online transfer to AWS storage"
+    }
+   ],
+   "cols": 2,
+   "beats": [
+    {
+     "say": "Database Migration Service, DMS, migrates databases with minimal downtime.",
+     "show": 1
+    },
+    {
+     "say": "The Schema Conversion Tool, SCT, converts the database schema when engines differ, like Oracle to Aurora. Think DMS moves the data and SCT converts the structure.",
+     "show": 2
+    },
+    {
+     "say": "AWS Snowball Edge is a rugged device AWS ships to you. It moves tens of terabytes per device, offline, when the network is too slow. For bigger moves, use several devices.",
+     "show": 3
+    },
+    {
+     "say": "And AWS DataSync transfers data online into AWS storage. Exam tip: huge data, slow network and a deadline means Snowball Edge. A good fast link means DataSync.",
+     "show": 4,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "key",
+   "icon": "⚠️",
+   "statement": "Exam still says **Snowball Edge**, **Discovery Service**, **Migration Hub**",
+   "sub": "Real world: closed to new customers; AWS points to DataSync and AWS Transform",
+   "beats": [
+    {
+     "say": "One real-world warning. AWS retires tools faster than the exam changes. Snowball Edge, Migration Hub and Application Discovery Service are now closed to new customers. AWS points people to DataSync, and to a newer tool called AWS Transform. But the exam still uses the old names, so on test day, answer with them."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "A company must move 500 TB in 2 weeks. It only has a slow internet link. What should it use?",
+   "options": [
+    "A) DataSync over the internet",
+    "B) S3 Transfer Acceleration",
+    "C) Several Snowball Edge devices",
+    "D) AWS DMS"
+   ],
+   "answer_index": 2,
+   "answer": "Several Snowball Edge devices",
+   "explain": "The link is too slow for the deadline. Physical devices are the only way.",
+   "pause": 6,
+   "say": "Quick one. A company must migrate 500 terabytes within two weeks, and its only connection is a slow internet link. What should it do? DataSync over the internet, S3 Transfer Acceleration, several Snowball Edge devices, or DMS?",
+   "say_answer": "Several Snowball Edge devices. DataSync and Transfer Acceleration are limited by the same slow link."
+  },
+  {
+   "type": "key",
+   "icon": "🧊",
+   "statement": "**TCO** is the whole iceberg",
+   "sub": "Servers + power, cooling, floor space, staff, hardware refreshes",
+   "beats": [
+    {
+     "say": "Now cloud economics. Total cost of ownership, or TCO, is the whole iceberg. The server price is just the tip. Under the water you pay for power, cooling, floor space, staff time and hardware refreshes. Moving to AWS removes the data center costs. Exam trigger words: power, cooling, real estate."
+    }
+   ]
+  },
+  {
+   "type": "versus",
+   "heading": "Fixed vs variable cost",
+   "left": {
+    "icon": "🏭",
+    "label": "On-premises",
+    "text": "Big up-front purchase: **CapEx**"
+   },
+   "right": {
+    "icon": "☁️",
+    "label": "Cloud",
+    "text": "Pay as you go: **OpEx**"
+   },
+   "mid": "vs",
+   "takeaway": "\"No up-front investment\" = variable expense",
+   "beats": [
+    {
+     "say": "Fixed versus variable. On-premises means big up-front purchases. That's CapEx, or fixed cost.",
+     "show": 1
+    },
+    {
+     "say": "The cloud is pay as you go. That's OpEx, variable cost.",
+     "show": 2
+    },
+    {
+     "say": "Exam tip: the phrase no up-front investment means variable expense.",
+     "show": 3
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "heading": "More money ideas",
+   "icon": "💡",
+   "items": [
+    {
+     "icon": "🔑",
+     "label": "BYOL",
+     "text": "Bring licenses you already own"
+    },
+    {
+     "icon": "🏷️",
+     "label": "License-included",
+     "text": "License built into hourly price"
+    },
+    {
+     "icon": "📏",
+     "label": "Right-sizing",
+     "text": "Smallest instance that works"
+    },
+    {
+     "icon": "🛡️",
+     "label": "Managed services",
+     "text": "AWS patches, backs up, scales"
+    }
+   ],
+   "beats": [
+    {
+     "say": "BYOL means bring your own license: reuse licenses you already own. Dedicated Hosts help with per-socket or per-core licenses. Trigger words: existing licenses.",
+     "show": 1
+    },
+    {
+     "say": "License-included means the license cost is built into the hourly price.",
+     "show": 2
+    },
+    {
+     "say": "Right-sizing means picking the smallest instance type that does the job, and resizing when usage changes. Trigger words: over-provisioned, or low CPU use.",
+     "show": 3
+    },
+    {
+     "say": "And managed services mean AWS does the patching, backups and scaling, so your staff spend less time on them. Trigger words: reduce operational overhead.",
+     "show": 4,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "question": "Monitoring shows an EC2 instance uses 5% CPU all month. What should the company do to cut cost?",
+   "options": [
+    "A) Right-size to a smaller instance",
+    "B) Buy a bigger instance",
+    "C) Move to another Region",
+    "D) Retire the account"
+   ],
+   "answer_index": 0,
+   "answer": "Right-size to a smaller instance",
+   "explain": "Low CPU use means over-provisioned.",
+   "pause": 5,
+   "say": "Last one. Monitoring shows an EC2 instance using only five percent CPU all month. How can the company cut cost? Right-size to a smaller instance, buy a bigger instance, move to another Region, or retire the account?",
+   "say_answer": "Right-size to a smaller instance. Low CPU use means it's over-provisioned."
+  },
+  {
+   "type": "recap",
+   "heading": "Day 1 recap",
+   "icon": "✅",
+   "items": [
+    {
+     "icon": "7️⃣",
+     "label": "7 Rs",
+     "text": "Rehost to Relocate"
+    },
+    {
+     "icon": "🧰",
+     "label": "Tools",
+     "text": "Discover, evaluate, move, track"
+    },
+    {
+     "icon": "📦",
+     "label": "Big data",
+     "text": "Slow link + deadline = Snowball Edge"
+    },
+    {
+     "icon": "🧊",
+     "label": "TCO",
+     "text": "The whole iceberg"
+    },
+    {
+     "icon": "📏",
+     "label": "Right-size",
+     "text": "Smaller if over-provisioned"
+    },
+    {
+     "icon": "🛡️",
+     "label": "Managed",
+     "text": "Less operational overhead"
+    }
+   ],
+   "beats": [
+    {
+     "say": "Recap. Seven Rs: move it, tweak it, rebuild it, buy it, bin it, keep it, VMware it.",
+     "show": 1
+    },
+    {
+     "say": "Tools in order: discover, evaluate, move, track. Huge data and a slow link means Snowball Edge.",
+     "show": 3
+    },
+    {
+     "say": "TCO is the whole iceberg. Over-provisioned means right-size. Managed services mean less operational overhead.",
+     "show": 6,
+     "final": true
+    }
+   ]
+  },
+  {
+   "type": "points",
+   "heading": "Day 1 done. Next steps",
+   "icon": "🏁",
+   "items": [
+    {
+     "icon": "🔥",
+     "label": "Hard test",
+     "text": "tests/day1-hard-test.md"
+    },
+    {
+     "icon": "📝",
+     "label": "Log misses",
+     "text": "Write them in my-mistakes.md"
+    },
+    {
+     "icon": "⚡",
+     "label": "Tomorrow",
+     "text": "Starts with a warm-up"
+    }
+   ],
+   "cols": 1,
+   "beats": [
+    {
+     "say": "That's Day 1 finished. Great work. Now take the Day 1 hard test: fifteen questions, twenty-five minutes, no notes. It's harder than the real exam on purpose.",
+     "show": 1
+    },
+    {
+     "say": "Write every miss in your my-mistakes file. Those are your most valuable notes.",
+     "show": 2
+    },
+    {
+     "say": "And tomorrow, Day 2 starts with a ten-minute warm-up on today's material. See you then.",
+     "show": 3,
+     "final": true
+    }
+   ]
+  }
+ ]
+}
