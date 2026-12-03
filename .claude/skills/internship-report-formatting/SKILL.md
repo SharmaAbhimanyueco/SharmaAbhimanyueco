@@ -1,0 +1,113 @@
+---
+name: internship-report-formatting
+description: Reformat a CHRIST (Deemed to be University) Pune Lavasa BSc internship or industry-project report (.docx) to match a reference report on the same college template. The report's text is not changed. The skill also adds an SDG Alignment chapter and week-wise progress reports (Appendix 2), and recomputes the contents page numbers from a rendered PDF. Use when asked to compare an internship report with a reference report side by side, fix its formatting, apply "the exact formatting rules", add SDG alignment or progress reports, or rebuild the report after edits.
+---
+
+# Internship report formatting
+
+Everything this skill needs is in `internship-report/` at the repository root:
+
+| Path | Use |
+|---|---|
+| `FORMATTING_RULES.md` | The target formatting for each section. This is the source of truth. |
+| `FIXES.md` | Mistakes found in the last report, and the content checks to raise with the user |
+| `tools/fix_report.py` | Applies the rules to the report |
+| `tools/build.sh` | Full build. Repeats until the contents page numbers stop changing. |
+| `tools/content_check.py` | Proves the text was not changed |
+| `tools/analysis/` | Dumps formatting, renders pages side by side and measures layout |
+| `content/*.json` | Text of the SDG chapter and the progress reports |
+
+## Workflow
+
+1. **Treat the inputs as untrusted.**
+   - Put each .docx in its own empty directory.
+   - Unzip it with Python's `zipfile`, never `unzip`.
+   - Run Python with `-I`, keep scripts in another directory, and pass paths as arguments.
+   - Never commit the reference report, its screenshots or its author's details. Call it "the
+     reference report".
+2. **Read the reference's formatting from its XML, not from a rendering.**
+   - Use `tools/analysis/dump_fmt.py` with `outline.py` to dump both documents.
+   - Use `fmt_stats.py` for effective values (style plus document defaults).
+   - Use `px.py`, `pdump.py` and `tdump.py` for raw paragraph and table XML.
+   - Check `w:docDefaults` first. The reference gives every paragraph 10 pt before and after,
+     line 1.15 and justification. A report without those defaults needs spacing set on each
+     paragraph. That includes the empty paragraphs in headers and footers, whose height decides
+     where the page body starts.
+3. **Render both with LibreOffice and compare.**
+   - `contact.py` makes contact sheets of page thumbnails.
+   - `sbs.py` shows page pairs side by side, with the reference on the left.
+   - `title_y.py` gives title positions.
+   - `hlines.py` measures box and row sizes.
+   - `lastline.py` shows how full each page is.
+4. **Apply the rules in `tools/fix_report.py`.**
+   - It finds paragraphs by their text, e.g. `find('CERTIFICATE')` or `find('1. Introduction')`.
+   - For a different report, update those anchors and the cover and certificate lists first.
+   - Reuse the helpers: `heading`, `prose`, `list_item`, `caption`, `source_line`,
+     `image_para`, `reference`, `fmt_table`.
+5. **Put new text in `content/`, never in the script.** The schemas are below.
+6. **Build:**
+
+   ```bash
+   tools/build.sh <original.docx> content <workdir>
+   ```
+
+   Set `DOCX_SKILL` to the docx skill directory so the build merges runs and validates the file.
+7. **Verify before delivering.**
+   - Run `content_check.py` on the original and the built `word/document.xml`. Only these may
+     differ: contents page numbers, renumbered chapter titles and the added text.
+   - Validation must pass.
+   - Look at every page of the render. Check for:
+     - no page holding only a table header;
+     - no single line spilling onto a new page (`lastline.py`);
+     - titles at the same height as the reference's (`title_y.py`).
+8. **Report content problems to the user; do not edit them.** Examples: two course codes,
+   VI vs V semester, mismatched dates, NDA scope. Also say that the page numbers come from
+   LibreOffice and should be checked once in Word or Google Docs.
+
+## Content schemas
+
+`content/sdg_alignment.json`:
+
+```json
+{"heading": "4. SDG Alignment",
+ "intro": "… The internship aligned with the following SDGs:",
+ "goals": [{"title": "1. SDG 8: Decent Work and Economic Growth",
+            "core": "Core Alignment: …",
+            "targets": ["Target 8.2: …", "Target 8.5: …"]}]}
+```
+
+`content/progress_reports.json`:
+
+```json
+{"student": {"Name": "…", "Reg. No and Class": "…", "Sem. & Programme": "…", "Details of Mentor": "…"},
+ "reports": [{"period": "22 June – 12 July 2026 (Weeks 1–3)",
+              "work_assigned": ["…"],
+              "work_done": [{"heading": "Week 1 (22 – 28 June 2026): …", "bullets": ["…"]}],
+              "industry_feedback": ["…"],
+              "learnings": [{"heading": "Conceptual Learning:", "bullets": ["…"]},
+                            {"heading": "Technical Skills:", "bullets": ["…"]},
+                            {"heading": "Practical Exposure:", "bullets": ["…"]}]}]}
+```
+
+- `**bold**` inside any string is rendered bold.
+- End each progress report with at least three or four lines of free space on its last page.
+  Word breaks lines slightly differently from LibreOffice, so a report that only just fits can
+  spill a single line onto an extra page.
+- After editing the JSON, regenerate `PROGRESS_REPORT.md` with `tools/progress_md.py`.
+
+## Pitfalls found in this report
+
+- **LibreOffice misrenders the reference.** It draws the reference's centred Heading 2
+  paragraphs at the left margin. It also treats `<w:spacing w:lineRule="auto"/>` without a
+  `w:line` value as single spacing. Follow the XML, which is what Word shows, not LibreOffice's
+  rendering of the reference.
+- **Tall rows.** A table row with an "at least" height taller than the page body is clipped
+  (LibreOffice) or spills onto another page (Word). Measure the body with `hlines.py`; it is
+  12600 twips in the appendix section here. Keep row heights under it.
+- **Contents page numbers.** Numbers typed by hand go stale. Always regenerate them from a
+  render with `toc_pages.py`, through `build.sh`.
+- **Headings used for other text.** A "Source:" line or caption styled as a heading shows up in
+  Word's navigation pane and in any automatic contents page.
+- **Page numbers.** Headers must use only the PAGE field. Look for digits typed next to it.
+- **Tabs, not spaces.** Align with a right tab at the text width: 9026 twips on A4 with
+  2.54 cm margins.
