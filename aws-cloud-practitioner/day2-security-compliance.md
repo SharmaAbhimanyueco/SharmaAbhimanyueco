@@ -1,6 +1,14 @@
-# Day 2: Security & Compliance (30% of exam, the biggest single domain after Technology)
+# Day 2: Security & Compliance (30% of exam)
 
-**Time:** 2.5–3 hours · **Goal:** master the Shared Responsibility Model, IAM, and "which security service does what".
+**Time:** about 3 hours, including the tests · **Goal:** master the Shared Responsibility Model, IAM, and "which security service does what".
+
+> **First:** ⚡ [Warm-up on Day 1](tests/warmup-day2.md) (8 questions, 10 min).
+>
+> **Priority today:** 🔴 Shared Responsibility (2.1), IAM basics (2.2), and these services from the 2.3 table: **Shield, WAF, GuardDuty, Inspector, Macie, KMS, Secrets Manager, CloudTrail, CloudWatch, Config, Artifact, Trusted Advisor**. Everything else in 2.3 is 🟡 (one line is enough).
+>
+> **Lab today:** [Lab 2](hands-on-labs.md#lab-2-day-2-secure-the-root-user--create-an-iam-user-20-min): root MFA + IAM user (20 min).
+>
+> **End of module:** 🔥 [Day 2 hard test](tests/day2-hard-test.md) (15 questions, 25 min).
 
 ---
 
@@ -24,7 +32,10 @@
 | **RDS** (managed) | **AWS** patches DB engine and OS. Customer manages DB users, security groups and backups settings |
 | **Lambda / S3 / DynamoDB** (abstracted) | **AWS**. Customer handles data, access and code |
 
-**Shared controls** (both parties): Patch management, Configuration management, Awareness and training. (AWS does its part for infrastructure; you do yours for your systems.)
+**Three kinds of controls** (AWS's own terms, worth recognizing):
+- **Inherited controls**: AWS handles them completely, and you inherit them. Example: **physical and environmental** controls.
+- **Shared controls**: AWS does its part for the infrastructure, and you do yours for your systems. Examples: **patch management**, **configuration management**, **awareness and training**.
+- **Customer-specific controls**: yours alone. Example: routing and protecting data within your own security zones.
 
 > 🏠 **Analogy:** AWS builds and guards the apartment building. You lock your own door and decide who gets a key.
 
@@ -44,16 +55,29 @@ IAM is **global** (not Region-specific) and **free**.
 | **MFA** | Multi-factor authentication. Always enable for root and privileged users |
 
 ### Things only the root user can do (memorize a few)
-- Change account settings (name, email, root password)
-- Close the AWS account
-- Change or cancel the AWS Support plan
-- Restore IAM user permissions if locked out
-- Register as a seller in Reserved Instance Marketplace
+- Change account settings: account name, **root email address**, **root password**
+- **Close the AWS account**
+- Restore IAM user permissions when every administrator is locked out
+- Activate IAM access to the Billing and Cost Management console
+- Register as a seller in the Reserved Instance Marketplace
+- Turn on MFA Delete for an S3 bucket
+
+> ⚠️ Older study guides also list "change or cancel the AWS Support plan". AWS's current list no longer clearly includes it, so if an option says **close the account** or **change the root email or password**, pick that one.
 
 ### Best practices
 - **Principle of least privilege**: grant only what's needed
-- Use **roles** for applications on EC2 (never hard-code access keys)
-- Rotate credentials; use **IAM Access Analyzer** and the **credential report**
+- Use **roles** for applications on EC2 (never hard-code access keys), and **cross-account roles** to give another AWS account (e.g., external auditors) temporary access
+- Put users in **groups** and attach policies to the groups, not to each user
+- Turn on **MFA**. Supported types: **passkeys and FIDO security keys**, **virtual authenticator apps** on a phone, and **hardware TOTP tokens**
+- **Leaked access keys?** Deactivate them immediately, then delete and replace them
+- **IAM Access Analyzer**: finds resources (S3 buckets, IAM roles, KMS keys…) shared with someone **outside** your account or organization
+- **IAM credential report**: a downloadable list of every user and the status of their passwords, access keys and MFA
+
+### How IAM decides: explicit deny wins
+1. Everything is **denied by default**.
+2. An **allow** in a policy grants access…
+3. …but an **explicit deny** anywhere (IAM policy, SCP, resource policy) **always wins** over any allow.
+4. **SCPs never grant permissions.** They only set the maximum for every user and role in a member account, including its root user. IAM must still allow the action.
 
 ### Related identity services
 | Service | Use it for |
@@ -73,21 +97,21 @@ This table is gold. Most security questions are "which service…?"
 | Service | One-liner | Trigger words |
 |---|---|---|
 | **AWS Shield** | DDoS protection. **Standard** = free and automatic. **Advanced** = paid, 24/7 DDoS response team, cost protection | "DDoS" |
-| **AWS WAF** | Web Application Firewall: blocks **SQL injection, cross-site scripting (XSS)**, filters by IP/country | "SQL injection", "layer 7", "web exploits" |
+| **AWS WAF** | Web Application Firewall: blocks **SQL injection, cross-site scripting (XSS)**, filters by IP/country. **Rate-based rules** limit floods from one IP; **managed rule groups** are ready-made rule sets (e.g., the OWASP Top 10) | "SQL injection", "layer 7", "web exploits", "rate limit" |
 | **Amazon GuardDuty** | **Threat detection** using ML on logs (CloudTrail, VPC Flow Logs, DNS) | "malicious activity", "intelligent threat detection" |
 | **Amazon Inspector** | **Vulnerability scanning** of EC2, containers and Lambda (CVEs, network exposure) | "software vulnerabilities", "assess EC2" |
-| **Amazon Macie** | Finds **sensitive data (PII)** in **S3** using ML | "PII", "sensitive data in S3" |
+| **Amazon Macie** | Finds **sensitive data (PII)** in **S3** using ML; also flags **public or unencrypted buckets** | "PII", "sensitive data in S3" |
 | **Amazon Detective** | **Investigates** root cause of security findings | "investigate", "root cause" |
 | **AWS Security Hub** | **Central dashboard** of security findings and best-practice checks | "single view", "aggregate findings" |
-| **AWS KMS** | Create and manage **encryption keys** | "encryption keys", "manage keys" |
-| **AWS CloudHSM** | **Dedicated hardware** security module, which you fully control | "dedicated hardware", "FIPS 140-2 Level 3" |
-| **AWS Secrets Manager** | Store and **automatically rotate** secrets (DB passwords, API keys) | "rotate credentials" |
-| **AWS Certificate Manager (ACM)** | Free **SSL/TLS certificates** | "HTTPS", "certificates" |
+| **AWS KMS** | Create and manage **encryption keys**, used by S3, EBS, RDS and more. Keys never leave KMS unencrypted, and every use of a key is logged in **CloudTrail** | "encryption keys", "manage keys" |
+| **AWS CloudHSM** | **Dedicated, single-tenant** hardware security module that **only you** control | "dedicated HSM", "single-tenant", "exclusive control of keys" |
+| **AWS Secrets Manager** | Store and **automatically rotate** secrets (DB passwords, API keys). *Systems Manager Parameter Store* can also store encrypted values, but it has **no built-in rotation** | "rotate credentials" |
+| **AWS Certificate Manager (ACM)** | Free public **SSL/TLS certificates**, **renewed automatically** | "HTTPS", "certificates" |
 | **AWS Firewall Manager** | Manage WAF/Shield/security group rules across **many accounts** | "centrally manage firewall rules" |
-| **AWS Artifact** | Download **compliance reports** (SOC, PCI, ISO) and agreements | "compliance reports", "audit documents" |
-| **AWS Audit Manager** | Continuously audit your usage for compliance | "audit evidence collection" |
-| **AWS Config** | **Records configuration history** and checks resources against rules | "configuration changes", "compliance of resources over time" |
-| **AWS CloudTrail** | **Logs every API call**: who did what, when | "who deleted", "audit API calls" |
+| **AWS Artifact** | Download AWS's **compliance reports** (SOC, PCI, ISO) and accept **agreements** (e.g., the BAA for HIPAA) | "compliance reports", "audit documents", "BAA" |
+| **AWS Audit Manager** | Continuously collects evidence about **your own** AWS usage and maps it to frameworks (PCI DSS, GDPR…) | "audit evidence collection" |
+| **AWS Config** | **Records configuration history** and checks resources against **rules**; **remediation** can fix non-compliant resources automatically | "configuration changes", "compliance of resources over time" |
+| **AWS CloudTrail** | **Logs every API call**: who did what, when. An **organization trail** logs every account in AWS Organizations into one place | "who deleted", "audit API calls" |
 | **Amazon CloudWatch** | **Monitoring**: metrics, logs, alarms | "CPU utilization", "alarm" |
 | **AWS Trusted Advisor** | Recommendations on **cost, performance, security, fault tolerance, service limits, operational excellence** | "best practice checks", "recommendations" |
 
@@ -99,7 +123,7 @@ This table is gold. Most security questions are "which service…?"
 
 ---
 
-## 2.4 Network security (preview of Day 3)
+## 2.4 Network security (more on Day 4)
 
 | | **Security Group** | **Network ACL (NACL)** |
 |---|---|---|
@@ -117,8 +141,8 @@ This table is gold. Most security questions are "which service…?"
 - **Encryption in transit**: data moving; uses **TLS/SSL** (ACM certificates)
 - **AWS Artifact** = where you get compliance reports
 - **AWS Compliance Programs**: AWS is certified for SOC 1/2/3, PCI DSS, ISO 27001, HIPAA-eligible, etc. **But your app is not automatically compliant.** That part is your responsibility.
-- **AWS Acceptable Use Policy**: what you're not allowed to do on AWS. Penetration testing on many services is allowed **without prior approval**.
-- **AWS Abuse team**: report AWS resources being used for abuse (spam, attacks)
+- **AWS Acceptable Use Policy**: what you're not allowed to do on AWS. Penetration testing of many services (e.g., EC2, RDS, Lambda) is allowed **without prior approval**; some activities, such as DDoS simulations, follow separate rules.
+- **AWS Trust & Safety team** (older name: AWS Abuse team): report AWS resources being used for abuse (spam, port scanning, DDoS attacks)
 
 ---
 
@@ -129,57 +153,112 @@ This table is gold. Most security questions are "which service…?"
 - Shield (DDoS), WAF (SQLi/XSS), GuardDuty (threats), Inspector (vulnerabilities), Macie (PII in S3)
 - CloudTrail (who), CloudWatch (metrics), Config (what changed)
 - Artifact = compliance reports
+- **Explicit deny always wins.** SCPs only limit, never grant. Inherited = physical; shared = patching, configuration, training.
 
 ---
 
 ## ✅ Self-check quiz
 
 1. Under the Shared Responsibility Model, who patches the guest OS on an EC2 instance?
-   A) AWS B) The customer C) Both D) The OS vendor
+   A) AWS B) The OS vendor C) Both D) The customer
 2. Who is responsible for the physical security of AWS data centers?
-   A) Customer B) AWS C) Shared D) Third-party auditors
+   A) AWS B) Shared C) Customer D) Third-party auditors
 3. A company wants to see which IAM user deleted an S3 bucket. Which service?
-   A) CloudWatch B) AWS Config C) CloudTrail D) GuardDuty
+   A) CloudWatch B) CloudTrail C) GuardDuty D) AWS Config
 4. Which service protects web apps from SQL injection?
-   A) Shield B) AWS WAF C) Inspector D) Macie
+   A) Shield B) Inspector C) Macie D) AWS WAF
 5. Where can a customer download AWS's SOC 2 and PCI compliance reports?
-   A) AWS Artifact B) Trusted Advisor C) Security Hub D) AWS Config
+   A) Security Hub B) AWS Config C) Trusted Advisor D) AWS Artifact
 6. Best practice for an application on EC2 that needs to access S3?
-   A) Store access keys in the code B) Use the root user C) Attach an IAM role to the instance D) Make the bucket public
+   A) Attach an IAM role to the instance B) Make the bucket public C) Store access keys in the code D) Use the root user
 7. Which service uses ML to identify PII stored in S3?
-   A) GuardDuty B) Macie C) Detective D) Inspector
+   A) Inspector B) Macie C) GuardDuty D) Detective
 8. Which task can ONLY the root user perform?
-   A) Create an IAM user B) Change the AWS Support plan C) Launch EC2 D) Create an S3 bucket
+   A) Create an S3 bucket B) Close the AWS account C) Create an IAM user D) Launch EC2
 9. A company needs a dedicated, single-tenant hardware device to store encryption keys. Which service?
-   A) KMS B) Secrets Manager C) CloudHSM D) ACM
+   A) Secrets Manager B) CloudHSM C) KMS D) ACM
 10. Which statement about Security Groups is correct?
-    A) Stateless, subnet-level B) Stateful, instance-level C) Support deny rules D) Apply to the whole Region
+    A) Stateless, subnet-level B) Support deny rules C) Stateful, instance-level D) Apply to the whole Region
 11. Which service gives a company the ability to restrict which services member accounts can use?
-    A) IAM policies B) AWS Organizations SCPs C) AWS Config D) Control Tower only
+    A) AWS Config B) Control Tower only C) IAM policies D) AWS Organizations SCPs
 12. Which service continuously monitors for malicious activity using CloudTrail, VPC Flow Logs and DNS logs?
-    A) Inspector B) GuardDuty C) Security Hub D) Shield
+    A) Inspector B) Shield C) GuardDuty D) Security Hub
 13. Which TWO are customer responsibilities when using Amazon RDS? (Choose TWO)
-    A) Patching the DB engine B) Managing database user permissions C) Physical server maintenance D) Configuring security groups E) Replacing failed disks
+    A) Physical server maintenance B) Replacing failed disks C) Patching the DB engine D) Configuring security groups E) Managing database user permissions
 14. Which service automatically rotates database credentials?
-    A) KMS B) Secrets Manager C) IAM D) Systems Manager Parameter Store
+    A) IAM B) Secrets Manager C) KMS D) Systems Manager Parameter Store
 
 <details>
 <summary><b>Answers</b></summary>
 
-1. **B**
-2. **B**
-3. **C**: CloudTrail logs API calls (who)
-4. **B**
-5. **A**
-6. **C**
+1. **D**
+2. **A**
+3. **B**: CloudTrail logs API calls (who)
+4. **D**
+5. **D**
+6. **A**
 7. **B**
 8. **B**
-9. **C**
-10. **B**
-11. **B**
-12. **B**
-13. **B, D**: AWS patches the engine and handles hardware
+9. **B**
+10. **C**
+11. **D**
+12. **C**
+13. **D, E**: AWS patches the engine and handles hardware
 14. **B**
 
 **Target: 12+/14.** Security is 30% of the exam. If you scored lower, redo section 2.3 tonight.
 </details>
+
+---
+
+## 🎯 Scenario round (exam-style)
+
+**S1.** A company uses Amazon RDS for MySQL. Which task is AWS's responsibility?
+A) Deciding whether to encrypt the data B) Creating database users and passwords C) Configuring security group rules D) Patching the underlying OS and database engine
+
+**S2.** The security team wants to be alerted if an EC2 instance starts communicating with a known malicious IP address. Which service?
+A) AWS WAF B) Amazon GuardDuty C) Amazon Inspector D) Amazon Macie
+
+**S3.** An auditor asks to see how a security group's rules have changed over the last 90 days, and whether they complied with company rules at each point. Which service?
+A) AWS Trusted Advisor B) AWS Config C) AWS CloudTrail D) Amazon CloudWatch
+
+**S4.** A company has 20 AWS accounts. It must prevent every account, including its administrators, from using services outside an approved list. Which should it use?
+A) IAM Identity Center B) AWS Security Hub C) IAM policies in each account D) Service Control Policies in AWS Organizations
+
+**S5.** A public website is hit by a huge flood of traffic and by SQL-injection attempts. Which TWO services help? (Choose TWO)
+A) AWS KMS B) Amazon Inspector C) AWS Shield D) Amazon Macie E) AWS WAF
+
+<details>
+<summary><b>Answers + why the others are wrong</b></summary>
+
+**S1: D.** RDS is managed, so AWS patches the OS and engine.
+- B ✗ Database users and data access are yours.
+- C ✗ Network access rules are yours.
+- A ✗ Encryption choices are yours (AWS provides the tools).
+
+**S2: B.** GuardDuty analyzes VPC Flow Logs, DNS and CloudTrail for threats like contact with malicious IPs.
+- C ✗ Inspector scans *software for known vulnerabilities*. It doesn't watch live behavior.
+- D ✗ Macie looks for sensitive data in S3.
+- A ✗ WAF filters incoming web requests; it doesn't detect a compromised instance calling out.
+
+**S3: B.** Config keeps a *configuration timeline* and evaluates compliance rules.
+- C ✗ CloudTrail would show the API call and *who* made a change, but not a compliance timeline of the resource's settings. (Classic trap.)
+- D ✗ CloudWatch is metrics and alarms.
+- A ✗ Trusted Advisor gives current recommendations, not 90-day history.
+
+**S4: D.** SCPs set the maximum permissions for whole accounts, and even account admins can't override them.
+- C ✗ An admin in that account could just edit the IAM policy.
+- A ✗ Identity Center handles *sign-in*, not account-wide limits.
+- B ✗ Security Hub *reports* findings; it doesn't block anything.
+
+**S5: C, E.** Shield = DDoS (traffic flood). WAF = web attacks like SQL injection.
+- D ✗ Macie = PII in S3. B ✗ Inspector = vulnerability scanning. A ✗ KMS = encryption keys.
+</details>
+
+---
+
+## 🔥 End of module: hard test
+
+Take the **[Day 2 hard test](tests/day2-hard-test.md)** now: 15 questions, 25 minutes, no notes. It's harder than the real exam on purpose, so don't worry if it stretches you. Log every miss in [my-mistakes.md](my-mistakes.md).
+
+⚡ **Tomorrow:** before opening Day 3, take the **[warm-up on today's material](tests/warmup-day3.md)** (8 questions, 10 minutes).
