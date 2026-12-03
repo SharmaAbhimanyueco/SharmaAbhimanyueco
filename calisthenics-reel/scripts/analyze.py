@@ -18,6 +18,7 @@ import contextlib
 import json
 import os
 import sys
+import warnings
 from pathlib import Path
 
 import cv2
@@ -83,9 +84,15 @@ def quiet_native_stderr():
         os.close(saved)
 
 
-def run_pose(path, info, model, max_side=640, thumb_every=5):
+def run_pose(path, info, model, max_side=640, thumb_every=5, roi=None):
+    """roi=(x0,y0,x1,y1) fractions: run the detector on that region only (a small/far athlete gets
+    enlarged before MediaPipe shrinks the image to its ~256px input); landmarks are mapped back."""
+    if roi:
+        max_side = int(max_side / max(roi[2] - roi[0], roi[3] - roi[1]))
     s = min(1.0, max_side / max(info["width"], info["height"]))
     w, h = even(info["width"] * s), even(info["height"] * s)
+    if roi:
+        rx0, ry0, rx1, ry1 = int(roi[0] * w), int(roi[1] * h), int(roi[2] * w), int(roi[3] * h)
     opts = vision.PoseLandmarkerOptions(
         base_options=mpt.BaseOptions(model_asset_path=str(model)),
         running_mode=vision.RunningMode.VIDEO, num_poses=1,
@@ -95,11 +102,16 @@ def run_pose(path, info, model, max_side=640, thumb_every=5):
     prev = None
     with vision.PoseLandmarker.create_from_options(opts) as det:
         for i, f in enumerate(FrameReader(path, w, h, fps=POSE_FPS)):
-            img = mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(f))
+            src = f[ry0:ry1, rx0:rx1] if roi else f
+            img = mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(src))
             res = det.detect_for_video(img, int(i * 1000 / POSE_FPS))
             if res.pose_landmarks:
-                lms.append([[p.x, p.y, p.z, p.visibility if p.visibility is not None else 1.0]
-                            for p in res.pose_landmarks[0]])
+                pts = [[p.x, p.y, p.z, p.visibility if p.visibility is not None else 1.0]
+                       for p in res.pose_landmarks[0]]
+                if roi:
+                    pts = [[roi[0] + x * (roi[2] - roi[0]), roi[1] + y * (roi[3] - roi[1]), z, v]
+                           for x, y, z, v in pts]
+                lms.append(pts)
             else:
                 lms.append(np.full((33, 4), np.nan).tolist())
             g = cv2.resize(cv2.cvtColor(f, cv2.COLOR_RGB2GRAY), (96, max(2, int(96 * h / w))))
@@ -166,7 +178,8 @@ def describe(lm, W, H, motion):
     key = [11, 12, 23, 24, 15, 16, 27, 28]
     d = np.linalg.norm(np.diff(xy[:, key], axis=0), axis=2) / T * POSE_FPS
     d = np.where(vis[1:, key] > 0.5, d, np.nan)
-    with np.errstate(all="ignore"):
+    with np.errstate(all="ignore"), warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
         speed = np.concatenate([[0.0], np.nanmean(d, axis=1)])
     speed = np.convolve(fill_nan(speed), np.ones(5) / 5, mode="same")
 
@@ -174,7 +187,8 @@ def describe(lm, W, H, motion):
     good = vis > 0.5
     lmx = np.where(good, lm[..., 0], np.nan)
     lmy = np.where(good, lm[..., 1], np.nan)
-    with np.errstate(all="ignore"):
+    with np.errstate(all="ignore"), warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
         bbox = np.stack([np.nanmin(lmx, 1), np.nanmin(lmy, 1), np.nanmax(lmx, 1), np.nanmax(lmy, 1)], 1)
     bbox[~present] = np.nan
 
@@ -278,19 +292,22 @@ def main():
     ap.add_argument("clips", nargs="*", help="clip files (default: everything in raw/)")
     ap.add_argument("--work", default=str(ROOT / "work"))
     ap.add_argument("--model", default=str(ROOT / "models" / "pose_landmarker_full.task"))
+    ap.add_argument("--roi", default=None,
+                    help="x0,y0,x1,y1 (fractions): detect only in this region, for small/far athletes")
     args = ap.parse_args()
     clips = [Path(c) for c in args.clips] or sorted(p for p in (ROOT / "raw").iterdir()
                                                        if p.suffix.lower() in VIDEO_EXT)
     if not clips:
         sys.exit("no clips found in raw/")
     work = Path(args.work)
+    roi = tuple(float(v) for v in args.roi.split(",")) if args.roi else None
     rows = []
     for clip in clips:
         info = probe(clip)
         print(f"\n== {clip.name}: {info['width']}x{info['height']} {info['fps']}fps {info['duration']:.1f}s",
               flush=True)
         with quiet_native_stderr():
-            lm, motion, thumbs, (w, h) = run_pose(clip, info, args.model)
+            lm, motion, thumbs, (w, h) = run_pose(clip, info, args.model, roi=roi)
         segs, track = describe(lm, w, h, motion)
         d = work / clip.stem
         d.mkdir(parents=True, exist_ok=True)
@@ -302,8 +319,10 @@ def main():
         for s in sorted(segs, key=lambda s: -s["score"])[:6]:
             print(f"   {s['start']:6.1f}-{s['end']:6.1f}s  {s['position']:8s} reps={len(s['reps']):2d} "
                   f"hold={s['longest_hold']:4.1f}s score={s['score']:5.2f} best={s['best']}  ({s['hint']})")
-        for s in segs:
-            rows.append((clip.name, s))
+        print(flush=True)
+    for a in sorted(work.glob("*/analysis.json")):  # every clip analysed so far, not just this run
+        d = json.loads(a.read_text())
+        rows += [(Path(d["clip"]).name, s) for s in d["segments"]]
     md = ["| clip | from | to | position (guess) | reps | longest hold | score | best window |",
           "|---|---|---|---|---|---|---|---|"]
     for name, s in sorted(rows, key=lambda r: -r[1]["score"]):

@@ -9,6 +9,7 @@ calisthenics-reel/
 ├── raw/            ← put your clips here (.mp4 / .mov, any orientation)
 ├── scripts/
 │   ├── analyze.py  ← "sees" the clips: pose, positions, reps, holds, highlights, contact sheets
+│   ├── peek.py     ← zoomed, finely timed frame grid of one moment (for naming moves exactly)
 │   ├── render.py   ← builds the reel from a JSON edit plan
 │   ├── audio_fx.py ← royalty-free SFX + phonk-style guide beat, synthesized from scratch
 │   └── common.py
@@ -24,6 +25,8 @@ calisthenics-reel/
 ```bash
 ./setup.sh                                  # once: pip packages, EGL libs, pose model
 python3 scripts/analyze.py                  # analyse everything in raw/
+python3 scripts/analyze.py raw/x.mp4 --roi 0.1,0,0.75,0.8   # athlete small/far away: detect in that region
+python3 scripts/peek.py raw/x.mp4 --start 26 --end 37 --every 0.5 --roi 0.2,0,0.6,0.55  # close look
 #   -> work/<clip>/sheet.jpg  (look at these)   work/summary.md (best moments first)
 python3 scripts/render.py plans/reel.json --preview   # fast half-res draft
 python3 scripts/render.py plans/reel.json             # final
@@ -96,14 +99,30 @@ python3 scripts/render.py plans/reel.json             # final
      "punch": 0.12, "beat_pulse": 0.05, "rep_pulse": 0.06, "shake": [0.0], "rep_shake": true,
      "flash": true, "glitch": true, "whip_in": true, "whip_out": true, "bw": true, "fade_out": 0.3,
      "impact": true, "whoosh": true, "riser": 1.5,       // synthesized SFX at the cut
+     "sfx": [{"kind": "unlock", "at": 0.1}],           // extra SFX: whoosh impact tick unlock
+     "gamma": 0.72,                                    // <1 brightens a backlit / dark clip
      "counter": {"suffix": ""},                          // rep counter from analysis reps
      "timer": {"from": 4.0, "to": 7.5},                  // hold timer (source seconds)
      "text": [{"text": "NO GYM. NO *EXCUSES*", "style": "hook", "anim": "words", "dur": 1.6}]}
-  ],                                                     // styles: hook label big counter sub box
-  "cover_t": 0.8                                         // *word* = yellow accent
-}
+  ],                                                     // styles: hook hook2 label big counter sub box tag
+  "cover_t": 0.8                                         // *word* = yellow accent, ~word~ = struck out,
+}                                                        // "pos": [x, y] places a text, → arrow supported
 ```
 
 ## Export specs
 1080×1920, 30 fps, H.264 High 4.2, yuv420p, AAC 48 kHz 192 kb/s, −14 LUFS / −1.5 dBTP, `+faststart`.
 The text stays out of the zones Instagram covers: the top 220 px, the bottom 420 px, and the button column on the right.
+
+## Reel #1: Inverted hang unlocked (155 kg → 78 kg)
+Made from the three clips shot on 3 Dec 2026 (rings session plus park B-roll). Plan: `plans/unlocked_reel.json`.
+
+| File | What it is |
+|---|---|
+| `output/inverted_hang_unlocked.mp4` | Final reel: 15.4 s, 1080×1920, beat-synced royalty-free phonk-style track |
+| `output/inverted_hang_unlocked_no_music.mp4` | The same cut with SFX only, for adding a trending sound in the Instagram app |
+| `output/inverted_hang_unlocked_cover.jpg` | Cover frame |
+| `output/inverted_hang_unlocked_caption.txt` | Caption, hashtags and posting checklist |
+
+Story: result first (155→78 kg, upside down on the rings), then a rewind in black and white (empty rings: "at 155 kg I couldn't even
+hang", "it took practice…"). The beat drops into colour as you kick up ("but I finally did it"), then come SKILL UNLOCKED with a chime,
+a "worth it" slow-mo, and a looping outro on the empty rings ("if I can, so can you" and "what should I unlock next?").

@@ -2,3 +2,8 @@ work/
 models/*.task
 output/*_preview.mp4
 __pycache__/
+raw/*.mp4
+raw/*.MP4
+raw/*.mov
+raw/*.MOV
+raw/*.m4v

@@ -94,7 +94,19 @@ def tick():
     return _stereo(_norm(x, 0.6))
 
 
-SFX = {"whoosh": whoosh, "impact": impact, "riser": riser, "tick": tick}
+def unlock():
+    """Bright 'level up' arpeggio (C6-E6-G6-C7) for a SKILL UNLOCKED moment."""
+    out = np.zeros(int(1.0 * SR))
+    for k, f in enumerate((1046.5, 1318.5, 1568.0, 2093.0)):
+        t = _t(0.7)
+        x = (np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * 2 * f * t)) * np.exp(-t * 6) * (0.8 + 0.1 * k)
+        i = int(k * 0.065 * SR)
+        out[i:i + len(x)] += x[: len(out) - i]
+    out += _filt(_rng.standard_normal(len(out)), "highpass", 6000) * np.exp(-np.arange(len(out)) / SR * 5) * 0.08
+    return _stereo(_norm(out, 0.7))
+
+
+SFX = {"whoosh": whoosh, "impact": impact, "riser": riser, "tick": tick, "unlock": unlock}
 
 
 # ---------------------------------------------------------------- guide beat

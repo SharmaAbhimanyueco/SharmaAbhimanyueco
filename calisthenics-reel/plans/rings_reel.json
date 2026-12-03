@@ -1,0 +1,204 @@
+{
+  "name": "rings_inverted_hang",
+  "fps": 30,
+  "grade": "moody",
+  "music": {
+    "synth": true,
+    "bpm": 140,
+    "intro_bars": 1
+  },
+  "sfx_volume": 0.55,
+  "segments": [
+    {
+      "clip": "raw/VID_20261203_081619844.mp4",
+      "in": 29.6,
+      "beats": 4,
+      "bw": true,
+      "zoom": [
+        1.45,
+        1.6
+      ],
+      "text": [
+        {
+          "text": "HOW LONG CAN YOU HANG\n*UPSIDE DOWN?*",
+          "style": "hook",
+          "anim": "words",
+          "dur": 1.7
+        }
+      ]
+    },
+    {
+      "clip": "raw/VID_20261203_081250972.mp4",
+      "in": 27.2,
+      "beats": 4,
+      "zoom": [
+        1.35,
+        1.65
+      ],
+      "gamma": 0.72,
+      "speed": [
+        [
+          0,
+          3.0
+        ],
+        [
+          0.42,
+          3.0
+        ],
+        [
+          0.5,
+          0.45
+        ],
+        [
+          0.85,
+          0.45
+        ],
+        [
+          1,
+          1.0
+        ]
+      ],
+      "impact": true,
+      "flash": true,
+      "punch": 0.1,
+      "riser": 1.5
+    },
+    {
+      "clip": "raw/VID_20261203_081619844.mp4",
+      "in": 27.5,
+      "out": 35.0,
+      "beats": 8,
+      "zoom": [
+        1.4,
+        1.6
+      ],
+      "speed": [
+        [
+          0,
+          3.0
+        ],
+        [
+          0.55,
+          3.0
+        ],
+        [
+          0.65,
+          1.0
+        ],
+        [
+          1,
+          1.0
+        ]
+      ],
+      "whip_in": true,
+      "whoosh": true,
+      "beat_pulse": 0.02,
+      "timer": {
+        "from": 27.5,
+        "to": 35.0,
+        "suffix": "s"
+      },
+      "text": [
+        {
+          "text": "INVERTED HANG",
+          "style": "tag",
+          "at": 0.0,
+          "dur": 2.2
+        }
+      ]
+    },
+    {
+      "clip": "raw/VID_20261203_081250972.mp4",
+      "in": 32.1,
+      "beats": 4,
+      "speed": 0.5,
+      "zoom": [
+        1.6,
+        1.75
+      ],
+      "gamma": 0.72,
+      "glitch": true,
+      "whoosh": 0.5
+    },
+    {
+      "clip": "raw/VID_20261203_081619844.mp4",
+      "in": 44.4,
+      "beats": 4,
+      "zoom": 1.25,
+      "speed": [
+        [
+          0,
+          2.6
+        ],
+        [
+          0.45,
+          2.6
+        ],
+        [
+          0.55,
+          0.5
+        ],
+        [
+          0.85,
+          0.5
+        ],
+        [
+          1,
+          1.2
+        ]
+      ],
+      "whip_in": true,
+      "whoosh": true,
+      "punch": 0.08
+    },
+    {
+      "clip": "raw/VID_20261203_081619844.mp4",
+      "in": 52.9,
+      "beats": 4,
+      "zoom": 1.25,
+      "speed": [
+        [
+          0,
+          1.4
+        ],
+        [
+          0.6,
+          1.4
+        ],
+        [
+          0.75,
+          0.6
+        ],
+        [
+          1,
+          0.6
+        ]
+      ]
+    },
+    {
+      "clip": "raw/VID_20261203_081202216.mp4",
+      "in": 29.2,
+      "beats": 8,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "flash": true,
+      "text": [
+        {
+          "text": "YOUR *TURN.*",
+          "style": "big",
+          "at": 0.0,
+          "dur": 1.5
+        },
+        {
+          "text": "COMMENT YOUR TIME",
+          "style": "box",
+          "at": 1.5,
+          "anim": "fade"
+        }
+      ]
+    }
+  ],
+  "cover_t": 5.6
+}

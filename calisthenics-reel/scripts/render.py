@@ -10,6 +10,7 @@ Plan format: see plans/example_plan.json and README.md.
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -39,12 +40,14 @@ GRADES = {
 
 # name: font, size, text colour, outline colour, outline, shadow, alignment(numpad), marginV, border style
 STYLES = {
-    "hook": ("Anton", 116, (255, 255, 255), (0, 0, 0), 7, 3, 8, 380, 1),
+    "hook": ("Anton", 128, (255, 255, 255), (0, 0, 0), 7, 3, 8, 380, 1),
     "label": ("Anton", 88, (255, 255, 255), (0, 0, 0), 6, 2, 2, 560, 1),
     "big": ("Anton", 190, (255, 255, 255), (0, 0, 0), 9, 4, 5, 0, 1),
     "counter": ("Anton", 150, ACCENT, (0, 0, 0), 8, 3, 9, 340, 1),
     "sub": ("Inter ExtraBold", 54, (255, 255, 255), (0, 0, 0), 4, 0, 2, 470, 1),
-    "box": ("Inter ExtraBold", 58, (12, 12, 12), (255, 255, 255), 16, 0, 8, 420, 3),
+    "box": ("Inter ExtraBold", 66, (12, 12, 12), (255, 255, 255), 18, 0, 8, 420, 3),
+    "hook2": ("Anton", 96, (255, 255, 255), (0, 0, 0), 6, 3, 8, 520, 1),
+    "tag": ("Anton", 90, (255, 255, 255), (0, 0, 0), 6, 2, 7, 330, 1),
 }
 # Instagram UI covers these areas (1080x1920): keep text out of them
 SAFE_BOXES = [(0, 0, 1080, 220), (0, 1500, 1080, 1920), (940, 900, 1080, 1500)]
@@ -179,8 +182,12 @@ def ass_time(t):
 def ass_text(text, style, anim):
     prim = bgr_hex(STYLES[style][2])
     txt = text.replace("\n", "\\N")
+    if "→" in txt:
+        txt = txt.replace("→", f"{{\\fnDejaVu Sans\\b1}}→{{\\fn{STYLES[style][0]}\\b0}}")
     parts = txt.split("*")
     txt = "".join(f"{{\\1c{bgr_hex(ACCENT)}}}{p}{{\\1c{prim}}}" if i % 2 else p for i, p in enumerate(parts))
+    parts = txt.split("~")
+    txt = "".join(f"{{\\s1\\alpha&H40&}}{p}{{\\s0\\alpha&H00&}}" if i % 2 else p for i, p in enumerate(parts))
     if anim == "words":
         words = txt.split(" ")
         txt = " ".join(f"{{\\alpha&HFF&\\t({k * 110},{k * 110 + 1},\\alpha&H00&)}}{w}" for k, w in enumerate(words))
@@ -458,6 +465,8 @@ class Renderer:
             self.sfx.append((seg["_t0"], "impact", float(seg["impact"]) if not isinstance(seg["impact"], bool) else 0.9))
         if seg.get("riser"):
             self.sfx.append((seg["_t0"], "riser", float(seg["riser"])))
+        for fx in seg.get("sfx", []):
+            self.sfx.append((seg["_t0"] + float(fx.get("at", 0)), fx["kind"], float(fx.get("gain", 0.6))))
 
         mode, cxs, cys, bws, bhs = self.frame_geometry(seg, info, track, src)
         dw_, dh_ = seg["_dec"]
@@ -470,6 +479,9 @@ class Renderer:
             f"speed {eff.min():.2f}-{eff.max():.2f}x  {mode}  zoom {z.min():.2f}-{z.max():.2f}")
         interp = seg.get("interp", self.plan.get("interp", "flow"))
         nwhip = int(round(0.13 * self.fps))
+        lut = None
+        if seg.get("gamma"):  # <1 lifts shadows (backlit clips), >1 darkens
+            lut = np.clip(((np.arange(256) / 255.0) ** float(seg["gamma"])) * 255, 0, 255).astype(np.uint8)
         for k in range(n):
             fi = (src[k] - start) * sfps
             i0 = int(np.floor(fi))
@@ -486,6 +498,8 @@ class Renderer:
             else:
                 img = get(int(round(fi))) if a >= 0.5 else fa
             out = self.compose(img, mode, cxs[k], cys[k], bws[k], bhs[k], z[k], shake[k])
+            if lut is not None:
+                out = cv2.LUT(out, lut)
             if seg.get("bw"):
                 g = cv2.cvtColor(out, cv2.COLOR_RGB2GRAY)
                 out = cv2.merge([g, g, g])
@@ -552,6 +566,22 @@ class Renderer:
         wavfile.write(self.work / "mix.wav", SR, full.astype(np.float32))
         wavfile.write(self.work / "sfx_only.wav", SR, (sfx * sfx_gain).astype(np.float32))
 
+    @staticmethod
+    def loudnorm_filter(wav, target="I=-14:TP=-1.5:LRA=11"):
+        """Two-pass EBU R128 normalisation (measure, then apply linearly) plus a brick-wall limiter,
+        so SFX hits can't push the true peak over 0 dBFS after AAC encoding."""
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(wav), "-af",
+                            f"loudnorm={target}:print_format=json", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.S)
+        limiter = "alimiter=limit=0.79:attack=1:release=60:level=false"
+        if not m:
+            return f"loudnorm={target},{limiter}"
+        j = json.loads(m.group(0))
+        return (f"loudnorm={target}:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
+                f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:"
+                f"offset={j['target_offset']}:linear=true,{limiter}")
+
     # ---- go
     def run(self):
         segs = self.plan["segments"]
@@ -600,7 +630,7 @@ class Renderer:
                   "-bufsize", "32M", "-g", str(int(self.fps * 2)), "-r", f"{self.fps:g}",
                   "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart"]
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-i", str(self.work / "mix.wav"),
-                        "-vf", vf, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-map", "0:v", "-map", "1:a",
+                        "-vf", vf, "-af", self.loudnorm_filter(self.work / "mix.wav"), "-map", "0:v", "-map", "1:a",
                         *common, "-shortest", str(final)], check=True)
         log(f"\nreel  -> {final}")
         if self.plan.get("export_no_music", True) and not self.preview:
