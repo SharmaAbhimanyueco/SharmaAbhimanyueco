@@ -1,0 +1,46 @@
+{
+  "_note": "Chapter 4. SDG Alignment, laid out like the reference report: intro paragraph, then numbered SDG blocks with Core Alignment, Key Targets Addressed and targets. Target wording follows UN resolution A/RES/70/1, cited as [21] in the report.",
+  "heading": "4. SDG Alignment",
+  "intro": "The work carried out during the internship contributes to several of the United Nations Sustainable Development Goals (SDGs) [21]. It helps an executive search firm match people to jobs more efficiently and more fairly, brings affordable AI and web technology to two local businesses, and built practical digital skills. The internship aligned with the following SDGs:",
+  "goals": [
+    {
+      "title": "1. SDG 8: Decent Work and Economic Growth",
+      "core": "Core Alignment: Needle helps the firm's recruiters find suitable candidates for a role more quickly and consistently, so that the same team can handle more hiring mandates and suitable candidates are less likely to be overlooked. The websites help Navigate HR and Loans with PPFS reach clients and borrowers in Gujarat.",
+      "targets": [
+        "Target 8.2: Achieving higher productivity through technological upgrading and innovation, by moving the first reading of candidate profiles from manual review to an AI-assisted workflow in which decisions stay with recruiters.",
+        "Target 8.5: Supporting full and productive employment and decent work for all, by improving how candidates are matched to jobs.",
+        "Target 8.10: Expanding access to banking and financial services, through loanswithppfs.com, which presents the loan services of a loan facilitation business with bank tie-ups in Gujarat."
+      ]
+    },
+    {
+      "title": "2. SDG 9: Industry, Innovation and Infrastructure",
+      "core": "Core Alignment: The internship upgraded the technological capability of a small consultancy. Needle was taken from a prototype to a production platform in a live pilot, and the running cost of its AI features was brought down from around ₹1.5 lakh to about ₹2,500 a month by combining classical retrieval methods (BM25 and vector search over pre-processed memory data files) with a language model. This shows that small firms can adopt AI affordably.",
+      "targets": [
+        "Target 9.5: Upgrading the technological capabilities of industrial sectors, through the in-house development and testing of an AI-enabled recruitment platform.",
+        "Target 9.b: Supporting domestic technology development and innovation, by building an affordable AI platform for a small Indian firm, of a kind that such firms often cannot buy as enterprise software."
+      ]
+    },
+    {
+      "title": "3. SDG 10: Reduced Inequalities",
+      "core": "Core Alignment: AI used in hiring can reproduce historical bias. Needle searches the whole candidate pool consistently, keeps every decision about candidates with people, restricts access through login and tests each change against a fixed reference set, with periodic bias reviews proposed as future work.",
+      "targets": [
+        "Target 10.2: Promoting the economic inclusion of all, by making it less likely that suitable candidates are overlooked because of how their profiles are worded or filtered.",
+        "Target 10.3: Ensuring equal opportunity, by keeping human oversight over AI-assisted shortlisting and testing changes before they are adopted."
+      ]
+    },
+    {
+      "title": "4. SDG 4: Quality Education",
+      "core": "Core Alignment: The internship applied concepts from the BSc Economics and Analytics programme, such as cost analysis, measurement, controlled comparison and model evaluation, in a live business, and built practical skills in software development, AI and web engineering. The Navigate Wisdom blog also gives the firm a platform to share HR knowledge with its audience.",
+      "targets": [
+        "Target 4.4: Increasing the number of youth with relevant skills for employment, through hands-on work in AI product development, data handling and full-stack web development."
+      ]
+    },
+    {
+      "title": "5. SDG 12: Responsible Consumption and Production",
+      "core": "Core Alignment: The retrieval pipeline lets inexpensive classical methods narrow the candidate pool before the language model is used, so far fewer model calls, and therefore less computing and energy, are needed for each search.",
+      "targets": [
+        "Target 12.2: Achieving the efficient use of resources, by cutting the computing resources used for each search while keeping the quality of results."
+      ]
+    }
+  ]
+}
