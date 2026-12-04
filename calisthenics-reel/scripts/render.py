@@ -38,6 +38,9 @@ GRADES = {
     "night": ("eq=contrast=1.08:saturation=1.12:gamma=0.98,colorbalance=rs=0.03:gs=-0.05:bs=0.03:rm=0.02:gm=-0.06:bm=0.02,"
               "unsharp=5:5:0.55,vignette=angle=PI/5"),
     "clean": "unsharp=3:3:0.25,vignette=angle=PI/6",
+    "cinema": ("curves=all='0/0.02 0.25/0.21 0.5/0.5 0.75/0.79 1/0.98',"
+               "colorbalance=rs=-0.03:gs=-0.01:bs=0.04:rh=0.04:gh=0.01:bh=-0.03,eq=saturation=1.06,"
+               "vignette=angle=PI/5,noise=alls=4:allf=t"),
     "warm": "eq=contrast=1.08:saturation=1.10,colorbalance=rm=0.05:bm=-0.05,unsharp=5:5:0.5,vignette=angle=PI/5",
 }
 
@@ -232,6 +235,9 @@ class Renderer:
         self.W, self.H = even(1080 * self.k), even(1920 * self.k)
         self.fps = float(plan.get("fps", 30))
         self.flow = FlowInterp()
+        self.clarity = float(plan.get("clarity", 0.0))
+        self.bloom = float(plan.get("bloom", 0.0))
+        self._clahe = cv2.createCLAHE(clipLimit=1.6, tileGridSize=(8, 8))
         self.infos, self.tracks = {}, {}
         self.events, self.sfx, self.counter_marks = [], [], []
         self.name = plan.get("name", plan_path.stem)
@@ -380,6 +386,23 @@ class Renderer:
         flags = cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC
         return cv2.warpAffine(frame, M, (W, H), dst=bg, flags=flags, borderMode=cv2.BORDER_TRANSPARENT)
 
+    def enhance(self, img):
+        """Clarity for muscle definition: CLAHE local contrast + mid-frequency (structure) boost on
+        luminance only, plus a soft bloom around bright highlights (floodlights). No reshaping."""
+        lab = cv2.cvtColor(img, cv2.COLOR_RGB2LAB)
+        L = lab[..., 0]
+        a = self.clarity
+        L = cv2.addWeighted(L, 1 - 0.55 * a, self._clahe.apply(L), 0.55 * a, 0)
+        blur = cv2.GaussianBlur(L, (0, 0), 9 * self.k)
+        L = cv2.addWeighted(L, 1 + 0.45 * a, blur, -0.45 * a, 0)
+        lab[..., 0] = L
+        out = cv2.cvtColor(lab, cv2.COLOR_LAB2RGB)
+        if self.bloom > 0:
+            hi = cv2.threshold(cv2.cvtColor(out, cv2.COLOR_RGB2GRAY), 225, 255, cv2.THRESH_TOZERO)[1]
+            glow = cv2.GaussianBlur(hi, (0, 0), 25 * self.k).astype(np.float32) * self.bloom
+            out = np.clip(out.astype(np.float32) + glow[..., None] * np.array([1.0, 0.95, 0.85]), 0, 255).astype(np.uint8)
+        return out
+
     @staticmethod
     def whip(img, amount, direction):
         if amount <= 0:
@@ -502,6 +525,8 @@ class Renderer:
             out = self.compose(img, mode, cxs[k], cys[k], bws[k], bhs[k], z[k], shake[k])
             if lut is not None:
                 out = cv2.LUT(out, lut)
+            if self.clarity > 0:
+                out = self.enhance(out)
             if seg.get("bw"):
                 g = cv2.cvtColor(out, cv2.COLOR_RGB2GRAY)
                 out = cv2.merge([g, g, g])
