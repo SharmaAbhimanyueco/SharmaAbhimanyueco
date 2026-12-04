@@ -1,0 +1,305 @@
+{
+ "name": "upside_down_situps",
+ "fps": 30,
+ "grade": "night",
+ "music": {
+  "synth": true,
+  "bpm": 140,
+  "intro_bars": 1
+ },
+ "sfx_volume": 0.55,
+ "counter": {
+  "pos": [
+   540,
+   1250
+  ],
+  "final_style": "big",
+  "final_suffix": " REPS",
+  "final_pos": [
+   540,
+   1250
+  ],
+  "until": 9.43,
+  "style": "big"
+ },
+ "segments": [
+  {
+   "clip": "raw/VID_20261204_201808024.mp4",
+   "in": 33.6,
+   "out": 36.87,
+   "beats": 4,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "speed": [
+    [
+     0,
+     2.2
+    ],
+    [
+     0.35,
+     2.2
+    ],
+    [
+     0.45,
+     0.55
+    ],
+    [
+     0.7,
+     0.55
+    ],
+    [
+     0.82,
+     2.4
+    ],
+    [
+     1,
+     2.4
+    ]
+   ],
+   "reps": [
+    36.87
+   ],
+   "counter": {},
+   "text": [
+    {
+     "text": "CRUNCHES TOO EASY?\nTRY *THIS.*",
+     "style": "hook",
+     "anim": "pop",
+     "dur": 1.71,
+     "pos": [
+      540,
+      1090
+     ]
+    }
+   ]
+  },
+  {
+   "clip": "raw/VID_20261204_201808024.mp4",
+   "in": 36.87,
+   "out": 43.6,
+   "beats": 4,
+   "zoom": 1.0,
+   "speed": [
+    [
+     0,
+     4.5
+    ],
+    [
+     0.35,
+     4.5
+    ],
+    [
+     0.45,
+     0.6
+    ],
+    [
+     0.6,
+     0.6
+    ],
+    [
+     0.7,
+     4.5
+    ],
+    [
+     1,
+     4.5
+    ]
+   ],
+   "reps": [
+    43.6
+   ],
+   "counter": {},
+   "impact": true,
+   "flash": true,
+   "punch": 0.08,
+   "riser": 1.5,
+   "text": [
+    {
+     "text": "UPSIDE-DOWN SIT-UPS",
+     "style": "tag",
+     "at": 0.1,
+     "dur": 1.6,
+     "pos": [
+      80,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "clip": "raw/VID_20261204_201808024.mp4",
+   "in": 43.6,
+   "out": 48.13,
+   "beats": 3,
+   "zoom": 1.0,
+   "speed": [
+    [
+     0,
+     4
+    ],
+    [
+     0.38,
+     4
+    ],
+    [
+     0.48,
+     0.7
+    ],
+    [
+     0.6,
+     0.7
+    ],
+    [
+     0.7,
+     4
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "reps": [
+    48.13
+   ],
+   "counter": {},
+   "beat_pulse": 0.03,
+   "whoosh": 0.5
+  },
+  {
+   "clip": "raw/VID_20261204_201808024.mp4",
+   "in": 48.13,
+   "out": 52.93,
+   "beats": 3,
+   "zoom": 1.0,
+   "speed": [
+    [
+     0,
+     4
+    ],
+    [
+     0.38,
+     4
+    ],
+    [
+     0.48,
+     0.7
+    ],
+    [
+     0.6,
+     0.7
+    ],
+    [
+     0.7,
+     4
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "reps": [
+    52.93
+   ],
+   "counter": {},
+   "beat_pulse": 0.03
+  },
+  {
+   "clip": "raw/VID_20261204_201808024.mp4",
+   "in": 52.93,
+   "out": 55.73,
+   "beats": 2,
+   "zoom": 1.0,
+   "reps": [
+    55.73
+   ],
+   "counter": {},
+   "whoosh": 0.5
+  },
+  {
+   "clip": "raw/VID_20261204_201808024.mp4",
+   "in": 55.73,
+   "out": 58.87,
+   "beats": 4,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "speed": [
+    [
+     0,
+     2.6
+    ],
+    [
+     0.4,
+     2.6
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1,
+     0.5
+    ]
+   ],
+   "reps": [
+    58.87
+   ],
+   "counter": {}
+  },
+  {
+   "clip": "raw/VID_20261204_201808024.mp4",
+   "in": 63.2,
+   "beats": 2,
+   "speed": 1.2,
+   "zoom": 1.0,
+   "impact": 0.7,
+   "flash": true,
+   "glitch": true
+  },
+  {
+   "clip": "raw/VID_20261204_201808024.mp4",
+   "in": 68.4,
+   "beats": 6,
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "speed": [
+    [
+     0,
+     2.4
+    ],
+    [
+     0.4,
+     2.4
+    ],
+    [
+     0.55,
+     1.0
+    ],
+    [
+     1,
+     1.0
+    ]
+   ],
+   "whip_in": true,
+   "whoosh": true,
+   "text": [
+    {
+     "text": "SEND THIS TO SOMEONE\nWHO SKIPS *ABS*",
+     "style": "hook",
+     "anim": "pop",
+     "at": 0.15,
+     "pos": [
+      540,
+      1160
+     ]
+    }
+   ]
+  }
+ ],
+ "cover_t": 0.5
+}

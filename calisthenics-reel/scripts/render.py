@@ -35,6 +35,8 @@ GRADES = {
               "colorbalance=rs=-0.04:bs=0.07:rh=0.05:bh=-0.04,unsharp=5:5:0.6,vignette=angle=PI/4.5,"
               "noise=alls=5:allf=t"),
     "gritty_bw": "hue=s=0,eq=contrast=1.35:brightness=-0.02,unsharp=5:5:0.8,vignette=angle=PI/4,noise=alls=9:allf=t",
+    "night": ("eq=contrast=1.08:saturation=1.12:gamma=0.98,colorbalance=rs=0.03:gs=-0.05:bs=0.03:rm=0.02:gm=-0.06:bm=0.02,"
+              "unsharp=5:5:0.55,vignette=angle=PI/5"),
     "warm": "eq=contrast=1.08:saturation=1.10,colorbalance=rm=0.05:bm=-0.05,unsharp=5:5:0.5,vignette=angle=PI/5",
 }
 
@@ -229,7 +231,7 @@ class Renderer:
         self.fps = float(plan.get("fps", 30))
         self.flow = FlowInterp()
         self.infos, self.tracks = {}, {}
-        self.events, self.sfx = [], []
+        self.events, self.sfx, self.counter_marks = [], [], []
         self.name = plan.get("name", plan_path.stem)
         self.out_dir = self.base / "output"
         self.work = self.base / "work" / ("_render_" + self.name)
@@ -433,17 +435,15 @@ class Renderer:
         def to_out(ts):
             return np.interp(np.atleast_1d(ts), src, t_out)
 
-        reps = [r for r in seg.get("reps", track.reps) if src[0] <= r <= src[-1]]
+        tol = 2.0 / sfps + float(eff.max()) / self.fps  # a rep landing exactly on the cut still counts
+        reps = [r for r in seg.get("reps", track.reps) if src[0] - tol <= r <= src[-1] + tol]
         rep_out = list(to_out(reps)) if reps else []
-        if seg.get("counter") and rep_out:
+        if "counter" in seg and rep_out:
             c = seg["counter"] if isinstance(seg["counter"], dict) else {}
-            first = int(c.get("start", 1))
-            for j, tr in enumerate(rep_out):
-                t1 = rep_out[j + 1] if j + 1 < len(rep_out) else seg["_t1"]
-                self.events.append(dict(t0=tr, t1=t1, style=c.get("style", "counter"),
-                                        text=f"{c.get('prefix', '')}{first + j}{c.get('suffix', '')}", anim="pop"))
+            for tr in rep_out:  # numbered globally in counter_events(), so the count carries across cuts
+                self.counter_marks.append((float(tr), c))
                 if c.get("tick", True):
-                    self.sfx.append((tr, "tick", 0.5))
+                    self.sfx.append((float(tr), "tick", 0.5))
         if seg.get("timer"):
             tm = seg["timer"]
             a, b = float(tm["from"]), float(tm["to"])
@@ -582,6 +582,21 @@ class Renderer:
                 f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:"
                 f"offset={j['target_offset']}:linear=true,{limiter}")
 
+    def counter_events(self):
+        """One continuous rep counter across cuts: each number stays on screen until the next rep."""
+        if not self.counter_marks:
+            return
+        cfg = self.plan.get("counter", {})
+        marks = sorted(self.counter_marks, key=lambda m: m[0])
+        start = int(cfg.get("start", 1))
+        end = float(cfg.get("until", max(s["_t1"] for s in self.plan["segments"] if "counter" in s)))
+        for i, (t, c) in enumerate(marks):
+            last = i == len(marks) - 1
+            style = cfg.get("final_style", "counter") if last else c.get("style", cfg.get("style", "counter"))
+            text = f"{cfg.get('prefix', '')}{start + i}{cfg.get('final_suffix' if last else 'suffix', '')}"
+            self.events.append(dict(t0=t, t1=marks[i + 1][0] if not last else end, style=style, text=text,
+                                    anim="pop", pos=cfg.get("final_pos") if last else cfg.get("pos")))
+
     # ---- go
     def run(self):
         segs = self.plan["segments"]
@@ -618,6 +633,8 @@ class Renderer:
         enc.stdin.close()
         enc.wait()
         self.build_audio()
+        self.counter_events()
+        log(f"rep counter: {len(self.counter_marks)} reps")
         ass = self.work / "text.ass"
         write_ass(self.events, ass)
         grade = GRADES[self.plan.get("grade", "punchy")]
