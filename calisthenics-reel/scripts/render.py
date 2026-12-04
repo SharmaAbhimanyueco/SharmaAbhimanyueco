@@ -37,6 +37,7 @@ GRADES = {
     "gritty_bw": "hue=s=0,eq=contrast=1.35:brightness=-0.02,unsharp=5:5:0.8,vignette=angle=PI/4,noise=alls=9:allf=t",
     "night": ("eq=contrast=1.08:saturation=1.12:gamma=0.98,colorbalance=rs=0.03:gs=-0.05:bs=0.03:rm=0.02:gm=-0.06:bm=0.02,"
               "unsharp=5:5:0.55,vignette=angle=PI/5"),
+    "clean": "unsharp=3:3:0.25,vignette=angle=PI/6",
     "warm": "eq=contrast=1.08:saturation=1.10,colorbalance=rm=0.05:bm=-0.05,unsharp=5:5:0.5,vignette=angle=PI/5",
 }
 
@@ -49,6 +50,7 @@ STYLES = {
     "sub": ("Inter ExtraBold", 54, (255, 255, 255), (0, 0, 0), 4, 0, 2, 470, 1),
     "box": ("Inter ExtraBold", 66, (12, 12, 12), (255, 255, 255), 18, 0, 8, 420, 3),
     "hook2": ("Anton", 96, (255, 255, 255), (0, 0, 0), 6, 3, 8, 520, 1),
+    "pov": ("Inter ExtraBold", 70, (255, 255, 255), (0, 0, 0), 3, 2, 8, 0, 1),
     "tag": ("Anton", 90, (255, 255, 255), (0, 0, 0), 6, 2, 7, 330, 1),
 }
 # Instagram UI covers these areas (1080x1920): keep text out of them
@@ -578,6 +580,8 @@ class Renderer:
         if not m:
             return f"loudnorm={target},{limiter}"
         j = json.loads(m.group(0))
+        if "inf" in str(j.get("input_i")):  # silent track (music added later in the app): leave it alone
+            return "anull"
         return (f"loudnorm={target}:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
                 f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:"
                 f"offset={j['target_offset']}:linear=true,{limiter}")
