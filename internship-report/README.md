@@ -31,7 +31,7 @@ notes for every click.
 | [`progress-presentation-1/`](progress-presentation-1) | Progress Presentation 1 on the department's template: 17 slides that build click by click, as a PowerPoint file and a PDF, and a page that shows every slide, a rehearsal plan and which slides answer each rubric criterion |
 | [`content/`](content) | The new text and pictures: `sdg_alignment.json` (chapter 4), `progress_reports.json` (Appendix 2), `screenshots.json` with the website screenshots in `screenshots/` (end of Appendix 2), `deck_screenshots.json` for two more screenshots used only in Progress Presentation 1, and `appendix3.json` with `presentation_qr.png` (Appendix 3) |
 | [`source/`](source) | The original report, untouched |
-| [`tools/`](tools) | The scripts that build and check the report; `take_screenshots.js` for the website screenshots; `build_deck.js` and `make_qr.py` for the final presentation and its QR code; `build_progress_deck.py` for Progress Presentation 1 |
+| [`tools/`](tools) | The scripts that build and check the report; `take_screenshots.js` for the website screenshots; `build_final_deck.py` and `make_qr.py` for the final presentation and its QR code; `build_progress_deck.py` for Progress Presentation 1 |
 
 ## What changed
 
@@ -152,12 +152,21 @@ the next report.
 
 ## The presentation
 
-[`presentation/`](presentation) has the final presentation, 18 slides with speaker notes:
+[`presentation/`](presentation) has the final presentation, 18 slides with speaker notes for
+about 14 minutes:
 
 - `Final_Presentation_Abhimanyu_Sharma.pptx`, to present from;
 - the same slides as a PDF;
-- `README.md`, the page the QR codes open. It shows every slide and links to both files and to
-  the report.
+- `README.md`, the page the QR codes open. It shows every slide, gives a rehearsal plan and links
+  to both files and to the report.
+
+The slides use the navigatehr.in palette and follow its redesign's rule: no icons and no grids
+of cards. They show real material instead: screenshots of the live websites, a timeline drawn to
+scale and a cost chart made of squares. They build click by click: 56 clicks, two to six on each
+content slide. Slides 2, 5, 7, 13 and 17, where a new part of the talk starts, wipe in, and the
+others fade. Each slide's notes give its time, its key point, one CLICK cue for each click and a line into the next
+slide. Present from the PowerPoint file in Presenter View. The PDF shows each slide after its
+last click.
 
 Both QR codes, in Appendix 3 and on the last slide, encode
 `https://github.com/SharmaAbhimanyueco/SharmaAbhimanyueco/tree/main/internship-report/presentation`.
@@ -166,12 +175,17 @@ with your own without reprinting the report. Replace both files and the images i
 
 ### Rebuilding the slides
 
-`tools/build_deck.js` builds the deck with pptxgenjs. It needs:
+`tools/build_final_deck.py` builds the deck with python-pptx. It uses the animation, transition
+and notes helpers in `tools/build_progress_deck.py`, so keep the two scripts together. The slide
+text is in the script's `s_*` functions, one for each slide, and the speaker notes are in its
+`NOTES` table. The website screenshots come from `content/screenshots/`. The script stops if a
+slide's CLICK cues and its clicks differ in number.
 
-- Node.js with `pptxgenjs`, `react`, `react-dom`, `react-icons` and `sharp`;
-- Claude's pptx skill, for its `apply_theme.js`;
-- `segno` for the QR code (`pip install segno`), and `zxing-cpp` and `Pillow` for the check
-  that the code decodes back to its URL.
+It needs:
+
+- `python-pptx` (`pip install python-pptx`);
+- `segno` for the QR code (`pip install segno`), and `zxing-cpp` and `Pillow` for the check that
+  the code decodes back to its URL.
 
 From this folder, make a working folder:
 
@@ -194,7 +208,7 @@ python3 -I -c 'import sys, zipfile; open(sys.argv[2], "wb").write(zipfile.ZipFil
 Build the deck:
 
 ```bash
-NODE_PATH=<node_modules folder> PPTX_SKILL=<pptx skill folder> node tools/build_deck.js /tmp/deck/deck.pptx /tmp/deck/logo.png /tmp/deck/qr.png
+python3 tools/build_final_deck.py /tmp/deck/deck.pptx /tmp/deck/logo.png /tmp/deck/qr.png
 ```
 
 Render it to PDF:

@@ -444,26 +444,28 @@ def mmss(sec):
     return f'{sec // 60}:{sec % 60:02d}'
 
 
-def write_notes(slide, n, clicks):
+def write_notes(slide, n, clicks, notes=None):
     """Formatted notes: a timing line, the key point, what to say as the slide opens, one CLICK
-    cue per click with short bullets, and the lead-in to the next slide."""
-    spec = NOTES[n]
+    cue per click with short bullets, and the lead-in to the next slide. notes is the deck's
+    notes table, NOTES by default (build_final_deck.py passes its own)."""
+    notes = NOTES if notes is None else notes
+    spec = notes[n]
     if len(spec.get('clicks', [])) != len(clicks):
         raise SystemExit(f'slide {n}: {len(clicks)} clicks but {len(spec.get("clicks", []))} '
                          'CLICK cues in its notes')
-    notes = slide.notes_slide
+    page = slide.notes_slide
     # on the printed notes page, a higher slide picture leaves the notes more room
-    for ph in notes.placeholders:
+    for ph in page.placeholders:
         kind = ph.placeholder_format.type
         if kind == PP_PLACEHOLDER.SLIDE_IMAGE:
             ph.left, ph.top, ph.width, ph.height = Inches(0.75), Inches(0.4), Inches(6), Inches(3.375)
         elif kind == PP_PLACEHOLDER.BODY:
             ph.left, ph.top, ph.width, ph.height = Inches(0.6), Inches(3.95), Inches(6.3), Inches(5.5)
-    body = notes.notes_text_frame._txBody
+    body = page.notes_text_frame._txBody
     for p in body.findall(qn('a:p')):
         body.remove(p)
-    total = len(NOTES)
-    done = sum(NOTES[k]['sec'] for k in NOTES if k <= n)
+    total = len(notes)
+    done = sum(notes[k]['sec'] for k in notes if k <= n)
     grey = {'size': 11, 'color': NOTE_GREY}
     head = [(f'SLIDE {n} OF {total}', dict(grey, bold=True)),
             (f'   ·   about {mmss(spec["sec"])} on this slide   ·   finish by {mmss(done)}', grey)]

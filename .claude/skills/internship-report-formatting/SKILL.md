@@ -17,7 +17,7 @@ Everything this skill needs is in `internship-report/` at the repository root:
 | `tools/analysis/` | Dumps formatting, renders pages side by side and measures layout |
 | `content/*.json` | Text of the SDG chapter, the progress reports and the Appendix 3 QR page, and the list of Appendix 2 screenshots |
 | `tools/take_screenshots.js` | Takes the website screenshots listed in a JSON file (Playwright), into `content/screenshots/`: `content/screenshots.json` for the report, `content/deck_screenshots.json` for the progress deck |
-| `tools/build_deck.js` | Builds the final presentation with pptxgenjs (structured deck, speaker notes) |
+| `tools/build_final_deck.py` | Builds the final presentation with python-pptx, with click-by-click animations, transitions and formatted speaker notes. It imports its animation and notes helpers from `build_progress_deck.py`. |
 | `tools/make_qr.py` | Makes a QR code PNG and checks that it decodes back to its URL |
 | `presentation/` | The deck, its PDF, slide images and the README page that the QR codes open |
 | `tools/build_progress_deck.py` | Builds Progress Presentation 1 with python-pptx on a copy of the department's template, with click-by-click animations, transitions and formatted speaker notes |
@@ -70,9 +70,17 @@ Everything this skill needs is in `internship-report/` at the repository root:
    VI vs V semester, mismatched dates, NDA scope. Also say that the page numbers come from
    LibreOffice and should be checked once in Word or Google Docs.
 9. **Final presentation and its QR code, when asked.**
-   - Build the deck with `tools/build_deck.js`. Take every fact from the built report, the
+   - Build the deck with `tools/build_final_deck.py`. Take every fact from the built report, the
      letters included, and add nothing new. Render every slide and look at it before
      publishing.
+   - There is no department template for it. The script widens python-pptx's default template
+     to 13.333 × 7.5 in and writes the palette and the Cambria and Calibri fonts into its
+     theme. Cambria and Calibri render true to width in LibreOffice, so the QA renders can be
+     trusted. It adds sections (`p14:sectionLst`), footer and slide-number placeholders on
+     every content slide, and `lang="en-IN"` on every run.
+   - Animations, transitions and notes follow the rules in step 10, with one wipe transition
+     at the start of each part of the talk. Check every notes page fits (step 10). If one runs
+     over, cut words; do not shrink the notes text.
    - Publish it in `presentation/`: the .pptx, a PDF, 1280 × 720 slide images and a README that
      shows every slide and links to both files and the report PDF. A GitHub folder page works
      on any phone, with or without PowerPoint.
@@ -129,7 +137,10 @@ Everything this skill needs is in `internship-report/` at the repository root:
       and read `content.xml`. You should find `ooo-entrance-wipe` with `from-left`, and
       node types `on-click`, `with-previous` and `after-previous`. To render the state after
       click k, delete the shapes of later clicks from a copy. Export the notes pages to PDF
-      (`ExportNotesPages`) to check that the notes fit.
+      (`ExportNotesPages`) to check that the notes fit. Measure the lowest line on each page
+      with `pdftotext -bbox-layout`. The notes body ends at 680 pt of the 720 pt page.
+      LibreOffice still prints the lines that overflow it, so any line below 680 pt means the
+      notes are too long for their box.
     - **Line breaks.** The script's `tidy()` puts no-break spaces in dates, "Mr. Name",
       "₹1.5 lakh" and "Week 4". Keep a hyphenated word such as "e-mail" away from the end of a
       line.
