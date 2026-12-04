@@ -386,7 +386,7 @@ class Renderer:
         flags = cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC
         return cv2.warpAffine(frame, M, (W, H), dst=bg, flags=flags, borderMode=cv2.BORDER_TRANSPARENT)
 
-    def enhance(self, img):
+    def enhance(self, img, bloom=0.0):
         """Clarity for muscle definition: CLAHE local contrast + mid-frequency (structure) boost on
         luminance only, plus a soft bloom around bright highlights (floodlights). No reshaping."""
         lab = cv2.cvtColor(img, cv2.COLOR_RGB2LAB)
@@ -397,9 +397,9 @@ class Renderer:
         L = cv2.addWeighted(L, 1 + 0.45 * a, blur, -0.45 * a, 0)
         lab[..., 0] = L
         out = cv2.cvtColor(lab, cv2.COLOR_LAB2RGB)
-        if self.bloom > 0:
+        if bloom > 0:
             hi = cv2.threshold(cv2.cvtColor(out, cv2.COLOR_RGB2GRAY), 225, 255, cv2.THRESH_TOZERO)[1]
-            glow = cv2.GaussianBlur(hi, (0, 0), 25 * self.k).astype(np.float32) * self.bloom
+            glow = cv2.GaussianBlur(hi, (0, 0), 25 * self.k).astype(np.float32) * bloom
             out = np.clip(out.astype(np.float32) + glow[..., None] * np.array([1.0, 0.95, 0.85]), 0, 255).astype(np.uint8)
         return out
 
@@ -526,7 +526,7 @@ class Renderer:
             if lut is not None:
                 out = cv2.LUT(out, lut)
             if self.clarity > 0:
-                out = self.enhance(out)
+                out = self.enhance(out, float(seg.get("bloom", self.bloom)))
             if seg.get("bw"):
                 g = cv2.cvtColor(out, cv2.COLOR_RGB2GRAY)
                 out = cv2.merge([g, g, g])
@@ -545,6 +545,16 @@ class Renderer:
             if seg.get("fade_out") and k >= n - int(float(seg["fade_out"]) * self.fps):
                 al = (k - (n - int(float(seg["fade_out"]) * self.fps))) / max(1, int(float(seg["fade_out"]) * self.fps))
                 out = (out.astype(np.float32) * (1 - al)).astype(np.uint8)
+            nfi = int(float(seg.get("fade_in", 0)) * self.fps)
+            if nfi and k < nfi:  # rise out of black
+                out = (out.astype(np.float32) * ((k + 1) / (nfi + 1))).astype(np.uint8)
+            if k < int(seg.get("black_frames", 0)):  # blackout hit on the beat
+                out = np.zeros_like(out)
+            lb = int(self.plan.get("letterbox", 0) * self.k)
+            if lb:  # cinematic bars (mostly where Instagram's own UI sits)
+                out = out.copy()
+                out[:lb] = 0
+                out[-lb:] = 0
             write(out)
         reader.close()
 
