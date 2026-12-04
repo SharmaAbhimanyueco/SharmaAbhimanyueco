@@ -1,0 +1,202 @@
+{
+ "name": "night_session_mix_crookers_130bpm",
+ "fps": 30,
+ "grade": "cinema",
+ "clarity": 0.8,
+ "bloom": 0.3,
+ "letterbox": 90,
+ "music": {
+  "bpm": 130
+ },
+ "export_no_music": false,
+ "segments": [
+  {
+   "clip": "raw/enh_B.mp4",
+   "in": 4.4,
+   "out": 6.87,
+   "beats": 4,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "speed": [
+    [
+     0,
+     1.6
+    ],
+    [
+     0.35,
+     1.6
+    ],
+    [
+     0.5,
+     0.7
+    ],
+    [
+     0.75,
+     0.7
+    ],
+    [
+     0.9,
+     1.8
+    ],
+    [
+     1,
+     1.8
+    ]
+   ]
+  },
+  {
+   "clip": "raw/enh_Am.mp4",
+   "in": 1.0,
+   "out": 3.3,
+   "beats": 4,
+   "zoom": 1.15,
+   "frame_x": 0.5,
+   "frame_y": 0.35
+  },
+  {
+   "clip": "raw/enh_Al.mp4",
+   "in": 0.4,
+   "beats": 4,
+   "speed": 0.8,
+   "zoom": 1.15,
+   "frame_x": 0.5,
+   "frame_y": 0.35
+  },
+  {
+   "clip": "raw/enh_R.mp4",
+   "in": 36.8,
+   "beats": 4,
+   "speed": 1.0,
+   "zoom": 1.25,
+   "frame_x": 0.45,
+   "frame_y": 0.5,
+   "fade_out": 0.45
+  },
+  {
+   "clip": "raw/enh_R.mp4",
+   "in": 22.0,
+   "beats": 4,
+   "speed": 1.0,
+   "zoom": 1.25,
+   "frame_x": 0.45,
+   "frame_y": 0.5,
+   "black_frames": 2,
+   "fade_in": 0.12
+  },
+  {
+   "clip": "raw/enh_A.mp4",
+   "in": 3.0,
+   "out": 5.0,
+   "beats": 4,
+   "zoom": 1.15,
+   "frame_x": 0.5,
+   "frame_y": 0.35
+  },
+  {
+   "clip": "raw/enh_c2.mp4",
+   "in": 3.6,
+   "beats": 2,
+   "speed": 1.0,
+   "zoom": 1.35,
+   "frame_x": 0.58,
+   "frame_y": 0.22,
+   "bloom": 0
+  },
+  {
+   "clip": "raw/enh_R.mp4",
+   "in": 9.0,
+   "beats": 2,
+   "speed": 1.0,
+   "zoom": 1.25,
+   "frame_x": 0.45,
+   "frame_y": 0.5
+  },
+  {
+   "clip": "raw/enh_B.mp4",
+   "in": 16.6,
+   "out": 18.13,
+   "beats": 2,
+   "zoom": 1.0
+  },
+  {
+   "clip": "raw/enh_R.mp4",
+   "in": 23.0,
+   "beats": 4,
+   "speed": 0.5,
+   "zoom": [
+    1.25,
+    1.38
+   ],
+   "frame_x": 0.45,
+   "frame_y": 0.5,
+   "black_frames": 2
+  },
+  {
+   "clip": "raw/enh_R.mp4",
+   "in": 30.5,
+   "beats": 2,
+   "speed": 1.0,
+   "zoom": 1.2,
+   "frame_x": 0.45,
+   "frame_y": 0.5
+  },
+  {
+   "clip": "raw/enh_B.mp4",
+   "in": 9.9,
+   "beats": 4,
+   "speed": 0.5,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "black_frames": 2
+  },
+  {
+   "clip": "raw/enh_c3.mp4",
+   "in": 24.8,
+   "beats": 2,
+   "speed": 0.8,
+   "zoom": 1.4,
+   "frame_x": 0.37,
+   "frame_y": 0.3,
+   "bloom": 0
+  },
+  {
+   "clip": "raw/enh_B.mp4",
+   "in": 39.6,
+   "beats": 6,
+   "speed": 0.94,
+   "zoom": [
+    1.0,
+    1.04
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "t": 0.0,
+   "dur": 6.934615384615385,
+   "text": "pov: training core\nis your new obsession",
+   "style": "pov",
+   "anim": "none",
+   "pos": [
+    540,
+    1130
+   ]
+  },
+  {
+   "t": 7.484615384615385,
+   "dur": 14.669230769230769,
+   "text": "pov: training core\nis your new obsession",
+   "style": "pov",
+   "anim": "none",
+   "pos": [
+    540,
+    1130
+   ]
+  }
+ ],
+ "cover_t": 0.8
+}
