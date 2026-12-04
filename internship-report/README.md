@@ -13,6 +13,9 @@ things were added:
 
 None of the existing text was changed.
 
+The folder also has [Progress Presentation 1](progress-presentation-1), built on the
+department's template and mapped to its rubric.
+
 ## Files
 
 | Path | What it is |
@@ -24,9 +27,10 @@ None of the existing text was changed.
 | [`PROGRESS_REPORT.md`](PROGRESS_REPORT.md) | The week-by-week progress report, 22 June to 16 November 2026. The report has the same text in Appendix 2. |
 | [`APPENDIX_1_HANDWRITTEN.md`](APPENDIX_1_HANDWRITTEN.md) | The text to write by hand in the five Appendix 1 reflection boxes, with how much fits on each page |
 | [`presentation/`](presentation) | The final presentation: 18 slides as a PowerPoint file and a PDF, and a page that shows every slide. The QR codes in Appendix 3 and on the last slide open this page. |
+| [`progress-presentation-1/`](progress-presentation-1) | Progress Presentation 1 on the department's template: 17 slides as a PowerPoint file and a PDF, and a page that shows every slide and which slides answer each rubric criterion |
 | [`content/`](content) | The new text: `sdg_alignment.json` (chapter 4), `progress_reports.json` (Appendix 2), and `appendix3.json` with `presentation_qr.png` (Appendix 3) |
 | [`source/`](source) | The original report, untouched |
-| [`tools/`](tools) | The scripts that build and check the report, and `build_deck.js` and `make_qr.py` for the presentation and its QR code |
+| [`tools/`](tools) | The scripts that build and check the report; `build_deck.js` and `make_qr.py` for the final presentation and its QR code; `build_progress_deck.py` and `render_icons.js` for Progress Presentation 1 |
 
 ## What changed
 
@@ -182,6 +186,32 @@ Then copy `deck.pptx` and `deck.pdf` over the two files in `presentation/`.
 The black QR code in the report is `content/presentation_qr.png`. If the address ever changes,
 remake it with `tools/make_qr.py`, change `url` in `content/appendix3.json`, rebuild the report
 and remake the navy code for the deck.
+
+## Progress Presentation 1
+
+[`progress-presentation-1/`](progress-presentation-1) has the progress presentation, built on
+the department's `Progress_Presentation_1.pptx` template:
+
+- `Progress_Presentation_1_Abhimanyu_Sharma.pptx`, 17 slides with speaker notes for about
+  12 minutes;
+- the same slides as a PDF;
+- `README.md`, which shows every slide and maps the five rubric criteria to the slides that
+  answer them.
+
+The template's title and agenda slides, layouts, logos, footer band and fonts are kept. Every
+fact comes from the report, its letters and the progress reports. That README also explains how
+to rebuild the slides with `tools/build_progress_deck.py`. The template and the rubric are not
+in this repository.
+
+Before presenting:
+
+- **Show a sample.** The technical-content criterion asks for samples or demos. Open
+  navigatehr.in during slide 10, or add screenshots of the websites to it.
+- **Check the NDA.** Slides 7 to 9 name BM25, vector search, the Gemini API and the cost
+  figures, at the level the report gives them. Confirm with the company that this is fine to
+  show.
+- **Check the title slide.** It keeps the template's "Semester VI" line and gives the class as
+  "5 BSc EA", as the report does.
 
 ## Before you submit
 

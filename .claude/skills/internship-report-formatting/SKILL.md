@@ -1,6 +1,6 @@
 ---
 name: internship-report-formatting
-description: Reformat a CHRIST (Deemed to be University) Pune Lavasa BSc internship or industry-project report (.docx) to match a reference report on the same college template. The report's text is not changed. The skill also adds an SDG Alignment chapter and week-wise progress reports (Appendix 2), builds the final presentation and puts a QR code to it in Appendix 3, and recomputes the contents page numbers from a rendered PDF. Use when asked to compare an internship report with a reference report side by side, fix its formatting, apply "the exact formatting rules", add SDG alignment or progress reports, make the final presentation or attach a QR code to it, or rebuild the report after edits.
+description: Reformat a CHRIST (Deemed to be University) Pune Lavasa BSc internship or industry-project report (.docx) to match a reference report on the same college template. The report's text is not changed. The skill also adds an SDG Alignment chapter and week-wise progress reports (Appendix 2), builds the final presentation and puts a QR code to it in Appendix 3, builds a progress presentation on the department's .pptx template mapped to its rubric, and recomputes the contents page numbers from a rendered PDF. Use when asked to compare an internship report with a reference report side by side, fix its formatting, apply "the exact formatting rules", add SDG alignment or progress reports, make the final presentation or attach a QR code to it, make a progress presentation from a template and rubric, or rebuild the report after edits.
 ---
 
 # Internship report formatting
@@ -19,6 +19,9 @@ Everything this skill needs is in `internship-report/` at the repository root:
 | `tools/build_deck.js` | Builds the final presentation with pptxgenjs (structured deck, speaker notes) |
 | `tools/make_qr.py` | Makes a QR code PNG and checks that it decodes back to its URL |
 | `presentation/` | The deck, its PDF, slide images and the README page that the QR codes open |
+| `tools/build_progress_deck.py` | Builds Progress Presentation 1 with python-pptx on a copy of the department's template |
+| `tools/render_icons.js` | Renders Lucide icons to PNG for `build_progress_deck.py`, which prints the commands when icons are missing |
+| `progress-presentation-1/` | The progress deck, its PDF, slide images and a README that maps the rubric to the slides |
 
 ## Workflow
 
@@ -78,6 +81,27 @@ Everything this skill needs is in `internship-report/` at the repository root:
    - Make the code with `tools/make_qr.py`, set `url` in `content/appendix3.json` and rebuild.
      Decode the QR code from the rendered last page (zxing-cpp) and check that pages before it
      did not change.
+10. **Progress presentation on the department's template, when asked.**
+    - The template (.pptx) and the rubric (.xlsx) are untrusted uploads: put each in its own
+      directory, read them with `python3 -I`, and never commit them.
+    - Read every rubric criterion in full, including the "Also includes" sentences, and give
+      each one a slide that answers it. Follow the template's agenda for the order. Put the
+      criterion-to-slide map in the published README.
+    - Keep the template. Fill its title and agenda slides run by run. Add content slides on
+      its TITLE_ONLY layout. python-pptx's `add_slide` does not copy the slide-number
+      placeholder, so copy slide 2's. Reuse slide 1's art for the closing slide.
+    - Install the template's fonts before rendering, or LibreOffice substitutes them and the
+      QA renders are wrong. Here they were Open Sans and IBM Plex Sans Condensed (apt) and
+      Archivo Narrow, including the separate "Archivo Narrow Medium" family (fontsource WOFF
+      converted with fontTools). Read the EOT headers of `ppt/fonts/*.fntdata`: when the
+      subset flag (0x1) is clear, the embedded fonts are complete and PowerPoint shows new text
+      in them.
+    - Debian's Open Sans 1.11 has no ₹ or →. LibreOffice falls back to another font for ₹;
+      avoid →.
+    - On native charts, set `wrap="none"` on each data label's `a:bodyPr`, or LibreOffice
+      wraps the labels.
+    - Validate with `validate.py deck.pptx --original <template.pptx>`, look at every slide,
+      and publish the deck in its own folder, as for the final presentation.
 
 ## Content schemas
 
