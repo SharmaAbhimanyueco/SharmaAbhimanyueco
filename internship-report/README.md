@@ -14,7 +14,8 @@ things were added:
 None of the existing text was changed.
 
 The folder also has [Progress Presentation 1](progress-presentation-1), built on the
-department's template and mapped to its rubric.
+department's template and mapped to its rubric. Its slides build click by click and have speaker
+notes for every click.
 
 ## Files
 
@@ -27,10 +28,10 @@ department's template and mapped to its rubric.
 | [`PROGRESS_REPORT.md`](PROGRESS_REPORT.md) | The week-by-week progress report, 22 June to 16 November 2026. The report has the same text in Appendix 2. |
 | [`APPENDIX_1_HANDWRITTEN.md`](APPENDIX_1_HANDWRITTEN.md) | The text to write by hand in the five Appendix 1 reflection boxes, with how much fits on each page |
 | [`presentation/`](presentation) | The final presentation: 18 slides as a PowerPoint file and a PDF, and a page that shows every slide. The QR codes in Appendix 3 and on the last slide open this page. |
-| [`progress-presentation-1/`](progress-presentation-1) | Progress Presentation 1 on the department's template: 17 slides as a PowerPoint file and a PDF, and a page that shows every slide and which slides answer each rubric criterion |
-| [`content/`](content) | The new text and pictures: `sdg_alignment.json` (chapter 4), `progress_reports.json` (Appendix 2), `screenshots.json` with the website screenshots in `screenshots/` (end of Appendix 2), and `appendix3.json` with `presentation_qr.png` (Appendix 3) |
+| [`progress-presentation-1/`](progress-presentation-1) | Progress Presentation 1 on the department's template: 17 slides that build click by click, as a PowerPoint file and a PDF, and a page that shows every slide, a rehearsal plan and which slides answer each rubric criterion |
+| [`content/`](content) | The new text and pictures: `sdg_alignment.json` (chapter 4), `progress_reports.json` (Appendix 2), `screenshots.json` with the website screenshots in `screenshots/` (end of Appendix 2), `deck_screenshots.json` for two more screenshots used only in Progress Presentation 1, and `appendix3.json` with `presentation_qr.png` (Appendix 3) |
 | [`source/`](source) | The original report, untouched |
-| [`tools/`](tools) | The scripts that build and check the report; `take_screenshots.js` for the website screenshots; `build_deck.js` and `make_qr.py` for the final presentation and its QR code; `build_progress_deck.py` and `render_icons.js` for Progress Presentation 1 |
+| [`tools/`](tools) | The scripts that build and check the report; `take_screenshots.js` for the website screenshots; `build_deck.js` and `make_qr.py` for the final presentation and its QR code; `build_progress_deck.py` for Progress Presentation 1 |
 
 ## What changed
 
@@ -112,6 +113,9 @@ node tools/take_screenshots.js content/screenshots.json
 It needs Node.js with Playwright and its Chromium, and a network that reaches the sites and
 images.unsplash.com, where navigatehr.in keeps its photos. Each screenshot is a 1440 × 780
 desktop window, which fits the shape of the boxes. Then rebuild the report.
+
+`content/deck_screenshots.json` lists two more navigatehr.in screenshots, used only on slides 3
+and 11 of Progress Presentation 1. Pass that file to the same script to take them again.
 
 `tools/fix_report.py` puts each image in the box above its caption. A caption the original does
 not have, such as Figures A2.3 and A2.4, gets a new box in the same format after the last one.
@@ -217,20 +221,27 @@ and remake the navy code for the deck.
 the department's `Progress_Presentation_1.pptx` template:
 
 - `Progress_Presentation_1_Abhimanyu_Sharma.pptx`, 17 slides with speaker notes for about
-  12 minutes;
+  13 minutes;
 - the same slides as a PDF;
-- `README.md`, which shows every slide and maps the five rubric criteria to the slides that
-  answer them.
+- `README.md`, which shows every slide, gives a rehearsal plan and maps the five rubric criteria
+  to the slides that answer them.
 
 The template's title and agenda slides, layouts, logos, footer band and fonts are kept. Every
 fact comes from the report, its letters and the progress reports. That README also explains how
 to rebuild the slides with `tools/build_progress_deck.py`. The template and the rubric are not
 in this repository.
 
+The slides build click by click: 51 clicks, two to six on each content slide. The first slide of
+each agenda section wipes in, and the others fade. Each slide's notes give its time, its key
+point, one CLICK cue for each click with what to say, and a line into the next slide. Present
+from the PowerPoint file in Presenter View. The PDF shows each slide after its last click.
+
 Before presenting:
 
-- **Show a sample.** The technical-content criterion asks for samples or demos. Open
-  navigatehr.in during slide 10, or add the website screenshots in `content/screenshots/` to it.
+- **Rehearse with the clicks.** Each CLICK cue in the notes matches one click on the slide.
+- **Show a sample.** The technical-content criterion asks for samples or demos. Slides 3, 10
+  and 11 show screenshots of the live websites. You can also open navigatehr.in during
+  slide 10.
 - **Check the NDA.** Slides 7 to 9 name BM25, vector search, the Gemini API and the cost
   figures, at the level the report gives them. Confirm with the company that this is fine to
   show.

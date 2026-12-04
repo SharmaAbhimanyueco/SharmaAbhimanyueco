@@ -2,16 +2,26 @@
 """Build Progress Presentation 1 on the college's template.
 
 Usage:
-    python3 build_progress_deck.py <template.pptx> <icons_dir> <out.pptx>
+    python3 build_progress_deck.py <template.pptx> <out.pptx>
 
 <template.pptx> is the department's Progress_Presentation_1.pptx (CHRIST (Deemed to be
 University), Pune Lavasa Campus). The script keeps its masters, layouts, logos, bands and embedded
 fonts. It fills in the template's title and agenda slides and adds the content slides on the
-template's TITLE_ONLY layout, with a closing slide on its TITLE layout. Every slide has speaker
-notes.
+template's TITLE_ONLY layout, with a closing slide on its TITLE layout.
 
-<icons_dir> holds Lucide icons as PNG files made by render_icons.js. If any are missing, the
-script prints the commands that make them.
+Design. The slides follow the rule the navigatehr.in redesign followed: no grids of cards and no
+icons, but split layouts, type, rules and real material. That means screenshots of the live
+websites from ../content/screenshots/, the cost chart, a timeline drawn to scale, and big
+numbers set in the template's Archivo Narrow.
+
+Animation. Every content slide builds click by click. Each click fades in the next part of the
+argument, and bars and timeline segments wipe in from the left. Section openings use a wipe
+transition and the other slides fade. The PDF and the slide images show each slide's final
+state; the animations play in PowerPoint.
+
+Speaker notes. Each slide's notes give its time and the running total, one key point, what to
+say when it opens, a CLICK cue for every click that matches the animation, and a line that leads
+into the next slide. The script stops if a slide's cues and its clicks differ in number.
 
 The slides follow the template's agenda and cover the five criteria of the Progress
 Presentation 1 rubric; progress-presentation-1/README.md maps each criterion to its slides.
@@ -23,8 +33,12 @@ Needs python-pptx (pip install python-pptx).
 """
 import copy
 import io
+import itertools
 import os
+import re
 import sys
+from contextlib import contextmanager
+from datetime import date
 
 from lxml import etree
 from pptx import Presentation
@@ -34,18 +48,22 @@ from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_TICK_MARK
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE, MSO_SHAPE_TYPE, PP_PLACEHOLDER
 from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
 from pptx.oxml.ns import qn
+from pptx.parts.image import Image as ImageInfo
 from pptx.util import Emu, Inches, Pt
 
 # ---------------------------------------------------------------- template look
 FONT = 'Open Sans'          # the template's content font (embedded in the template)
+DISPLAY = 'Archivo Narrow'  # the template's condensed face, embedded with its bold: big numbers
 NAVY = '0C5394'             # the template's bands
 GOLD = 'D2AE6C'             # the template's gold line and "EXCELLENCE AND SERVICE"
+GOLD_TEXT = '8A6A2A'        # the same gold, darkened to 5:1 on white for small text
 INK = '1F2A37'
 MUTED = '55606E'
-TINT = 'EEF3F9'             # light navy for cards
-GOLD_TINT = 'FAF4E8'        # light gold for call-outs
+TINT = 'EEF3F9'             # light navy
+TRACK = 'E2E8F0'            # empty part of a bar
 RULE = 'C9D6E5'
 WHITE = 'FFFFFF'
+NOTE_GREY = '6B7280'
 
 X0, X1 = 0.59, 12.74        # left text edge of the template's titles, mirrored on the right
 W = X1 - X0
@@ -54,21 +72,27 @@ Y0 = 1.55                   # top of the content area; the footer band starts at
 ALIGN = {'l': PP_ALIGN.LEFT, 'c': PP_ALIGN.CENTER, 'r': PP_ALIGN.RIGHT}
 ANCHOR = {'t': MSO_ANCHOR.TOP, 'm': MSO_ANCHOR.MIDDLE, 'b': MSO_ANCHOR.BOTTOM}
 
-ICONS_WHITE = [
-    'LuUsers', 'LuSearch', 'LuScale', 'LuCalendarDays', 'LuIdCard', 'LuLaptop', 'LuLayers',
-    'LuBriefcase', 'LuClipboardCheck', 'LuFileText', 'LuDatabase', 'LuFilter', 'LuBot',
-    'LuUserCheck', 'LuFlaskConical', 'LuGlobe', 'LuNewspaper', 'LuLandmark', 'LuBug', 'LuClock',
-    'LuShieldAlert', 'LuLock', 'LuMessageSquare', 'LuRocket', 'LuShieldCheck', 'LuGauge',
-    'LuGraduationCap', 'LuMountain', 'LuSprout', 'LuIndianRupee', 'LuRefreshCw',
-]
-ICONS_NAVY = ['LuTrophy', 'LuLightbulb']
-
-TEMPLATE, ICON_DIR, OUT = (sys.argv[1:4] + [None, None, None])[:3]
+HERE = os.path.dirname(os.path.abspath(__file__))
+SHOTS = os.path.join(HERE, '..', 'content', 'screenshots')
+TEMPLATE, OUT = (sys.argv[1:3] + [None, None])[:2]
 
 
 # ---------------------------------------------------------------- text helpers
 def rgb(hex_):
     return RGBColor.from_string(hex_)
+
+
+MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December'
+NBSP = ' '
+
+
+def tidy(t):
+    """No-break spaces where a line break would split a unit: '16 November', 'Mr. Ashish',
+    '₹1.5 lakh', 'Week 4', 'PHP 8.4', 'OAuth 2.0'."""
+    t = re.sub(rf'\b(\d{{1,2}}) ({MONTHS})\b', rf'\1{NBSP}\2', t)
+    t = re.sub(r'\b(Mr\.|Prof\.|Dr\.) ', rf'\1{NBSP}', t)
+    t = re.sub(r'(₹[\d.,]+) (lakh|crore)', rf'\1{NBSP}\2', t)
+    return re.sub(r'\b(Weeks?|PHP|OAuth|SDG) (\d)', rf'\1{NBSP}\2', t)
 
 
 def parse_runs(s):
@@ -97,15 +121,17 @@ def set_bullet(p, color, indent):
 
 
 def fill_frame(tf, paras, size=13, color=INK, bold=False, italic=False, align='l', after=0,
-               before=0, line=None, bullet=None, indent=0.2, spacing=None, font=FONT):
+               before=0, line=None, bullet=None, indent=0.2, spacing=None, font=FONT, hang=None):
     """paras: a string, or a list of paragraphs. A paragraph is a string ('**bold**' allowed),
-    a list of (text, run options) pairs, or a dict with 'runs' and paragraph options."""
+    a list of (text, run options) pairs, or a dict with 'runs' and paragraph options.
+    hang: a hanging indent in inches; a tab in the text then lines up with it."""
     if isinstance(paras, str):
         paras = [paras]
     first = True
     for para in paras:
         o = dict(size=size, color=color, bold=bold, italic=italic, align=align, after=after,
-                 before=before, line=line, bullet=bullet, indent=indent, spacing=spacing, font=font)
+                 before=before, line=line, bullet=bullet, indent=indent, spacing=spacing, font=font,
+                 hang=hang, marL=None)
         runs = para
         if isinstance(para, dict):
             o.update({k: v for k, v in para.items() if k != 'runs'})
@@ -123,16 +149,21 @@ def fill_frame(tf, paras, size=13, color=INK, bold=False, italic=False, align='l
             p.space_after = Pt(o['after'])
         for t, ro in runs:
             r = p.add_run()
-            r.text = t
+            r.text = tidy(t)
             style_run(r, ro.get('size', o['size']), ro.get('color', o['color']),
                       ro.get('bold', o['bold']), ro.get('italic', o['italic']),
                       ro.get('font', o['font']), ro.get('spacing', o['spacing']))
         if o['bullet']:
             set_bullet(p, o['bullet'] if isinstance(o['bullet'], str) else NAVY, o['indent'])
+        elif o['hang'] or o['marL']:
+            pPr = p._p.get_or_add_pPr()
+            pPr.set('marL', str(int(Inches(o['hang'] or o['marL']))))
+            pPr.set('indent', str(-int(Inches(o['hang'])) if o['hang'] else 0))
 
 
-def text(slide, x, y, w, h, paras, anchor='t', name=None, inset=0.0, **fmt):
-    box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+def text(target, x, y, w, h, paras, anchor='t', name=None, inset=0.0, **fmt):
+    """A text box on a slide or in a group (anything with .shapes)."""
+    box = target.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
     if name:
         box.name = name
     tf = box.text_frame
@@ -144,6 +175,21 @@ def text(slide, x, y, w, h, paras, anchor='t', name=None, inset=0.0, **fmt):
     return box
 
 
+def kicker(target, x, y, w, label, color=GOLD_TEXT, size=10.5, align='l', h=0.28):
+    """Small spaced capitals that label a block."""
+    return text(target, x, y, w, h, label.upper(), size=size, bold=True, color=color,
+                spacing=1.2, align=align, name=f'Label: {label}')
+
+
+def numbered(target, x, y, w, h, n, body, size=14, num_size=24, num_color=NAVY, color=INK,
+             hang=0.5, anchor='t', name=None):
+    """A big numeral in Archivo Narrow with the text hanging beside it, in one text box."""
+    runs = [(str(n), {'font': DISPLAY, 'size': num_size, 'bold': True, 'color': num_color}),
+            ('\t', {})] + parse_runs(body)
+    return text(target, x, y, w, h, [{'runs': runs, 'hang': hang}], size=size, color=color,
+                anchor=anchor, name=name or f'Item {n}')
+
+
 # ---------------------------------------------------------------- shape helpers
 def plain(shape):
     """Drop the theme style reference so only the explicit fill and line apply."""
@@ -153,9 +199,8 @@ def plain(shape):
     return shape
 
 
-def box(slide, x, y, w, h, fill=TINT, line=None, line_w=1.0, radius=0.12, kind=None, name=None):
-    kind = kind or (MSO_SHAPE.ROUNDED_RECTANGLE if radius else MSO_SHAPE.RECTANGLE)
-    s = plain(slide.shapes.add_shape(kind, Inches(x), Inches(y), Inches(w), Inches(h)))
+def box(target, x, y, w, h, fill=TINT, line=None, line_w=1.0, name=None):
+    s = plain(target.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h)))
     if name:
         s.name = name
     if fill:
@@ -168,102 +213,280 @@ def box(slide, x, y, w, h, fill=TINT, line=None, line_w=1.0, radius=0.12, kind=N
         s.line.width = Pt(line_w)
     else:
         s.line.fill.background()
-    if kind == MSO_SHAPE.ROUNDED_RECTANGLE:
-        s.adjustments[0] = min(0.5, radius / min(w, h))
     return s
 
 
-def chip(slide, x, y, w, h, label, fill=NAVY, color=WHITE, size=11, bold=True, name=None):
-    s = box(slide, x, y, w, h, fill=fill, radius=h / 2, name=name or f'Label: {label}')
+def label_box(target, x, y, w, h, fill, label, color, size=12, bold=True, align='l', line=None,
+              name=None, inset=0.12):
+    """A filled rectangle with its own text."""
+    s = box(target, x, y, w, h, fill=fill, line=line, name=name or f'Box: {label}')
     tf = s.text_frame
     tf.word_wrap = True
-    tf.margin_left = tf.margin_right = Inches(0.08)
+    tf.margin_left = tf.margin_right = Inches(inset)
     tf.margin_top = tf.margin_bottom = 0
     tf.vertical_anchor = MSO_ANCHOR.MIDDLE
-    fill_frame(tf, [[(label, {})]], size=size, color=color, bold=bold, align='c')
+    fill_frame(tf, label if isinstance(label, list) else [[(label, {})]], size=size, color=color,
+               bold=bold, align=align)
     return s
 
 
-def icon_file(name, hex_):
-    return os.path.join(ICON_DIR, f'{name}-{hex_}.png')
-
-
-def icon(slide, name, x, y, d, bg=NAVY, fg=WHITE, scale=0.54):
-    box(slide, x, y, d, d, fill=bg, radius=None, kind=MSO_SHAPE.OVAL, name=f'Icon circle: {name[2:]}')
-    off = d * (1 - scale) / 2
-    pic = slide.shapes.add_picture(icon_file(name, fg), Inches(x + off), Inches(y + off),
-                                   Inches(d * scale), Inches(d * scale))
-    pic.name = f'Icon: {name[2:]}'
-    pic._element.nvPicPr.cNvPr.set('descr', f'{name[2:]} icon')
-
-
-def number(slide, n, x, y, d, bg=NAVY, fg=WHITE, size=14):
-    s = box(slide, x, y, d, d, fill=bg, radius=None, kind=MSO_SHAPE.OVAL, name=f'Number {n}')
-    tf = s.text_frame
-    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
-    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
-    fill_frame(tf, [[(str(n), {})]], size=size, color=fg, bold=True, align='c')
-
-
-def arrow(slide, x1, y1, x2, y2, color=NAVY, width=1.75, head=True):
-    c = plain(slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1),
-                                         Inches(x2), Inches(y2)))
+def line(target, x1, y1, x2, y2, color=RULE, width=0.75, head=False, name=None):
+    c = plain(target.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1),
+                                          Inches(x2), Inches(y2)))
     c.line.color.rgb = rgb(color)
     c.line.width = Pt(width)
     if head:
         etree.SubElement(c.line._get_or_add_ln(), qn('a:tailEnd'), type='triangle', w='med', len='med')
+    if name:
+        c.name = name
     return c
 
 
-def cell_borders(cell, color, width=0.75):
-    tcPr = cell._tc.get_or_add_tcPr()
-    for k, tag in enumerate(('a:lnL', 'a:lnR', 'a:lnT', 'a:lnB')):
-        old = tcPr.find(qn(tag))
-        if old is not None:
-            tcPr.remove(old)
-        ln = etree.Element(qn(tag), w=str(int(Pt(width))), cap='flat', cmpd='sng', algn='ctr')
-        etree.SubElement(etree.SubElement(ln, qn('a:solidFill')), qn('a:srgbClr'), val=color)
-        etree.SubElement(ln, qn('a:prstDash'), val='solid')
-        tcPr.insert(k, ln)
+def arrow(target, x1, y1, x2, y2, color=NAVY, width=1.75):
+    return line(target, x1, y1, x2, y2, color=color, width=width, head=True, name='Arrow')
 
 
-def table(slide, x, y, col_w, rows, row_h, header_h=None, size=12, header=True, label_col=False,
-          overrides=None, name=None):
-    """rows[0] is the header when header=True. label_col makes column 0 a navy label column.
-    overrides maps (row, col) to dict(fill=, color=, bold=)."""
-    overrides = overrides or {}
-    n_r, n_c = len(rows), len(col_w)
-    heights = [header_h if (i == 0 and header and header_h) else row_h for i in range(n_r)]
-    gf = slide.shapes.add_table(n_r, n_c, Inches(x), Inches(y), Inches(sum(col_w)), Inches(sum(heights)))
-    if name:
-        gf.name = name
-    tbl = gf.table
-    tbl.first_row = tbl.horz_banding = False
-    for j, cw in enumerate(col_w):
-        tbl.columns[j].width = Inches(cw)
-    for i, hh in enumerate(heights):
-        tbl.rows[i].height = Inches(hh)
-    for i, row in enumerate(rows):
-        body_i = i - 1 if header else i
-        for j, val in enumerate(row):
-            cell = tbl.cell(i, j)
-            is_head = header and i == 0
-            is_label = label_col and j == 0 and not is_head
-            fill = NAVY if (is_head or is_label) else (WHITE if body_i % 2 == 0 else TINT)
-            color = WHITE if (is_head or is_label) else INK
-            bold = is_head or is_label or (j == 0 and not label_col)
-            o = overrides.get((i, j), {})
-            fill, color, bold = o.get('fill', fill), o.get('color', color), o.get('bold', bold)
-            cell.fill.solid()
-            cell.fill.fore_color.rgb = rgb(fill)
-            cell.margin_left = cell.margin_right = Inches(0.12)
-            cell.margin_top = cell.margin_bottom = Inches(0.05)
-            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-            cell.text_frame.word_wrap = True
-            fill_frame(cell.text_frame, val, size=o.get('size', size), color=color, bold=bold,
-                       align=o.get('align', 'l'))
-            cell_borders(cell, WHITE if (is_head or is_label) else RULE)
-    return gf
+def group(slide, name):
+    g = slide.shapes.add_group_shape()
+    g.name = name
+    return g
+
+
+def screenshot(target, file, x, y, w, crop=(0, 0, 0, 0), name=None, descr=None):
+    """A website screenshot with a hairline frame. crop is (left, top, right, bottom) as
+    fractions; the height follows from the cropped picture's shape. Returns (picture, height)."""
+    path = os.path.join(SHOTS, file)
+    px_w, px_h = ImageInfo.from_file(path).size
+    l, t, r, b = crop
+    h = w * px_h * (1 - t - b) / (px_w * (1 - l - r))
+    pic = target.shapes.add_picture(path, Inches(x), Inches(y), Inches(w), Inches(h))
+    pic.crop_left, pic.crop_top, pic.crop_right, pic.crop_bottom = l, t, r, b
+    pic.line.color.rgb = rgb(RULE)
+    pic.line.width = Pt(0.75)
+    pic.name = name or f'Screenshot: {file}'
+    if descr:
+        pic._element.nvPicPr.cNvPr.set('descr', descr)
+    return pic, h
+
+
+# ---------------------------------------------------------------- animation
+EFFECTS = {             # name: (PowerPoint preset id, preset subtype)
+    'fade': (10, 0),    # Fade
+    'wipe': (22, 8),    # Wipe, from left
+    'rise': (42, 0),    # Float In (fade while rising a little)
+}
+
+
+class Reveal:
+    """Collects a slide's click sequence while its shapes are added.
+
+        r = Reveal(slide)
+        with r.click():            # these shapes appear on the next click
+            ...
+        with r.then(delay=200):    # ...and these right after them, on the same click
+            ...
+
+    Shapes added outside any block are on the slide from the start. stagger (ms) brings each new
+    top-level shape of a block in that much after the one before, so a group of shapes counts as
+    one."""
+
+    def __init__(self, slide):
+        self.slide = slide
+        self.clicks = []    # each click is a list of beats; a beat is [(spid, effect, dur, delay)]
+
+    def _ids(self):
+        return [sh.shape_id for sh in self.slide.shapes]
+
+    @contextmanager
+    def _collect(self, effect, dur, stagger, delay, sink):
+        before = set(self._ids())
+        yield
+        new = [i for i in self._ids() if i not in before]
+        if not new:
+            raise ValueError('an animation block added no shapes')
+        sink([(spid, effect, dur, delay + k * stagger) for k, spid in enumerate(new)])
+
+    def click(self, effect='fade', dur=500, stagger=0, delay=0):
+        return self._collect(effect, dur, stagger, delay, lambda beat: self.clicks.append([beat]))
+
+    def then(self, effect='fade', dur=500, stagger=0, delay=0):
+        return self._collect(effect, dur, stagger, delay, lambda beat: self.clicks[-1].append(beat))
+
+
+def _effect(ids, spid, effect, dur, delay, node):
+    preset, subtype = EFFECTS[effect]
+    tgt = f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl>'
+    xml = [f'<p:par><p:cTn id="{next(ids)}" presetID="{preset}" presetClass="entr" '
+           f'presetSubtype="{subtype}" fill="hold" grpId="0" nodeType="{node}">'
+           f'<p:stCondLst><p:cond delay="{delay}"/></p:stCondLst><p:childTnLst>',
+           f'<p:set><p:cBhvr><p:cTn id="{next(ids)}" dur="1" fill="hold"><p:stCondLst>'
+           f'<p:cond delay="0"/></p:stCondLst></p:cTn>{tgt}<p:attrNameLst>'
+           '<p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr>'
+           '<p:to><p:strVal val="visible"/></p:to></p:set>']
+    filt = 'wipe(left)' if effect == 'wipe' else 'fade'
+    xml.append(f'<p:animEffect transition="in" filter="{filt}"><p:cBhvr>'
+               f'<p:cTn id="{next(ids)}" dur="{dur}"/>{tgt}</p:cBhvr></p:animEffect>')
+    if effect == 'rise':
+        for attr, start in (('ppt_x', '#ppt_x'), ('ppt_y', '#ppt_y+.04')):
+            end = '#' + attr
+            xml.append(f'<p:anim calcmode="lin" valueType="num"><p:cBhvr>'
+                       f'<p:cTn id="{next(ids)}" dur="{dur}" fill="hold"/>{tgt}<p:attrNameLst>'
+                       f'<p:attrName>{attr}</p:attrName></p:attrNameLst></p:cBhvr><p:tavLst>'
+                       f'<p:tav tm="0"><p:val><p:strVal val="{start}"/></p:val></p:tav>'
+                       f'<p:tav tm="100000"><p:val><p:strVal val="{end}"/></p:val></p:tav>'
+                       '</p:tavLst></p:anim>')
+    xml.append('</p:childTnLst></p:cTn></p:par>')
+    return ''.join(xml)
+
+
+NSDECL = ('xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+          'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+          'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"')
+
+
+def timing_xml(slide, clicks):
+    """<p:timing> for a list of clicks, as PowerPoint writes it: one main sequence; per click a
+    par that waits for the click, holding one par per beat (the first beat starts on the click,
+    each later one when the one before it ends); per shape an entrance effect, the first of a
+    beat 'on click' or 'after previous' and the others 'with previous'."""
+    ids = itertools.count(1)
+    root, seq = next(ids), next(ids)
+    body = []
+    animated = []
+    for beats in clicks:
+        click_par = next(ids)
+        start, inner = 0, []
+        for b, beat in enumerate(beats):
+            beat_par = next(ids)
+            effects = []
+            for e, (spid, effect, dur, delay) in enumerate(beat):
+                if spid in animated:
+                    raise ValueError(f'shape {spid} is animated twice')
+                animated.append(spid)
+                node = ('clickEffect' if b == 0 else 'afterEffect') if e == 0 else 'withEffect'
+                effects.append(_effect(ids, spid, effect, dur, delay, node))
+            inner.append(f'<p:par><p:cTn id="{beat_par}" fill="hold"><p:stCondLst>'
+                         f'<p:cond delay="{start}"/></p:stCondLst><p:childTnLst>'
+                         f'{"".join(effects)}</p:childTnLst></p:cTn></p:par>')
+            start += max(delay + dur for _, _, dur, delay in beat)
+        body.append(f'<p:par><p:cTn id="{click_par}" fill="hold"><p:stCondLst>'
+                    '<p:cond delay="indefinite"/></p:stCondLst><p:childTnLst>'
+                    f'{"".join(inner)}</p:childTnLst></p:cTn></p:par>')
+    # build list: text-bearing shapes and charts; pictures, lines and groups have no entry
+    tree = slide.shapes._spTree
+    blds = []
+    for spid in animated:
+        el = tree.xpath(f'./*[./*[1]/p:cNvPr[@id="{spid}"]]')
+        if len(el) != 1:
+            raise ValueError(f'animated shape {spid} is not on the slide')
+        el = el[0]
+        if el.tag == qn('p:sp'):
+            blds.append(f'<p:bldP spid="{spid}" grpId="0" animBg="1"/>')
+        elif el.tag == qn('p:graphicFrame') and el.xpath('.//c:chart'):
+            blds.append(f'<p:bldGraphic spid="{spid}" grpId="0"><p:bldAsOne/></p:bldGraphic>')
+    xml = (f'<p:timing {NSDECL}><p:tnLst><p:par><p:cTn id="{root}" dur="indefinite" '
+           f'restart="never" nodeType="tmRoot"><p:childTnLst><p:seq concurrent="1" nextAc="seek">'
+           f'<p:cTn id="{seq}" dur="indefinite" nodeType="mainSeq"><p:childTnLst>{"".join(body)}'
+           '</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl>'
+           '<p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" '
+           'delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>'
+           '</p:childTnLst></p:cTn></p:par></p:tnLst>'
+           + (f'<p:bldLst>{"".join(blds)}</p:bldLst>' if blds else '') + '</p:timing>')
+    return etree.fromstring(xml)
+
+
+TRANSITIONS = {
+    'fade': '<p:transition {ns} spd="med"><p:fade/></p:transition>',
+    'wipe': '<p:transition {ns} spd="slow"><p:wipe dir="r"/></p:transition>',   # from the left
+}
+
+
+def set_transition_and_timing(slide, transition, clicks):
+    sld = slide._element
+    for tag in ('p:transition', 'p:timing'):
+        for old in sld.findall(qn(tag)):
+            sld.remove(old)
+    anchor = sld.find(qn('p:clrMapOvr'))
+    if anchor is None:
+        anchor = sld.find(qn('p:cSld'))
+    tr = etree.fromstring(TRANSITIONS[transition].format(ns=NSDECL))
+    anchor.addnext(tr)
+    if clicks:
+        tr.addnext(timing_xml(slide, clicks))
+
+
+# ---------------------------------------------------------------- speaker notes
+def _note_para(body, runs, bullet=False, before=0, after=0):
+    p = etree.SubElement(body, qn('a:p'))
+    pPr = etree.SubElement(p, qn('a:pPr'), marL=str(int(Inches(0.25 if bullet else 0))),
+                           indent=str(-int(Inches(0.2)) if bullet else 0))
+    if before:
+        etree.SubElement(etree.SubElement(pPr, qn('a:spcBef')), qn('a:spcPts'), val=str(before * 100))
+    if after:
+        etree.SubElement(etree.SubElement(pPr, qn('a:spcAft')), qn('a:spcPts'), val=str(after * 100))
+    if bullet:
+        etree.SubElement(etree.SubElement(pPr, qn('a:buClr')), qn('a:srgbClr'), val=NAVY)
+        etree.SubElement(pPr, qn('a:buFont'), typeface='Arial')
+        etree.SubElement(pPr, qn('a:buChar'), char='•')
+    else:
+        etree.SubElement(pPr, qn('a:buNone'))
+    for t, o in runs:
+        r = etree.SubElement(p, qn('a:r'))
+        rPr = etree.SubElement(r, qn('a:rPr'), lang='en-IN', sz=str(int(o.get('size', 13) * 100)),
+                               b='1' if o.get('bold') else '0', i='1' if o.get('italic') else '0',
+                               dirty='0')
+        etree.SubElement(etree.SubElement(rPr, qn('a:solidFill')), qn('a:srgbClr'),
+                         val=o.get('color', INK))
+        etree.SubElement(r, qn('a:t')).text = t
+
+
+def mmss(sec):
+    return f'{sec // 60}:{sec % 60:02d}'
+
+
+def write_notes(slide, n, clicks):
+    """Formatted notes: a timing line, the key point, what to say as the slide opens, one CLICK
+    cue per click with short bullets, and the lead-in to the next slide."""
+    spec = NOTES[n]
+    if len(spec.get('clicks', [])) != len(clicks):
+        raise SystemExit(f'slide {n}: {len(clicks)} clicks but {len(spec.get("clicks", []))} '
+                         'CLICK cues in its notes')
+    notes = slide.notes_slide
+    # on the printed notes page, a higher slide picture leaves the notes more room
+    for ph in notes.placeholders:
+        kind = ph.placeholder_format.type
+        if kind == PP_PLACEHOLDER.SLIDE_IMAGE:
+            ph.left, ph.top, ph.width, ph.height = Inches(0.75), Inches(0.4), Inches(6), Inches(3.375)
+        elif kind == PP_PLACEHOLDER.BODY:
+            ph.left, ph.top, ph.width, ph.height = Inches(0.6), Inches(3.95), Inches(6.3), Inches(5.5)
+    body = notes.notes_text_frame._txBody
+    for p in body.findall(qn('a:p')):
+        body.remove(p)
+    total = len(NOTES)
+    done = sum(NOTES[k]['sec'] for k in NOTES if k <= n)
+    grey = {'size': 11, 'color': NOTE_GREY}
+    head = [(f'SLIDE {n} OF {total}', dict(grey, bold=True)),
+            (f'   ·   about {mmss(spec["sec"])} on this slide   ·   finish by {mmss(done)}', grey)]
+    if clicks:
+        head.append((f'   ·   {len(clicks)} click{"s" if len(clicks) > 1 else ""}', grey))
+    _note_para(body, head, after=4)
+    _note_para(body, [('Key point   ', {'bold': True, 'size': 12, 'color': GOLD_TEXT}),
+                      (spec['point'], {'bold': True})], after=6)
+    if spec.get('open'):
+        _note_para(body, [('AS THE SLIDE OPENS', {'bold': True, 'size': 11, 'color': NAVY})], before=6)
+        for t in spec['open']:
+            _note_para(body, parse_runs(t), bullet=True, after=1)
+    for k, (cue, lines) in enumerate(spec.get('clicks', []), 1):
+        _note_para(body, [(f'CLICK {k}', {'bold': True, 'size': 12, 'color': NAVY}),
+                          (f'   {cue}', {'bold': True, 'size': 12})], before=6)
+        for t in lines:
+            _note_para(body, parse_runs(t), bullet=True, after=1)
+    if spec.get('careful'):
+        _note_para(body, [('Careful   ', {'bold': True, 'size': 12, 'color': 'B42318'}),
+                          (spec['careful'], {'size': 13})], before=6)
+    if spec.get('next'):
+        _note_para(body, [('Into the next slide   ', {'bold': True, 'size': 12, 'color': NAVY}),
+                          (spec['next'], {'italic': True})], before=6)
 
 
 # ---------------------------------------------------------------- slide helpers
@@ -278,13 +501,16 @@ def next_id(slide):
     return max(int(i) for i in slide.shapes._spTree.xpath('.//p:cNvPr/@id')) + 1
 
 
-def finish(slide, notes, sldnum=None):
-    """Slide number (copied from the template's agenda slide, so it keeps its field) and notes."""
+def finish(slide, n, sldnum=None, reveal=None, transition='fade'):
+    """Slide number (copied from the template's agenda slide, so it keeps its field), notes,
+    transition and click animations."""
     if sldnum is not None:
         el = copy.deepcopy(sldnum)
         el.xpath('./p:nvSpPr/p:cNvPr')[0].set('id', str(next_id(slide)))
         slide.shapes._spTree.append(el)
-    slide.notes_slide.notes_text_frame.text = notes
+    clicks = reveal.clicks if reveal else []
+    write_notes(slide, n, clicks)
+    set_transition_and_timing(slide, transition, clicks)
 
 
 def content_slide(prs, title, section, label):
@@ -300,19 +526,7 @@ def content_slide(prs, title, section, label):
     r.font.size = Pt(24)
     text(s, 9.1, 0.72, X1 - 9.1, 0.36, [[(f'{section:02d}   ', {'color': GOLD}), (label.upper(), {})]],
          size=10.5, color=NAVY, bold=True, align='r', anchor='m', spacing=1.0, name='Section label')
-    return s
-
-
-def card_with_icon(s, x, y, w, h, icon_name, heading, bullets, dark=False, size=14, after=10,
-                   heading_size=15):
-    """Card with an icon and heading on top and bullets below."""
-    box(s, x, y, w, h, fill=NAVY if dark else TINT, name=f'Card: {heading}')
-    icon(s, icon_name, x + 0.25, y + 0.25, 0.56, bg=GOLD if dark else NAVY,
-         fg=NAVY if dark else WHITE)
-    text(s, x + 0.95, y + 0.25, w - 1.2, 0.56, heading, size=heading_size, bold=True,
-         color=GOLD if dark else NAVY, anchor='m')
-    text(s, x + 0.25, y + 1.05, w - 0.5, h - 1.25, bullets, size=size,
-         color=WHITE if dark else INK, after=after, bullet=GOLD if dark else NAVY, indent=0.2)
+    return s, Reveal(s)
 
 
 # ---------------------------------------------------------------- the slides
@@ -330,18 +544,18 @@ def fill_title_slide(slide):
     guide.find(qn('a:t')).text = 'Prof. Milan Chakraborty'
     guide.find(qn('a:rPr')).set('b', '1')
     p.findall(qn('a:br'))[0].addnext(guide)
-    finish(slide, NOTES[1])
+    finish(slide, 1)
 
 
 AGENDA = [
     ('About the Company',
      'Navigate HR, Ahmedabad: executive search and HR consulting'),
     ('Overview on the Internship: Start & End Date, Roles, Expectations, Work Mode',
-     '13 July – 16 November 2026, remote; the role, what was expected, and 21 weeks of progress'),
+     '13 July – 16 November 2026, remote; what was expected and delivered; 21 weeks of progress'),
     ('Assigned Project 1: Needle, an AI-enabled recruitment platform',
-     'Problem and objectives, how it finds candidates, and its cost and quality results'),
+     'The problem, how it finds candidates, and how its cost fell without losing quality'),
     ('Assigned Project 2: navigatehr.in, Navigate Wisdom and loanswithppfs.com',
-     'From design to launch, and the problems solved on launch day'),
+     'The live sites, and the problems that only the live server showed'),
     ('Feedback and Future Plans',
      "The industry mentor's feedback and the next steps"),
     ('Learning Outcomes - Experiences and Challenges',
@@ -369,179 +583,246 @@ def fill_agenda(slide):
             qPr.remove(qPr.find(qn(tag)))
         etree.SubElement(qPr, qn('a:buNone'))
         r = q.find(qn('a:r'))
-        r.find(qn('a:t')).text = sub
+        r.find(qn('a:t')).text = tidy(sub)
         rPr = r.find(qn('a:rPr'))
         rPr.set('sz', '1300')
         etree.SubElement(etree.SubElement(rPr, qn('a:solidFill')), qn('a:srgbClr'), val=MUTED)
         q.find(qn('a:endParaRPr')).set('sz', '1300')
         txBody.append(q)
-    finish(slide, NOTES[2])
+    finish(slide, 2)
 
 
 def s_company(prs, sn):
-    s = content_slide(prs, 'About the Company', 1, 'About the Company')
-    text(s, X0, Y0, 6.25, 1.3,
-         'Navigate Human Resources Consultants (Navigate HR) is an Ahmedabad-based HR consultancy '
-         'focused on executive search, people operations and intelligent HR solutions for '
-         'high-growth organisations.', size=16)
-    text(s, X0, 3.0, 6.25, 0.35, 'Why technology matters in executive search', size=14, bold=True, color=NAVY)
-    rows = [('LuUsers', 'Few suitable people exist for senior and specialised roles.'),
-            ('LuSearch', 'The best candidates are often not looking for a change.'),
-            ('LuScale', 'A wrong hire is costly, so the quality of each recommendation matters '
-                        'more than volume.')]
-    for i, (ic, t) in enumerate(rows):
-        y = 3.5 + i * 0.66
-        icon(s, ic, X0, y + 0.04, 0.48)
-        text(s, X0 + 0.68, y, 5.57, 0.56, t, size=14, anchor='m')
-    box(s, X0, 5.5, 6.25, 1.1, fill=GOLD_TINT, name='Call-out: role of technology')
-    text(s, X0 + 0.25, 5.5, 5.75, 1.1,
-         'Technology helps when consultants can review more information in less time, '
-         'while the final judgement stays with them.', size=14, color=NAVY, italic=True, anchor='m')
-    x = 7.2
-    text(s, x, Y0, X1 - x, 0.35, 'Navigate HR at a glance', size=14, bold=True, color=NAVY)
-    table(s, x, 2.0, [1.6, X1 - x - 1.6], [
-        ['Organisation', 'Navigate Human Resources Consultants (Navigate HR)'],
-        ['Location', 'Maninagar East, Ahmedabad, Gujarat'],
-        ['Leadership', 'Mr. Ashish Sharma, Managing Director, my industry mentor'],
-        ['Technology', 'Needle, an internal AI-enabled recruitment platform (confidential)'],
-        ['Web properties', 'navigatehr.in with the Navigate Wisdom blog; loanswithppfs.com for '
-                           'Loans with PPFS (Prosperity Partners)'],
-        ['My reporting line', 'Directly to the Managing Director'],
-    ], row_h=0.76, size=12.5, header=False, label_col=True, name='Table: Navigate HR at a glance')
-    finish(s, NOTES[3], sn)
+    s, r = content_slide(prs, 'Navigate HR: Executive Search, Ahmedabad', 1, 'About the Company')
+    lw = 5.8
+    text(s, X0, Y0, lw, 1.3, 'An Ahmedabad HR consultancy focused on executive search, people '
+         'operations and intelligent HR solutions for high-growth organisations.', size=17)
+    reasons = ['Few suitable people exist for senior and specialised roles.',
+               'The best candidates are often not looking for a change.',
+               'A wrong hire is costly, so quality matters more than volume.']
+    with r.click(stagger=450):
+        kicker(s, X0, 2.74, lw, 'Why executive search is hard')
+        for i, t in enumerate(reasons):
+            numbered(s, X0, 3.08 + i * 0.72, lw, 0.64, i + 1, t, size=15, anchor='m')
+    with r.click():
+        g = group(s, 'Takeaway')
+        line(g, X0, 5.4, X0 + lw, 5.4)
+        text(g, X0, 5.52, lw, 1.1, 'Technology helps when consultants can review more '
+             'information in less time, while the final judgement stays with them.', size=16,
+             italic=True, color=NAVY)
+    # right: the company's own website, and who is who
+    x = 6.95
+    rw = X1 - x
+    _, ph = screenshot(s, 'deck_navigatehr_ai_solutions.jpg', x, Y0, rw, crop=(0, 0, 0, 0.075),
+                       descr='The AI Solutions section of navigatehr.in, the website of Navigate HR')
+    text(s, x, Y0 + ph + 0.05, rw, 0.3, "navigatehr.in, the company's website, which I redesigned "
+         'and built (slide 10)', size=10.5, color=MUTED)
+    facts = [('Mentor', 'Mr. Ashish Sharma, Managing Director; I reported to him directly'),
+             ('Platform', 'Needle, an internal AI-enabled recruitment platform (confidential)'),
+             ('Websites', 'navigatehr.in with its Navigate Wisdom blog; loanswithppfs.com for '
+                          'Loans with PPFS')]
+    for i, (k, v) in enumerate(facts):
+        y = 5.0 + i * 0.56
+        line(s, x, y, X1, y)
+        kicker(s, x, y + 0.14, 1.2, k)
+        text(s, x + 1.25, y + 0.04, rw - 1.25, 0.5, v, size=12, anchor='m')
+    finish(s, 3, sn, r, 'wipe')
 
 
 def s_overview(prs, sn):
-    s = content_slide(prs, 'Overview on the Internship', 2, 'Overview on the Internship')
-    cw, ch = (W - 0.25) / 2, 2.42
-    cards = [
-        ('LuCalendarDays', 'START & END DATE', '13 July – 16 November 2026',
-         'Initial term to 16 August 2026, then extended by the company for three months, to '
-         '16 November. Website work began earlier, on 22 June.'),
-        ('LuIdCard', 'ROLE', 'Software Engineering Intern',
+    s, r = content_slide(prs, 'Overview: Dates, Role and Work Mode', 2, 'Overview on the Internship')
+    kicker(s, X0, Y0, 6, 'Start and end date')
+    text(s, X0, 1.8, 9, 0.7, '13 July – 16 November 2026', size=36, bold=True, color=NAVY, font=DISPLAY)
+    # a bar drawn to scale, from the start of the website work to the end of the internship
+    d0, d1 = date(2026, 6, 22), date(2026, 11, 16)
+
+    def at(d):
+        return X0 + (d - d0).days * W / (d1 - d0).days
+
+    by, bh = 2.72, 0.38
+    box(s, X0, by, W, bh, fill=TRACK, name='Bar: 22 June to 16 November')
+
+    def tick(when, desc, d, right=False):
+        g = group(s, f'Date: {when}')
+        x = at(d)
+        line(g, x, by + bh, x, by + bh + 0.16, color=NAVY, width=1)
+        tw = 2.3
+        text(g, x - tw if right else x, by + bh + 0.2, tw, 0.65,
+             [{'runs': when, 'font': DISPLAY, 'size': 16, 'bold': True, 'color': NAVY},
+              {'runs': desc, 'size': 11, 'color': MUTED}], align='r' if right else 'l')
+
+    with r.click(effect='wipe', dur=500):
+        label_box(s, at(d0), by, at(date(2026, 7, 13)) - at(d0), bh, RULE, 'Website work', INK, size=11)
+    with r.then():
+        tick('22 June', 'website work begins', d0)
+    with r.then(effect='wipe', dur=600):
+        label_box(s, at(date(2026, 7, 13)), by, at(date(2026, 8, 17)) - at(date(2026, 7, 13)), bh,
+                  NAVY, 'Initial term', WHITE, size=11.5)
+    with r.then(stagger=150):
+        tick('13 July', 'internship begins', date(2026, 7, 13))
+        tick('16 August', 'initial term ends', date(2026, 8, 16))
+    with r.click(effect='wipe', dur=900):
+        label_box(s, at(date(2026, 8, 17)), by, X1 - at(date(2026, 8, 17)), bh, GOLD,
+                  'Extended by the company for three months', NAVY, size=11.5)
+    with r.then():
+        tick('16 November', 'internship ends', d1, right=True)
+    cols = [
+        ('Role', 'Software Engineering Intern',
          'AI & Full-Stack Development, reporting directly to the Managing Director, '
-         'Mr. Ashish Sharma, my industry mentor.'),
-        ('LuLaptop', 'WORK MODE', 'Remote, from home',
+         'Mr. Ashish Sharma, my industry mentor'),
+        ('Work mode', 'Remote, from home',
          'At least 45 hours a week during the extension, alongside classes, and available in '
-         'working hours for calls, reviews and client requirements.'),
-        ('LuLayers', 'WORK ALLOTTED', 'Three streams of work',
-         [{'runs': 'AI and software development (Needle)', 'bullet': NAVY},
-          {'runs': 'Full-stack development and testing', 'bullet': NAVY},
-          {'runs': 'Web development and maintenance (navigatehr.in and associated web properties)',
-           'bullet': NAVY}]),
+         'working hours for calls, reviews and client requirements'),
+        ('Work allotted', 'Three projects',
+         [{'runs': '**Needle:** end-to-end ownership, and its live pilot', 'bullet': NAVY},
+          {'runs': '**navigatehr.in** and its Navigate Wisdom blog', 'bullet': NAVY},
+          {'runs': '**loanswithppfs.com** for Loans with PPFS', 'bullet': NAVY}]),
     ]
-    for i, (ic, label, value, detail) in enumerate(cards):
-        x = X0 + (i % 2) * (cw + 0.25)
-        y = Y0 + (i // 2) * (ch + 0.2)
-        box(s, x, y, cw, ch, name=f'Card: {label.title()}')
-        icon(s, ic, x + 0.28, y + 0.3, 0.62)
-        tx = x + 1.12
-        tw = cw - 1.12 - 0.28
-        text(s, tx, y + 0.27, tw, 0.3, label, size=11, bold=True, color=MUTED, spacing=1.0)
-        text(s, tx, y + 0.58, tw, 0.45, value, size=19, bold=True, color=NAVY)
-        text(s, tx, y + 1.12, tw, 1.2, detail, size=14, after=3, indent=0.2)
-    finish(s, NOTES[4], sn)
+    cw, gap = 3.65, 0.6
+    with r.click(stagger=500):
+        for i, (label, value, detail) in enumerate(cols):
+            x = X0 + i * (cw + gap)
+            g = group(s, f'Column: {label}')
+            if i:
+                line(g, x - gap / 2, 4.3, x - gap / 2, 6.55)
+            kicker(g, x, 4.3, cw, label)
+            text(g, x, 4.6, cw, 0.42, value, size=18, bold=True, color=NAVY)
+            text(g, x, 5.12, cw, 1.5, detail, size=13, after=4, indent=0.2)
+    finish(s, 4, sn, r, 'wipe')
 
 
 def s_role(prs, sn):
-    s = content_slide(prs, 'Role, Expectations and Performance', 2, 'Overview on the Internship')
-    cw = (W - 0.5) / 3
-    cols = [
-        ('LuBriefcase', 'Work allotted', [
-            '**Needle:** end-to-end ownership of matching logic, front end and back end, and '
-            'support for its live pilot',
-            '**navigatehr.in and Navigate Wisdom:** build, launch and maintain',
-            '**loanswithppfs.com:** develop and maintain',
-            '**Throughout:** decision records and regular updates to the Managing Director'], False),
-        ('LuClipboardCheck', 'What was expected', [
-            'Test every change before release',
-            "Bring Needle's running cost to an everyday level",
-            'Keep design decisions documented',
-            'Keep both websites up: content, forms, hosting, uptime',
-            'At least 45 hours a week, reachable in working hours',
-            'Keep company and candidate data confidential'], False),
-        ('LuTrophy', 'How it went', [
-            'navigatehr.in live on 5 July 2026',
-            'Needle in production, with a live pilot from 24 July 2026',
-            "The company's letter of 28 July 2026 recorded the two-stage pipeline and a saving "
-            'of more than 95% per search',
-            'AI running cost down from about ₹1.5 lakh to about ₹2,500 a month',
-            'Internship extended by three months'], True),
+    s, r = content_slide(prs, 'What Was Expected, and What I Delivered', 2, 'Overview on the Internship')
+    lw, rx = 5.25, 6.6
+    rw = X1 - rx
+    kicker(s, X0, Y0, lw, 'What the role expected', color=MUTED)
+    kicker(s, rx, Y0, rw, 'What I delivered')
+    rows = [
+        ('Test every change before release',
+         'Every change checked against a **fixed reference set**, and made reversible'),
+        ("Bring Needle's running cost to an everyday level",
+         'AI cost down from about ₹1.5 lakh to **about ₹2,500 a month**'),
+        ('Keep design decisions documented',
+         'A **numbered decision log**, and handover notes at the end'),
+        ('Keep both websites up: content, forms, hosting, uptime',
+         'navigatehr.in **live on 5 July 2026**; both sites maintained to 16 November'),
+        ('At least 45 hours a week, reachable in working hours',
+         'Needle from prototype to **real users in two weeks**: live pilot from 24 July'),
+        ('Keep company and candidate data confidential',
+         '**Login-based access**, so only authorised recruiters reach the platform and its data'),
     ]
-    for i, (ic, head, bullets, dark) in enumerate(cols):
-        card_with_icon(s, X0 + i * (cw + 0.25), Y0, cw, 5.1, ic, head, bullets, dark=dark)
-    finish(s, NOTES[5], sn)
+    y0, rh = 1.92, 0.7
+    for i, (expected, _) in enumerate(rows):
+        y = y0 + i * rh
+        line(s, X0, y, X1, y)
+        text(s, X0, y, lw, rh, expected, size=15, anchor='m')
+    line(s, X0, y0 + len(rows) * rh, X1, y0 + len(rows) * rh)
+
+    def delivered(i):
+        y = y0 + i * rh
+        g = group(s, f'Delivered {i + 1}')
+        line(g, X0 + lw + 0.2, y + rh / 2, rx - 0.2, y + rh / 2, color=GOLD, width=1.5)
+        text(g, rx, y, rw, rh, rows[i][1], size=15, color=NAVY, anchor='m')
+
+    with r.click(stagger=450):
+        for i in range(3):
+            delivered(i)
+    with r.click(stagger=450):
+        for i in range(3, 6):
+            delivered(i)
+    with r.click():
+        text(s, X0, 6.22, W, 0.5, [[('Outcome:  ', {'bold': True, 'color': GOLD_TEXT}),
+                                     ("the company recorded the results in its letter of 28 July "
+                                      '2026, and extended the internship by three months.', {})]],
+             size=15, anchor='m')
+    finish(s, 5, sn, r)
 
 
 def s_timeline(prs, sn):
-    s = content_slide(prs, 'Progress: 21 Weeks in Six Phases', 2, 'Overview on the Internship')
+    s, r = content_slide(prs, 'Progress: 21 Weeks in Six Phases', 2, 'Overview on the Internship')
+    wk = W / 21
+    ly, lh = 3.95, 0.16
     phases = [
-        ('Weeks 1–3', '22 Jun – 12 Jul', 'Websites',
-         ['navigatehr.in redesigned and built', 'Navigate Wisdom blog connected',
-          'Loans with PPFS website built'], ('5 July', 'navigatehr.in live')),
-        ('Weeks 4–5', '13 – 26 Jul', 'Needle: build and pilot',
-         ['Streamlit résumé matcher', 'Reference set and decision log',
-          'Two-stage pipeline and production app'], ('24 July', 'Live pilot begins')),
-        ('Weeks 6–8', '27 Jul – 16 Aug', 'Pilot and interface rework',
-         ['Bugs from real use fixed', 'New screens, round by round', 'Newer model version tested first'],
-         ('16 August', 'Initial term ends')),
-        ('Weeks 9–12', '17 Aug – 13 Sep', 'Extension: pilot features',
-         ['Pilot-requested features', 'Cost review from real usage', 'Memory data files begun'],
-         ('17 August', 'Extension begins')),
-        ('Weeks 13–17', '14 Sep – 18 Oct', 'Cost reduction',
+        (1, 3, '22 Jun – 12 Jul', 'Websites',
+         ['navigatehr.in redesigned', 'Navigate Wisdom connected', 'loanswithppfs.com built'],
+         '5 July: navigatehr.in live'),
+        (4, 5, '13 – 26 Jul', 'Needle: build and pilot',
+         ['Streamlit résumé matcher', 'Reference set, decision log', 'Two-stage pipeline, production app'],
+         '24 July: live pilot begins'),
+        (6, 8, '27 Jul – 16 Aug', 'Pilot and interface rework',
+         ['Bugs from real use fixed', 'Screens reworked, round by round', 'Newer model tested first'],
+         '16 August: initial term ends'),
+        (9, 12, '17 Aug – 13 Sep', 'Extension: pilot features',
+         ['Features the pilot asked for', 'Cost review from real usage', 'Memory data files begun'],
+         '17 August: extension begins'),
+        (13, 17, '14 Sep – 18 Oct', 'Cost reduction',
          ['BM25 and vector hybrid retrieval', 'Storage and indexing reworked',
-          'Quality checked at every step'], ('≈ 98%', 'lower AI running cost')),
-        ('Weeks 18–21', '19 Oct – 16 Nov', 'Consolidation',
-         ['Pilot close supported', 'Platform stabilised', 'Documentation and handover'],
-         ('16 November', 'Internship ends')),
+          'Quality checked at every step'],
+         '≈ 98% lower AI running cost'),
+        (18, 21, '19 Oct – 16 Nov', 'Consolidation',
+         ['Pilot close supported', 'Platform stabilised', 'Documentation, handover'],
+         '16 November: internship ends'),
     ]
-    step = W / 6
-    cw = 1.86
-    arrow(s, X0 + 0.25, 2.47, X1 - 0.25, 2.47, color=RULE, width=2.25, head=False)
-    for i, (weeks, dates, head, bullets, (when, what)) in enumerate(phases):
-        cx = X0 + step / 2 + i * step
-        x = cx - cw / 2
-        dark = i == 4
-        text(s, x, Y0, cw, 0.3, weeks, size=13, bold=True, color=NAVY, align='c')
-        text(s, x, 1.85, cw, 0.28, dates, size=11, color=MUTED, align='c')
-        number(s, i + 1, cx - 0.23, 2.24, 0.46, bg=GOLD if dark else NAVY, fg=NAVY if dark else WHITE)
-        box(s, x, 2.9, cw, 3.75, fill=NAVY if dark else TINT, name=f'Phase {i + 1}: {head}')
-        text(s, x + 0.15, 3.05, cw - 0.3, 0.6, head, size=13, bold=True, color=GOLD if dark else NAVY)
-        text(s, x + 0.15, 3.72, cw - 0.3, 1.85, bullets, size=12, color=WHITE if dark else INK,
-             after=6, bullet=GOLD if dark else NAVY, indent=0.16)
-        arrow(s, x + 0.15, 5.72, x + cw - 0.15, 5.72, color=GOLD if dark else RULE, width=1, head=False)
-        text(s, x + 0.15, 5.8, cw - 0.3, 0.75,
-             [{'runs': when, 'bold': True, 'size': 14, 'color': GOLD if dark else NAVY},
-              {'runs': what, 'size': 11, 'color': WHITE if dark else MUTED}])
-    finish(s, NOTES[6], sn)
+    box(s, X0, ly, W, lh, fill=TRACK, name='Track: 21 weeks')
+    starts = [X0 + (a - 1) * wk for a, *_ in phases]
+    for i, (a, b, dates, head, items, milestone) in enumerate(phases):
+        x, w = starts[i], (b - a + 1) * wk
+        gold = i == 4
+        up = i % 2 == 0
+        nxt = starts[i + 2] if i + 2 < len(starts) else X1 + 0.14
+        tw = min(nxt - x - 0.3, 3.8)
+        with r.click(effect='wipe', dur=600):
+            box(s, x + (0.03 if i else 0), ly, w - (0.03 if i else 0), lh, fill=GOLD if gold else NAVY,
+                name=f'Segment: weeks {a}–{b}')
+        with r.then(dur=450):
+            g = group(s, f'Phase {i + 1}: {head}')
+            paras = [{'runs': f'WEEKS {a}–{b}', 'size': 10.5, 'bold': True, 'color': GOLD_TEXT,
+                      'spacing': 1.0},
+                     {'runs': dates, 'size': 11, 'color': MUTED, 'after': 3},
+                     {'runs': head, 'size': 15, 'bold': True, 'color': NAVY, 'after': 3}]
+            paras += [{'runs': t, 'size': 12, 'after': 1} for t in items]
+            paras.append({'runs': milestone, 'size': 12, 'bold': True, 'before': 5,
+                          'color': GOLD_TEXT if gold else NAVY})
+            if up:
+                line(g, x + 0.04, 1.75, x + 0.04, ly, color=GOLD if gold else RULE, width=1)
+                text(g, x + 0.16, 1.5, tw, 2.3, paras, anchor='b')
+            else:
+                line(g, x + 0.04, ly + lh, x + 0.04, 6.45, color=GOLD if gold else RULE, width=1)
+                text(g, x + 0.16, 4.3, tw, 2.4, paras)
+    finish(s, 6, sn, r)
 
 
 def s_needle_problem(prs, sn):
-    s = content_slide(prs, 'Needle: Problem and Objectives', 3, 'Assigned Project 1')
-    lw = 5.75
-    text(s, X0, Y0, lw, 1.15,
-         "Needle is the company's internal platform that helps its recruiters find suitable "
-         'candidates for a role more quickly. I started it on 13 July 2026 as a Streamlit '
+    s, r = content_slide(prs, 'Needle: Problem and Objectives', 3, 'Assigned Project 1')
+    lw = 6.1
+    kicker(s, X0, Y0, lw, 'Starting point, 13 July 2026')
+    text(s, X0, 1.86, lw, 1.0, "Needle is the company's internal platform that helps its "
+         'recruiters find suitable candidates for a role more quickly. It began as a Streamlit '
          'prototype of a résumé matcher.', size=14)
-    box(s, X0, 2.85, lw, 2.05, fill=NAVY, name='Problem statement')
-    text(s, X0 + 0.3, 3.08, lw - 0.6, 0.3, 'PROBLEM STATEMENT', size=11, bold=True, color=GOLD, spacing=1.0)
-    text(s, X0 + 0.3, 3.45, lw - 0.6, 1.35,
-         "Develop Needle so that it supports the firm's recruiters reliably and responsibly, at a "
-         'running cost suitable for everyday use, with final decisions left to people.',
-         size=16, color=WHITE)
-    text(s, X0, 5.15, lw, 0.3, 'HUMAN IN THE LOOP', size=11, bold=True, color=MUTED, spacing=1.0)
-    chips = [('AI suggests', 1.3), ('Recruiter decides', 1.75), ('Outcomes fed back', 1.9)]
-    gap = (lw - sum(w for _, w in chips)) / 2
-    x = X0
-    for i, (label, w) in enumerate(chips):
-        chip(s, x, 5.52, w, 0.44, label, fill=GOLD if i == 1 else NAVY, color=NAVY if i == 1 else WHITE, size=11.5)
-        if i < 2:
-            arrow(s, x + w + 0.05, 5.74, x + w + gap - 0.05, 5.74, color=MUTED, width=1.5)
-        x += w + gap
-    text(s, X0, 6.1, lw, 0.55, 'The platform shortens the first reading of profiles; decisions '
-         'about candidates stay with people.', size=12, color=MUTED)
-    x = 6.75
-    text(s, x, Y0, X1 - x, 0.35, 'Objectives', size=14, bold=True, color=NAVY)
+    with r.click():
+        g = group(s, 'Problem statement')
+        kicker(g, X0, 3.0, lw, 'Problem statement')
+        text(g, X0, 3.32, lw, 1.65, "Develop Needle so that it supports the firm's recruiters "
+             'reliably and responsibly, at a running cost suitable for everyday use, with final '
+             'decisions left to people.', size=20, color=NAVY)
+    with r.click(stagger=400):
+        kicker(s, X0, 5.2, lw, 'Human in the loop', color=MUTED)
+        loop = [('AI suggests', 1.25, False), ('Recruiter decides', 1.95, True),
+                ('Outcomes fed back', 2.05, False)]
+        x = X0
+        for i, (word, w, key) in enumerate(loop):
+            g = group(s, f'Loop: {word}')
+            if i:
+                arrow(g, x - 0.42, 5.72, x - 0.1, 5.72, color=MUTED, width=1.5)
+            text(g, x, 5.52, w, 0.4, word, size=15, bold=key, color=NAVY if key else INK, anchor='m')
+            if key:
+                line(g, x, 5.95, x + w - 0.12, 5.95, color=GOLD, width=2.5)
+            x += w + 0.5
+    with r.then(delay=100):
+        text(s, X0, 6.12, lw, 0.5, 'Needle shortens the first reading of profiles; decisions '
+             'about candidates stay with people.', size=12, color=MUTED)
+    x = 7.15
+    rw = X1 - x
     objectives = [
         'Help recruiters handle more work in the same time, rather than replace them',
         "Improve the quality and consistency of the platform's results",
@@ -549,79 +830,99 @@ def s_needle_problem(prs, sn):
         'Move from an early prototype to a secured production version, and support its live pilot',
         'Follow sound testing and documentation practices throughout',
     ]
-    for i, t in enumerate(objectives):
-        y = 2.02 + i * 0.93
-        if i:
-            arrow(s, x, y - 0.1, X1, y - 0.1, color=RULE, width=0.75, head=False)
-        number(s, i + 1, x, y + 0.08, 0.46)
-        text(s, x + 0.65, y, X1 - x - 0.65, 0.62, t, size=14, anchor='m')
-    finish(s, NOTES[7], sn)
+    with r.click(stagger=300):
+        kicker(s, x, Y0, rw, 'Objectives')
+        for i, t in enumerate(objectives):
+            y = 1.92 + i * 0.95
+            g = group(s, f'Objective {i + 1}')
+            if i:
+                line(g, x, y - 0.08, X1, y - 0.08)
+            numbered(g, x, y, rw, 0.8, i + 1, t, size=14, num_color=GOLD_TEXT, anchor='m')
+    finish(s, 7, sn, r, 'wipe')
 
 
 def s_needle_pipeline(prs, sn):
-    s = content_slide(prs, 'How Needle Finds Candidates', 3, 'Assigned Project 1')
+    s, r = content_slide(prs, 'How Needle Finds Candidates', 3, 'Assigned Project 1')
     bw = 2.05
     gap = (W - 5 * bw) / 4
-    steps = [
-        ('LuFileText', 'Job description', 'The recruiter describes the role'),
-        ('LuDatabase', 'Memory data files', 'Compact candidate records, pre-processed once'),
-        ('LuFilter', 'Hybrid retrieval', 'BM25 keywords + vector search for meaning, over the whole pool'),
-        ('LuBot', 'Language model', 'Ranks only the shortlist, through the Gemini API'),
-        ('LuUserCheck', 'Recruiter decides', 'Ranked candidates; the final call stays with people'),
-    ]
-    by, bh = 2.0, 2.15
     xs = [X0 + i * (bw + gap) for i in range(5)]
-    # stage brackets
-    for (a, b, stage, what) in ((1, 2, 'STAGE 1', 'Ranks the whole pool cheaply'),
-                                (3, 3, 'STAGE 2', 'AI on the shortlist only')):
+    cy = 3.38                                  # boxes are centred on this line
+    steps = [  # name, what it does, height (how much candidate data the step handles), style
+        ('Job description', 'The recruiter describes the role', 1.35, 'input'),
+        ('Memory data files', 'Compact candidate records, pre-processed once', 2.6, 'pool'),
+        ('Hybrid retrieval', 'BM25 keywords + vector search for meaning, over the whole pool', 2.6, 'pool'),
+        ('Language model', 'Ranks only the shortlist, through the Gemini API', 1.65, 'pool'),
+        ('Recruiter decides', 'The final call stays with people', 1.1, 'person'),
+    ]
+
+    def step(i):
+        name, what, h, kind = steps[i]
+        x, y = xs[i], cy - h / 2
+        g = group(s, f'Step {i + 1}: {name}')
+        if i:
+            arrow(g, x - gap + 0.07, cy, x - 0.07, cy, color=NAVY, width=2)
+        fill = {'input': WHITE, 'pool': TINT, 'person': NAVY}[kind]
+        box(g, x, y, bw, h, fill=fill, line=NAVY if kind == 'input' else None, line_w=1.25,
+            name=f'Box: {name}')
+        dark = kind == 'person'
+        text(g, x + 0.08, y, bw - 0.16, h,
+             [{'runs': name, 'bold': True, 'size': 14, 'color': GOLD if dark else NAVY, 'after': 3},
+              {'runs': what, 'size': 12, 'color': WHITE if dark else INK}],
+             align='c', anchor='m')
+
+    def bracket(a, b, stage, what):
+        g = group(s, f'{stage}')
         x1, x2 = xs[a], xs[b] + bw
-        text(s, x1 - 0.2, 1.4, x2 - x1 + 0.4, 0.42,
+        text(g, x1 - 0.2, 1.42, x2 - x1 + 0.4, 0.42,
              [{'runs': stage, 'bold': True, 'color': NAVY, 'spacing': 1.0}, what],
              size=10.5, color=MUTED, align='c')
-        arrow(s, x1, 1.88, x2, 1.88, color=GOLD, width=2.5, head=False)
-    for i, (ic, head, desc) in enumerate(steps):
-        x = xs[i]
-        dark = i == 4
-        box(s, x, by, bw, bh, fill=NAVY if dark else TINT, name=f'Step {i + 1}: {head}')
-        icon(s, ic, x + (bw - 0.56) / 2, by + 0.2, 0.56, bg=GOLD if dark else NAVY, fg=WHITE)
-        text(s, x + 0.1, by + 0.86, bw - 0.2, 0.36, head, size=13.5, bold=True,
-             color=GOLD if dark else NAVY, align='c')
-        text(s, x + 0.12, by + 1.24, bw - 0.24, 0.85, desc, size=11.5,
-             color=WHITE if dark else INK, align='c')
-        if i < 4:
-            arrow(s, x + bw + 0.07, by + bh / 2, x + bw + gap - 0.07, by + bh / 2, color=NAVY, width=2)
-    cw = (W - 0.5) / 3
-    why = [
-        ('LuSearch', 'Keywords and meaning',
-         'BM25, a classical keyword-ranking method, catches exact skills and keywords; vector '
-         'search captures overall meaning.'),
-        ('LuDatabase', 'Process once, reuse',
-         'Profiles are pre-processed into memory data files and stored once, so they are not '
-         'processed again for every search.'),
-        ('LuFlaskConical', 'Tested before adopted',
-         'Every change was checked against a fixed reference set of roles and suitable '
-         'candidates before it was adopted.'),
+        line(g, x1, 1.86, x2, 1.86, color=GOLD, width=2.5)
+
+    with r.click():
+        step(0)
+    with r.click(stagger=350):
+        step(1)
+        step(2)
+        bracket(1, 2, 'STAGE 1', 'Ranks the whole pool cheaply')
+    with r.then():
+        text(s, X0, 4.74, W, 0.3, 'Box height: how much candidate data each step handles',
+             size=10.5, color=MUTED, italic=True, align='c')
+    with r.click(stagger=350):
+        step(3)
+        bracket(3, 3, 'STAGE 2', 'AI on the shortlist only')
+    with r.click():
+        step(4)
+    notes = [
+        ('Keywords and meaning', 'BM25, a classical keyword-ranking method, catches exact skills '
+                                 'and keywords; vector search captures overall meaning.'),
+        ('Process once, reuse', 'Profiles are pre-processed into memory data files and stored '
+                                'once, so they are not processed again for every search.'),
+        ('Tested before adopted', 'Every change was checked against a fixed reference set of '
+                                  'roles and suitable candidates before it was adopted.'),
     ]
-    y = 4.45
-    for i, (ic, head, body) in enumerate(why):
-        x = X0 + i * (cw + 0.25)
-        box(s, x, y, cw, 1.95, fill=WHITE, line=RULE, line_w=1.25, name=f'Design choice: {head}')
-        icon(s, ic, x + 0.25, y + 0.25, 0.5)
-        text(s, x + 0.9, y + 0.25, cw - 1.15, 0.5, head, size=14, bold=True, color=NAVY, anchor='m')
-        text(s, x + 0.25, y + 0.9, cw - 0.5, 1.0, body, size=12.5)
-    finish(s, NOTES[8], sn)
+    cw, cg = 3.75, 0.45
+    with r.click(stagger=400):
+        for i, (head, body) in enumerate(notes):
+            x = X0 + i * (cw + cg)
+            g = group(s, f'Design choice: {head}')
+            if i:
+                line(g, x - cg / 2, 5.3, x - cg / 2, 6.6)
+            text(g, x, 5.25, cw, 1.4, [{'runs': head, 'bold': True, 'size': 14.5, 'color': NAVY,
+                                        'after': 4}, body], size=13)
+    finish(s, 8, sn, r)
 
 
 def s_needle_results(prs, sn):
-    s = content_slide(prs, 'Needle: Lower Cost, Same Quality', 3, 'Assigned Project 1')
-    lw = 6.7
+    s, r = content_slide(prs, 'Needle: Lower Cost, Same Quality', 3, 'Assigned Project 1')
+    lw = 6.8
     text(s, X0, Y0, lw, 0.35, 'Monthly AI running cost of Needle', size=14, bold=True, color=NAVY)
     text(s, X0, 1.9, lw, 0.3, 'Measured from real usage', size=11.5, color=MUTED)
     cd = CategoryChartData()
     cd.categories = ['Week 4: first approach', 'Week 17: hybrid retrieval']
     cd.add_series('Monthly AI running cost (₹)', (150000, 2500))
-    gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(X0), Inches(2.25), Inches(lw),
-                            Inches(2.55), cd)
+    with r.click(effect='wipe', dur=1200):
+        gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(X0), Inches(2.25), Inches(lw),
+                                Inches(2.5), cd)
     gf.name = 'Chart: monthly AI running cost'
     gf._element.nvGraphicFramePr.cNvPr.set(
         'descr', 'Bar chart: monthly AI running cost fell from about 1.5 lakh rupees in week 4 '
@@ -641,14 +942,14 @@ def s_needle_results(prs, sn):
     p1 = ser.points[1]
     p1.format.fill.solid()
     p1.format.fill.fore_color.rgb = rgb(GOLD)
-    for i, lab in enumerate(['about\u00a0₹1.5\u00a0lakh', 'about\u00a0₹2,500']):
+    for i, lab in enumerate(['about ₹1.5 lakh', 'about ₹2,500']):
         dl = ser.points[i].data_label
         dl.has_text_frame = True
         dl.text_frame.text = lab
         dl.position = XL_LABEL_POSITION.OUTSIDE_END
         dl.text_frame._txBody.find(qn('a:bodyPr')).set('wrap', 'none')   # one line
-        for r in dl.text_frame.paragraphs[0].runs:
-            style_run(r, 14, INK, bold=True)
+        for run in dl.text_frame.paragraphs[0].runs:
+            style_run(run, 14, INK, bold=True)
     va = ch.value_axis
     va.minimum_scale, va.maximum_scale = 0, 215000
     va.has_major_gridlines = va.has_minor_gridlines = False
@@ -659,293 +960,388 @@ def s_needle_results(prs, sn):
     ca.format.line.color.rgb = rgb(RULE)
     ca.tick_labels.font.size = Pt(12)
     ca.tick_labels.font.color.rgb = rgb(INK)
-    # how it got there
-    steps = [('Week 4', 'Language model reads every résumé'),
-             ('Week 5', 'Two-stage pipeline: >\u00a095% less compute per search'),
-             ('Weeks 12–17', 'Memory data files with BM25 and vector search')]
-    sw = (lw - 2 * 0.3) / 3
-    for i, (when, what) in enumerate(steps):
-        x = X0 + i * (sw + 0.3)
-        box(s, x, 5.1, sw, 1.55, fill=TINT, name=f'Cost step: {when}')
-        text(s, x + 0.15, 5.24, sw - 0.3, 0.3, when, size=13, bold=True, color=NAVY)
-        text(s, x + 0.15, 5.6, sw - 0.3, 1.0, what, size=13)
-        if i < 2:
-            arrow(s, x + sw + 0.04, 5.875, x + sw + 0.26, 5.875, color=NAVY, width=1.75)
-    x = 7.65
+
+    x = 7.85
     rw = X1 - x
-    stats = [('≈ 98%', 'lower monthly AI cost: from about ₹1.5 lakh to about ₹2,500, while still '
-                       'matching against the whole candidate database'),
-             ('> 95%', 'less compute per search with the two-stage pipeline, recorded in the '
-                       "company's letter of 28 July 2026")]
-    for i, (big, desc) in enumerate(stats):
-        y = Y0 + i * 1.72
-        if i:
-            arrow(s, x, y - 0.16, X1, y - 0.16, color=RULE, width=0.75, head=False)
-        text(s, x, y, 1.95, 1.3, big, size=36, bold=True, color=NAVY, anchor='m')
-        text(s, x + 2.0, y, rw - 2.0, 1.3, desc, size=13, anchor='m')
-    box(s, x, 5.1, rw, 1.55, fill=GOLD_TINT, name='Call-out: quality guard')
-    text(s, x + 0.25, 5.1, rw - 0.5, 1.55,
-         [{'runs': 'Quality guard', 'bold': True, 'color': NAVY, 'after': 3},
-          'The condition was that cost had to fall without any loss in the quality of results, '
-          'so every step was checked against the reference set.'],
-         size=12.5, anchor='m')
-    finish(s, NOTES[9], sn)
+    with r.click(effect='rise', dur=700):
+        g = group(s, 'Result: about 98% lower')
+        text(g, x, 1.4, rw, 1.15, '≈ 98%', size=66, bold=True, color=NAVY, font=DISPLAY, anchor='b')
+        text(g, x, 2.6, rw, 0.95, 'lower monthly AI cost, while still matching against the whole '
+             'candidate database', size=14)
+    steps = [('Week 4', 'The language model reads every résumé'),
+             ('Week 5', 'Two-stage pipeline: the AI ranks only a shortlist'),
+             ('Weeks 12–17', 'Memory data files with BM25 and vector search')]
+    sw, sg = 1.95, 0.475
+    with r.click(stagger=600):
+        for i, (when, what) in enumerate(steps):
+            sx = X0 + i * (sw + sg)
+            g = group(s, f'Cost step: {when}')
+            if i:
+                arrow(g, sx - sg + 0.08, 5.55, sx - 0.1, 5.55, color=NAVY, width=1.75)
+            line(g, sx, 5.1, sx + sw, 5.1, color=NAVY, width=1.5)
+            text(g, sx, 5.2, sw, 1.45, [{'runs': when, 'bold': True, 'size': 13, 'color': NAVY,
+                                         'after': 3}, what], size=13)
+            if i == 1:
+                g2 = group(s, 'Result: more than 95% less compute per search')
+                line(g2, x, 3.7, X1, 3.7)
+                text(g2, x, 3.8, 2.0, 0.95, '> 95%', size=44, bold=True, color=NAVY, font=DISPLAY,
+                     anchor='m')
+                text(g2, x + 2.05, 3.8, rw - 2.05, 0.95, 'less compute per search in week 5, '
+                     "recorded in the company's letter of 28 July 2026", size=12.5, anchor='m')
+    with r.click():
+        g = group(s, 'Quality guard')
+        line(g, x, 5.1, X1, 5.1, color=GOLD, width=1.5)
+        text(g, x, 5.2, rw, 1.45, [{'runs': 'Quality guard', 'bold': True, 'size': 13,
+                                    'color': GOLD_TEXT, 'after': 3},
+                                   'The condition was no loss in the quality of results, so every '
+                                   'step was checked against the reference set.'], size=13)
+    finish(s, 9, sn, r)
 
 
 def s_websites(prs, sn):
-    s = content_slide(prs, 'Websites: Design to Launch', 4, 'Assigned Project 2')
-    cw = (W - 0.5) / 3
+    s, r = content_slide(prs, 'Websites: Design to Launch', 4, 'Assigned Project 2')
+    sw, sg = 3.85, 0.3
     sites = [
-        ('LuGlobe', 'navigatehr.in', 'Corporate website of Navigate HR',
-         ['Designed in Figma, built in React', 'Editorial, magazine-style layout',
-          'Navy, crimson, gold and warm ivory in an 80/15/5 proportion', 'Motion with Framer Motion'],
-         'Live since 5 July 2026'),
-        ('LuNewspaper', 'Navigate Wisdom', 'Editorial blog of Navigate HR',
-         ['Headless WordPress on wisdom.navigatehr.in',
-          'Staff publish; articles appear on navigatehr.in through the REST API',
-          'Real reader comments and reactions'],
-         'Live by 4 July 2026'),
-        ('LuLandmark', 'loanswithppfs.com', 'Website of Loans with PPFS',
-         ['Loan facilitation business in Gujarat with bank tie-ups',
-          'Same section-by-section design and review cycle',
-          'Content, forms, hosting and uptime maintained'],
-         'Maintained to 16 Nov 2026'),
+        ('a2_1_navigatehr_home.jpg', 'navigatehr.in', 'Corporate website of Navigate HR',
+         'Designed in Figma, built in React: an editorial, magazine-style layout in the brand\'s '
+         'four colours', 'Live since 5 July 2026'),
+        ('a2_2_navigate_wisdom.jpg', 'Navigate Wisdom', 'Editorial blog of Navigate HR',
+         "Staff write in WordPress; articles appear in the site's own design, with real comments "
+         'and reactions', 'Live by 4 July 2026'),
+        ('a2_3_loanswithppfs_home.jpg', 'loanswithppfs.com', 'Website of Loans with PPFS',
+         'A loan facilitation business in Gujarat with bank tie-ups; same design and review cycle',
+         'Maintained to 16 November 2026'),
     ]
-    for i, (ic, name, sub, bullets, status) in enumerate(sites):
-        x = X0 + i * (cw + 0.25)
-        box(s, x, Y0, cw, 3.15, name=f'Card: {name}')
-        icon(s, ic, x + 0.25, Y0 + 0.25, 0.56)
-        text(s, x + 0.95, Y0 + 0.2, cw - 1.2, 0.36, name, size=16, bold=True, color=NAVY)
-        text(s, x + 0.95, Y0 + 0.56, cw - 1.2, 0.3, sub, size=11.5, color=MUTED)
-        text(s, x + 0.25, Y0 + 1.05, cw - 0.5, 1.5, bullets, size=12.5, after=4, bullet=NAVY, indent=0.18)
-        chip(s, x + 0.25, Y0 + 2.6, 2.7, 0.34, status, fill=GOLD, color=NAVY, size=11)
-    text(s, X0, 4.95, W, 0.3, 'HOW THE BLOG WORKS: HEADLESS WORDPRESS', size=11, bold=True,
-         color=MUTED, spacing=1.0)
+    for i, (shot, name, sub, what, status) in enumerate(sites):
+        x = X0 + i * (sw + sg)
+        with r.click(effect='rise', dur=600):
+            g = group(s, f'Site: {name}')
+            _, ph = screenshot(g, shot, x, 1.45, sw, descr=f'Home page of {name}, 4 December 2026')
+            text(g, x, 1.45 + ph + 0.12, sw, 1.62,
+                 [{'runs': name, 'bold': True, 'size': 15, 'color': NAVY},
+                  {'runs': sub, 'size': 11, 'color': MUTED, 'after': 4},
+                  {'runs': what, 'size': 12, 'after': 4},
+                  {'runs': status, 'size': 12, 'bold': True, 'color': GOLD_TEXT}])
     flow = [('Staff write in WordPress', 'wisdom.navigatehr.in'),
             ('WordPress REST API', 'serves the articles as data'),
             ('React website', 'navigatehr.in/navigate-wisdom'),
-            ('Readers', "articles in the site's own design, with comments and reactions")]
-    fw = 2.6
-    gap = (W - 4 * fw) / 3
-    for i, (head, sub) in enumerate(flow):
-        x = X0 + i * (fw + gap)
-        dark = i == 3
-        box(s, x, 5.35, fw, 1.3, fill=NAVY if dark else WHITE, line=None if dark else NAVY,
-            line_w=1.25, name=f'Blog flow: {head}')
-        text(s, x + 0.15, 5.35, fw - 0.3, 1.3,
-             [{'runs': head, 'bold': True, 'size': 13, 'color': GOLD if dark else NAVY, 'after': 2},
-              {'runs': sub, 'size': 11.5, 'color': WHITE if dark else MUTED}],
-             align='c', anchor='m')
-        if i < 3:
-            arrow(s, x + fw + 0.06, 6.0, x + fw + gap - 0.06, 6.0, color=NAVY, width=2)
-    finish(s, NOTES[10], sn)
+            ('Readers', "the site's own design, with comments and reactions")]
+    fw = 2.55
+    fg = (W - 4 * fw) / 3
+    with r.click(stagger=350):
+        kicker(s, X0, 5.33, W, 'How the blog works: headless WordPress', color=MUTED)
+        for i, (head, sub) in enumerate(flow):
+            x = X0 + i * (fw + fg)
+            g = group(s, f'Blog flow: {head}')
+            if i:
+                arrow(g, x - fg + 0.1, 6.02, x - 0.12, 6.02, color=NAVY, width=1.75)
+            line(g, x, 5.68, x + fw, 5.68, color=NAVY if i < 3 else GOLD, width=1.5)
+            text(g, x, 5.76, fw, 0.9, [{'runs': head, 'bold': True, 'size': 13, 'color': NAVY,
+                                        'after': 1}, {'runs': sub, 'size': 11.5, 'color': MUTED}])
+    finish(s, 10, sn, r, 'wipe')
 
 
 def s_debugging(prs, sn):
-    s = content_slide(prs, 'Websites: Launch-Day Debugging', 4, 'Assigned Project 2')
-    text(s, X0, 1.45, W, 0.45, 'navigatehr.in went live on 5 July 2026. Each problem below '
-         'appeared only on the live server and was traced to its cause.', size=14)
-    cx = [X0 + 0.85, 4.75, 9.85]
-    for x, label in zip(cx, ['WHAT HAPPENED', 'ROOT CAUSE', 'OUTCOME']):
-        text(s, x, 2.0, 3.0, 0.3, label, size=10.5, bold=True, color=MUTED, spacing=1.0)
+    s, r = content_slide(prs, 'Websites: What Only the Live Server Showed', 4, 'Assigned Project 2')
+    text(s, X0, 1.45, 8.6, 0.45, 'Each of these appeared only on the live server, and each was '
+         'traced to its cause.', size=14)
+    cols = [(X0 + 0.5, 2.4, 'Symptom'), (3.65, 3.4, 'Cause'), (7.25, 1.95, 'Outcome')]
+    for x, w, label in cols:
+        kicker(s, x, 2.08, w, label, color=MUTED)
     rows = [
-        ('LuBug', 'Enquiry form failed',
+        ('Enquiry form failed',
          "A validation pattern (regular expression) did not compile on the server's newer PHP 8.4",
-         'Traced and fixed'),
-        ('LuClock', 'Form seemed to hang',
-         "The server's mail function took about 20 seconds to respond", 'Traced and fixed'),
-        ('LuShieldAlert', 'Genuine enquiries rejected as spam',
-         'Browser autofill filled the hidden anti-spam (honeypot) field', 'Traced and fixed; form '
-         'confirmed working end to end'),
-        ('LuLock', 'Blog editor and image picker stopped working',
+         'Fixed'),
+        ('Form seemed to hang', "The server's mail function took about 20 seconds to respond",
+         'Fixed'),
+        ('Genuine enquiries rejected as spam',
+         'Browser autofill filled the hidden anti-spam (honeypot) field', 'Fixed; form confirmed '
+         'working end to end'),
+        ('Later: blog editor and image picker stopped working',
          "A Content Security Policy header in the main site's .htaccess also applied to the "
          'WordPress admin area', 'Fix specified: limit the policy to the public site'),
     ]
-    for i, (ic, what, cause, outcome) in enumerate(rows):
-        y = 2.38 + i * 0.92
-        box(s, X0, y, W, 0.82, fill=TINT, radius=0.1, name=f'Problem {i + 1}: {what}')
-        icon(s, ic, X0 + 0.2, y + 0.16, 0.5)
-        text(s, cx[0], y, cx[1] - cx[0] - 0.15, 0.82, what, size=13, bold=True, anchor='m')
-        text(s, cx[1], y, cx[2] - cx[1] - 0.25, 0.82, cause, size=12.5, anchor='m')
-        text(s, cx[2], y, X1 - cx[2] - 0.15, 0.82, outcome, size=12.5, bold=True, color=NAVY, anchor='m')
-    box(s, X0, 6.1, W, 0.58, fill=GOLD_TINT, radius=0.1, name='Call-out: lesson')
-    text(s, X0 + 0.25, 6.1, W - 0.5, 0.58,
-         [[('Lesson: ', {'bold': True, 'color': NAVY}),
-           ('problems came from unexpected places, such as a server setting or a browser feature; '
-            'solving them took patience and a methodical approach.', {})]],
-         size=13, anchor='m')
-    finish(s, NOTES[11], sn)
+    y0, rh = 2.4, 0.9
+    for i in range(len(rows) + 1):
+        line(s, X0, y0 + i * rh, 9.15, y0 + i * rh)
+    for i, (symptom, cause, outcome) in enumerate(rows):
+        y = y0 + i * rh
+        with r.click():
+            g = group(s, f'Problem {i + 1}')
+            text(g, X0, y, 0.45, rh, str(i + 1), size=24, bold=True, color=GOLD_TEXT, font=DISPLAY,
+                 anchor='m')
+            text(g, cols[0][0], y, cols[0][1], rh, symptom, size=13.5, bold=True, anchor='m')
+        with r.then(delay=250):
+            text(s, cols[1][0], y, cols[1][1], rh, cause, size=12.5, anchor='m')
+        with r.then(delay=250):
+            text(s, cols[2][0], y, cols[2][1], rh, outcome, size=12.5, bold=True, color=NAVY, anchor='m')
+    with r.click():
+        text(s, X0, 6.12, 8.6, 0.58, [[('Lesson:  ', {'bold': True, 'color': GOLD_TEXT}),
+                                       ('problems came from unexpected places, a server setting or '
+                                        'a browser feature; solving them took patience and a '
+                                        'methodical approach.', {})]], size=13, anchor='m')
+    # the form itself, as it is on the live site
+    x = 9.5
+    _, ph = screenshot(s, 'deck_navigatehr_enquiry_form.jpg', x, 1.5, X1 - x,
+                       crop=(0.445, 0.088, 0.127, 0.146),
+                       descr='The enquiry form on navigatehr.in, 4 December 2026')
+    text(s, x, 1.5 + ph + 0.06, X1 - x, 0.5, 'The enquiry form on navigatehr.in, '
+         '4 December 2026', size=10.5, color=MUTED)
+    finish(s, 11, sn, r)
 
 
 def s_feedback(prs, sn):
-    s = content_slide(prs, 'Feedback and Future Plans', 5, 'Feedback and Future Plans')
-    lw = 5.95
-    text(s, X0, Y0, lw, 0.36, 'Feedback from the industry mentor', size=15, bold=True, color=NAVY)
-    text(s, X0, 1.92, lw, 0.3, 'Mr. Ashish Sharma, Managing Director', size=12, color=MUTED)
+    s, r = content_slide(prs, 'Feedback and Future Plans', 5, 'Feedback and Future Plans')
+    lw = 6.2
+    kicker(s, X0, Y0, lw, 'From the industry mentor')
+    text(s, X0, 1.82, lw, 0.3, 'Mr. Ashish Sharma, Managing Director', size=12, color=MUTED)
     feedback = [
-        'Reviewed every section of both websites himself, and asked for redesigns until each '
-        'matched his vision for the brand.',
-        'Chose to judge Needle on real hiring work, through a three-month live pilot from '
-        '24 July 2026.',
-        'Recorded the two-stage pipeline, the saving of more than 95% per search and the '
-        "production launch in the company's letter of 28 July 2026.",
-        'Asked that the cost fall with no loss in the quality of results, and extended the '
-        'internship by three months.',
+        ('Reviewed every website section himself',
+         'and asked for redesigns until each matched his vision for the brand'),
+        ('Judged Needle on real hiring work',
+         'through a three-month live pilot from 24 July 2026'),
+        ('Put the results in writing',
+         "the company's letter of 28 July 2026 recorded the two-stage pipeline, the saving of "
+         'more than 95% per search and the production launch'),
+        ('Set the bar for the cost work',
+         'no loss in the quality of results; and he extended the internship by three months'),
     ]
-    for i, t in enumerate(feedback):
-        y = 2.35 + i * 1.08
-        box(s, X0, y, lw, 0.96, fill=TINT, radius=0.1, name=f'Feedback {i + 1}')
-        icon(s, 'LuMessageSquare', X0 + 0.18, y + 0.25, 0.46)
-        text(s, X0 + 0.82, y, lw - 1.0, 0.96, t, size=12.5, anchor='m')
-    x = 6.85
+
+    def item(i):
+        head, body = feedback[i]
+        y = 2.28 + i * 1.1
+        g = group(s, f'Feedback {i + 1}')
+        line(g, X0, y, X0 + lw, y)
+        text(g, X0, y + 0.1, lw, 0.95, [{'runs': head, 'bold': True, 'size': 15, 'color': NAVY,
+                                         'after': 2}, body], size=13)
+
+    with r.click(stagger=450):
+        item(0)
+        item(1)
+    with r.click(stagger=450):
+        item(2)
+        item(3)
+    x = 7.3
     rw = X1 - x
-    text(s, x, Y0, rw, 0.36, 'Future plans', size=15, bold=True, color=NAVY)
-    text(s, x, 1.92, rw, 0.3, "Next steps, subject to the company's priorities", size=12, color=MUTED)
     plans = [
-        ('LuRocket', 'Needle', 'Finish the pilot evaluation, then build the e-mail integration '
-                               '(OAuth 2.0 sign-in)'),
-        ('LuScale', 'Responsible AI', "Periodic bias and fairness reviews of Needle's suggestions"),
-        ('LuShieldCheck', 'Data protection', 'Consent, retention and deletion practices under the '
-                                             'DPDP Act, 2023'),
-        ('LuGauge', 'Websites', 'Better performance, accessibility and search visibility'),
-        ('LuGraduationCap', 'My direction', 'A career in machine learning engineering, data '
-                                            'analysis and software engineering'),
+        # "e-mail" is kept away from a line end, where the hyphen would break it
+        ('Needle', 'Complete the pilot evaluation, then build what it requested, such as e-mail '
+                   'integration'),
+        ('Responsible AI', "Periodic bias and fairness reviews of Needle's suggestions"),
+        ('Data protection', 'Consent, retention and deletion practices under the DPDP Act, 2023'),
+        ('Websites', 'Better performance, accessibility and search visibility'),
+        ('My direction', 'A career in machine learning engineering, data analysis and software '
+                         'engineering'),
     ]
-    for i, (ic, head, body) in enumerate(plans):
-        y = 2.35 + i * 0.86
-        icon(s, ic, x, y + 0.05, 0.48)
-        text(s, x + 0.68, y, rw - 0.68, 0.8,
-             [{'runs': head, 'bold': True, 'color': NAVY, 'size': 13, 'after': 1}, body], size=12.5)
-    finish(s, NOTES[12], sn)
+    with r.click(stagger=300):
+        g = group(s, 'Future plans: heading')
+        kicker(g, x, Y0, rw, 'What comes next')
+        text(g, x, 1.82, rw, 0.3, "Subject to the company's priorities", size=12, color=MUTED)
+        for i, (k, v) in enumerate(plans):
+            y = 2.28 + i * 0.87
+            g = group(s, f'Plan: {k}')
+            line(g, x, y, X1, y)
+            kicker(g, x, y + 0.13, 1.7, k)
+            text(g, x + 1.75, y + 0.06, rw - 1.75, 0.76, v, size=13)
+    finish(s, 12, sn, r, 'wipe')
 
 
 def s_classroom(prs, sn):
-    s = content_slide(prs, 'Classroom to Workplace', 6, 'Learning Outcomes')
-    text(s, X0, 1.45, W, 0.55, 'Economics, statistics and analytics from the BSc proved directly '
-         'useful in judging whether a change to a live system was worth making.', size=14)
-    table(s, X0, 2.12, [3.05, 4.45, W - 7.5], [
-        ['What I studied', 'Where I used it at Navigate HR', 'What it taught me'],
-        ['Fixed, variable, marginal and average cost',
-         "Bringing down Needle's running cost: usage-priced AI is a variable cost",
-         'A feature that works technically must also make economic sense'],
-        ['Measurement and descriptive statistics', 'Measuring cost and results from real use, '
-         'not estimates', 'Measured figures replace assumptions'],
-        ['Controlled comparison and experimental design', 'Testing changes against a fixed '
-         'reference set; the live pilot', 'Holding inputs constant isolates the effect of a change'],
-        ['Model evaluation', 'Deciding whether a newer AI model version should be adopted',
-         'Quality has to be demonstrated, not assumed'],
-        ['Programming, data handling and databases', 'Building features on real-world data',
-         'Production code needs error handling, logging and reproducibility'],
-        ['Ethics and data protection', 'Handling confidential and personal data from résumés',
-         'Responsible AI is a design requirement, not an afterthought'],
-    ], row_h=0.66, header_h=0.44, size=12, name='Table: classroom to workplace')
-    finish(s, NOTES[13], sn)
+    s, r = content_slide(prs, 'Classroom to Workplace', 6, 'Learning Outcomes')
+    kicker(s, X0, 1.45, W, 'The link that mattered most')
+    text(s, X0, 1.74, W, 0.55, 'Usage-priced AI is a variable cost, so the architecture decides '
+         'the running cost.', size=20, color=NAVY)
+    cols = [(X0, 3.4, 'What I studied'), (4.2, 4.4, 'Where I used it at Navigate HR'),
+            (8.85, X1 - 8.85, 'What it taught me')]
+    for x, w, label in cols:
+        kicker(s, x, 2.58, w, label, color=MUTED)
+    rows = [
+        ('Fixed, variable, marginal and average cost',
+         "Bringing Needle's AI cost from about ₹1.5 lakh to about ₹2,500 a month",
+         'A feature that works technically must also make economic sense'),
+        ('Measurement and descriptive statistics',
+         'Measuring cost and results from real use, not estimates',
+         'Measured figures replace assumptions'),
+        ('Controlled comparison and experimental design',
+         'Testing changes against a fixed reference set; the live pilot',
+         'Holding inputs constant isolates the effect of a change'),
+        ('Model evaluation', 'Deciding whether a newer AI model version should be adopted',
+         'Quality has to be demonstrated, not assumed'),
+        ('Programming, data handling and databases', 'Building features on real-world data',
+         'Production code needs error handling, logging and reproducibility'),
+        ('Ethics and data protection', 'Handling confidential and personal data from résumés',
+         'Responsible AI is a design requirement, not an afterthought'),
+    ]
+    y0, rh = 2.9, 0.62
+    line(s, X0, y0, X1, y0)
+
+    def row(i):
+        y = y0 + i * rh
+        g = group(s, f'Row {i + 1}: {rows[i][0]}')
+        for (x, w, _), t, fmt in zip(cols, rows[i], ({'bold': True, 'color': NAVY, 'size': 13},
+                                                     {}, {'italic': True})):
+            text(g, x, y, w - 0.2, rh, t, size=fmt.get('size', 12.5), bold=fmt.get('bold', False),
+                 italic=fmt.get('italic', False), color=fmt.get('color', INK), anchor='m')
+        line(g, X0, y + rh, X1, y + rh)
+
+    for a in (0, 2, 4):
+        with r.click(stagger=400):
+            row(a)
+            row(a + 1)
+    finish(s, 13, sn, r, 'wipe')
 
 
 def s_learnings(prs, sn):
-    s = content_slide(prs, 'Challenges, Opportunities and Learnings', 6, 'Learning Outcomes')
-    cw = (W - 0.5) / 3
+    s, r = content_slide(prs, 'Challenges, Opportunities and Learnings', 6, 'Learning Outcomes')
+    cw, cg = 3.75, 0.45
     cols = [
-        ('LuMountain', 'Challenges', [
-            'Three live systems at once: a change in one could not break another',
+        ('Challenges', 'Three live systems at once: a change in one could not break another', [
             'At least 45 hours a week from home, alongside classes',
             'Requirements arriving as calls, messages and voice notes',
             "Late-night redesign rounds until the mentor's vision was met",
-            'Back-end work with no visible result to show',
-            'Confidentiality limits on what could be shared'], False),
-        ('LuSprout', 'Opportunities', [
-            'End-to-end ownership of an AI platform in a live pilot',
+            'Back-end work with nothing visible to show',
+            'Confidentiality limits on what could be shared']),
+        ('Opportunities', 'End-to-end ownership of an AI platform in a live pilot', [
             'Two public websites, from design to launch',
             'Working directly with the Managing Director',
             'Hands-on AI product development, full-stack engineering and client work',
-            'An internship extended by three months'], False),
-        ('LuLightbulb', 'Learnings', [
-            '**Ownership:** test before release, watch after it, fix quickly',
+            'An internship extended by three months']),
+        ('Learnings', 'Ownership: test before release, watch after it, fix quickly', [
             'Reliability and communication matter as much as technical skill',
             'Document decisions so the reasoning is not lost',
             'Debug methodically: problems came from a server setting or a browser feature',
-            'Present AI as helping recruiters do more, not replacing them'], True),
+            'Present AI as helping recruiters do more, not replacing them']),
     ]
-    for i, (ic, head, bullets, dark) in enumerate(cols):
-        card_with_icon(s, X0 + i * (cw + 0.25), Y0, cw, 5.1, ic, head, bullets, dark=dark)
-    finish(s, NOTES[14], sn)
+    for i, (label, lead, items) in enumerate(cols):
+        x = X0 + i * (cw + cg)
+        with r.click():
+            g = group(s, f'Column: {label}')
+            if i:
+                line(g, x - cg / 2, Y0, x - cg / 2, 6.6)
+            kicker(g, x, Y0, cw, label)
+            text(g, x, 1.88, cw, 1.2, lead, size=17, bold=True, color=NAVY)
+            line(g, x, 3.15, x + 0.6, 3.15, color=GOLD, width=2)
+            text(g, x, 3.32, cw, 3.3, items, size=13, after=9, bullet=NAVY, indent=0.2)
+    finish(s, 14, sn, r)
 
 
 def s_contribution(prs, sn):
-    s = content_slide(prs, 'My Contribution to the Objectives', 6, 'Learning Outcomes')
+    s, r = content_slide(prs, 'My Contribution to the Objectives', 6, 'Learning Outcomes')
+    text(s, X0, 1.45, 7.5, 0.4, 'Measured against the objectives on slide 7, and the websites',
+         size=13, color=MUTED, anchor='m')
+    cols = [(X0, 2.45, 'Objective'), (3.25, 4.6, 'What I contributed'), (7.95, 3.6, 'Result'),
+            (11.59, X1 - 11.59, 'Status')]
+    for x, w, label in cols:
+        kicker(s, x, 1.94, w, label, color=MUTED)
     rows = [
-        ['Objective', 'What I contributed', 'Result', 'Status'],
-        ['More work in the same time', 'Took Needle from a Streamlit prototype to a production '
-         'web app used in a live pilot', "In pilot since 24 July 2026; its effect on hiring "
-         "will be known from the company's evaluation", 'In pilot'],
-        ['Quality and consistency', 'Built a fixed reference set; reworked logic that did not '
-         'give optimal results; tested the newer model version first', 'More consistent results',
-         'Delivered'],
-        ['Everyday running cost', 'Memory data files, BM25 and vector hybrid retrieval, and '
-         'reworked storage and indexing', 'About ₹1.5 lakh to about ₹2,500 a month', 'Delivered'],
-        ['Prototype to production', 'Production web app on MongoDB with login-based access',
-         'Live since 24 July 2026', 'Delivered'],
-        ['Testing and documentation', 'Reversible changes, a numbered decision log and handover '
-         'notes', 'Design reasoning kept for the company', 'Delivered'],
-        ['Websites (allotted project)', 'Designed, built and launched navigatehr.in and Navigate '
-         'Wisdom; developed loanswithppfs.com', 'Live; maintained until 16 November 2026', 'Delivered'],
+        ('Everyday running cost', 'Memory data files, BM25 and vector hybrid retrieval, and '
+         'reworked storage and indexing', 'About ₹1.5 lakh to about ₹2,500 a month', 'Delivered'),
+        ('Quality and consistency', 'Built a fixed reference set; reworked logic that did not give '
+         'optimal results; tested the newer model version first', 'More consistent results',
+         'Delivered'),
+        ('Prototype to production', 'Production web app on MongoDB with login-based access',
+         'Live since 24 July 2026', 'Delivered'),
+        ('Testing and documentation', 'Reversible changes, a numbered decision log and handover '
+         'notes', 'Design reasoning kept for the company', 'Delivered'),
+        ('Websites (allotted project)', 'Designed, built and launched navigatehr.in and Navigate '
+         'Wisdom; developed loanswithppfs.com', 'Live; maintained until 16 November 2026',
+         'Delivered'),
+        ('More work in the same time', 'Took Needle from a Streamlit prototype to a production web '
+         'app used in a live pilot', 'In pilot since 24 July 2026; its effect on hiring is still '
+         'to be evaluated', 'In pilot'),
     ]
-    over = {}
-    for i in range(1, len(rows)):
-        pilot = rows[i][3] == 'In pilot'
-        over[(i, 3)] = dict(fill=GOLD if pilot else NAVY, color=NAVY if pilot else WHITE,
-                            bold=True, align='c')
-    table(s, X0, Y0, [2.45, 4.55, 3.65, W - 10.65], rows, row_h=0.76, header_h=0.44, size=12,
-          overrides=over, name='Table: contribution to the objectives')
-    finish(s, NOTES[15], sn)
+    y0, rh = 2.24, 0.74
+    line(s, X0, y0, X1, y0)
+
+    def row(i):
+        y = y0 + i * rh
+        obj, did, res, status = rows[i]
+        g = group(s, f'Objective: {obj}')
+        text(g, cols[0][0], y, cols[0][1] - 0.15, rh, obj, size=13, bold=True, color=NAVY, anchor='m')
+        text(g, cols[1][0], y, cols[1][1] - 0.2, rh, did, size=12, anchor='m')
+        text(g, cols[2][0], y, cols[2][1] - 0.2, rh, res, size=12, anchor='m')
+        pilot = status == 'In pilot'
+        label_box(g, cols[3][0], y + (rh - 0.34) / 2, cols[3][1], 0.34, GOLD if pilot else NAVY, status,
+                  NAVY if pilot else WHITE, size=11, align='c')
+        line(g, X0, y + rh, X1, y + rh)
+
+    with r.click(stagger=350):
+        for i in range(3):
+            row(i)
+    with r.click(stagger=350):
+        for i in range(3, 5):
+            row(i)
+    with r.click():
+        row(5)
+    with r.then(delay=200):
+        text(s, 8.05, 1.38, X1 - 8.05, 0.55,
+             [[('5', {'font': DISPLAY, 'size': 30, 'bold': True, 'color': NAVY}),
+               (' delivered     ', {}),
+               ('1', {'font': DISPLAY, 'size': 30, 'bold': True, 'color': GOLD_TEXT}),
+               (' in pilot', {})]], size=13, align='r', anchor='m', name='Tally')
+    finish(s, 15, sn, r)
 
 
 def s_reflection(prs, sn):
-    s = content_slide(prs, 'Critical Reflection and Growth', 6, 'Learning Outcomes')
-    lw = 6.3
-    text(s, X0, Y0, lw, 0.36, 'What did not go to plan, and what I did', size=14, bold=True, color=NAVY)
+    s, r = content_slide(prs, 'Critical Reflection and Growth', 6, 'Learning Outcomes')
+    lw = 6.45
+    kicker(s, X0, Y0, lw, 'What did not go to plan, and what I did')
     items = [
-        ('LuIndianRupee', 'The first design was too costly',
+        ('The first design was too costly',
          'Sending résumés to the language model for every search would have cost about ₹1.5 lakh '
          'a month. Measuring cost from real usage in week 4 showed this early.'),
-        ('LuRefreshCw', 'Some logic had to be reworked',
+        ('Some logic had to be reworked',
          'Logic tried at first did not produce optimal results; it was reworked over several '
          'rounds, each checked against the reference set.'),
-        ('LuBug', 'Bugs appeared only in real use',
+        ('Bugs appeared only in real use',
          'Several surfaced after the pilot began, so I made changes reversible and rolled back '
          'those that affected live records.'),
-        ('LuMessageSquare', 'A vision that was hard to put into words',
+        ('A vision that was hard to put into words',
          "The mentor's idea of Needle's interface was hard to describe, so I built short rounds "
          'of working screens that he could react to.'),
     ]
-    for i, (ic, head, body) in enumerate(items):
-        y = 2.05 + i * 1.15
-        icon(s, ic, X0, y + 0.04, 0.48)
-        text(s, X0 + 0.68, y, lw - 0.68, 1.08,
-             [{'runs': head, 'bold': True, 'size': 13.5, 'color': NAVY, 'after': 2}, body], size=13)
-    x = 7.15
+
+    def item(i):
+        head, body = items[i]
+        y = 1.9 + i * 1.18
+        g = group(s, f'Setback {i + 1}')
+        if i:
+            line(g, X0, y - 0.06, X0 + lw, y - 0.06)
+        text(g, X0, y, lw, 1.1, [{'runs': head, 'bold': True, 'size': 14.5, 'color': NAVY,
+                                  'after': 2}, body], size=12.5)
+
+    with r.click(stagger=450):
+        item(0)
+        item(1)
+    with r.click(stagger=450):
+        item(2)
+        item(3)
+    x = 7.6
     rw = X1 - x
-    box(s, x, Y0, rw, 1.62, fill=GOLD_TINT, name='Card: still open')
-    text(s, x + 0.25, Y0 + 0.18, rw - 0.5, 0.35, 'Still open', size=14, bold=True, color=NAVY)
-    text(s, x + 0.25, Y0 + 0.58, rw - 0.5, 0.95, [
-        "The pilot's effect on hiring is still to be evaluated",
-        'E-mail integration scoped; to be built after the pilot',
-        'Bias reviews and DPDP Act practices are future work'],
-        size=13, after=3, bullet=NAVY, indent=0.18)
-    box(s, x, 3.37, rw, 3.28, fill=NAVY, name='Card: how I grew')
-    text(s, x + 0.25, 3.55, rw - 0.5, 0.35, 'How I grew', size=14, bold=True, color=GOLD)
-    text(s, x + 0.25, 4.0, rw - 0.5, 2.55, [
-        [('Technical: ', {'bold': True, 'color': GOLD}),
-         ('running an AI platform and two public websites at once, and cutting AI cost with '
-          'classical retrieval methods', {})],
-        [('Professional: ', {'bold': True, 'color': GOLD}),
-         ('patience through many rounds of feedback, and explaining technical progress in '
-          'plain language', {})],
-        [('Personal: ', {'bold': True, 'color': GOLD}),
-         ('a disciplined routine for 45 hours a week alongside classes, and a clearer direction '
-          'towards machine learning, data analysis and software engineering', {})]],
-        size=13.5, color=WHITE, after=10)
-    finish(s, NOTES[16], sn)
+    with r.click():
+        g = group(s, 'Still open')
+        kicker(g, x, Y0, rw, 'Still open')
+        text(g, x, 1.88, rw, 1.15, [
+            "The pilot's effect on hiring is still to be evaluated",
+            'E-mail integration scoped; to be built after the pilot',
+            'Bias reviews and DPDP Act practices are future work'],
+            size=13, after=4, bullet=GOLD_TEXT, indent=0.2)
+    with r.click():
+        g = group(s, 'How I grew')
+        line(g, x, 3.2, X1, 3.2)
+        kicker(g, x, 3.35, rw, 'How I grew')
+        text(g, x, 3.7, rw, 2.95, [
+            [('Technical:  ', {'bold': True, 'color': NAVY}),
+             ('running an AI platform and two public websites at once, and cutting AI cost with '
+              'classical retrieval methods', {})],
+            [('Professional:  ', {'bold': True, 'color': NAVY}),
+             ('patience through many rounds of feedback, and explaining technical progress in '
+              'plain language', {})],
+            [('Personal:  ', {'bold': True, 'color': NAVY}),
+             ('a disciplined routine for 45 hours a week alongside classes, and a clearer '
+              'direction towards machine learning, data analysis and software engineering', {})]],
+            size=13, after=10)
+    finish(s, 16, sn, r)
 
 
 def s_closing(prs, slide1):
@@ -984,149 +1380,320 @@ def s_closing(prs, slide1):
     txBody.append(blank)
     name_p.find(qn('a:r')).find(qn('a:t')).text = 'Abhimanyu Sharma (24112309), 5 BSc EA'
     txBody.append(name_p)
-    finish(s, NOTES[17])
+    finish(s, 17)
 
 
 # ---------------------------------------------------------------- speaker notes
+# sec: seconds to spend on the slide. point: the one thing to get across. open: what to say as
+# the slide appears. clicks: one (cue, lines) pair per click, in the animation's order. careful:
+# a warning. next: the sentence that leads into the next slide. '**bold**' works in every line.
 NOTES = {
-    1: "Good morning. I am Abhimanyu Sharma, 24112309, from 5 BSc EA. This is my progress "
-       "presentation on my industry internship as a Software Engineering Intern in AI and "
-       "full-stack development at Navigate Human Resources Consultants, Ahmedabad. The internship "
-       "ran from 13 July to 16 November 2026, and my website work for the company began earlier, "
-       "on 22 June, so it covers 21 weeks. My internal guide is Prof. Milan Chakraborty, and my "
-       "industry mentor was the company's Managing Director, Mr. Ashish Sharma.",
-    2: "I will follow the department's agenda. First the company, then an overview of the "
-       "internship: dates, role, expectations and work mode. Then my two assigned projects: "
-       "Needle, the company's AI recruitment platform, and the websites. After that, the "
-       "feedback I received and the plans ahead. I will end with my learning outcomes: how "
-       "classroom concepts carried over to the workplace, the challenges and learnings, and a "
-       "critical look at my own contribution.",
-    3: "Navigate HR is an HR consultancy in Ahmedabad. Its main work is executive search, which "
-       "is recruitment for senior and specialised roles. That kind of search is hard: there are "
-       "few suitable people, the best of them are usually not looking for a change, and a wrong "
-       "hire is expensive. So for a firm like this, technology is useful when it helps "
-       "consultants review more profiles in less time while the judgement stays with them. The "
-       "firm runs navigatehr.in with its blog, Navigate Wisdom, is building Needle, and assigned "
-       "me the website of Loans with PPFS. I reported directly to the Managing Director.",
-    4: "The formal internship began on 13 July 2026. The initial term ended on 16 August, and "
-       "the company extended it by three months, to 16 November. My work on the company website "
-       "had started earlier, on 22 June. My role was Software Engineering Intern in AI and "
-       "full-stack development, reporting directly to the Managing Director. I worked remotely, "
-       "at least 45 hours a week during the extension, alongside my classes. In its letter to "
-       "the department, the company described the work in three streams: AI and software "
-       "development on its internal platform, full-stack development, and web development and "
-       "maintenance.",
-    5: "This is how I understood the role. The work allotted was three projects: end-to-end "
-       "ownership of Needle, the company website with its blog, and loanswithppfs.com. The "
-       "expectations were clear: test every change before release, bring Needle's running cost "
-       "down to a level fit for daily use, keep decisions documented, keep both websites "
-       "running, stay reachable for at least 45 hours a week, and keep company and candidate "
-       "data confidential. On the right is how it went: the website launched on 5 July, Needle "
-       "went into production with a live pilot on 24 July, the company recorded the results in "
-       "its letter of 28 July, the AI cost came down to about 2,500 rupees a month, and the "
-       "internship was extended by three months.",
-    6: "This is my progress over 21 weeks, in six phases. Weeks one to three were the websites; "
-       "navigatehr.in launched on 5 July. In weeks four and five I built Needle's first "
-       "prototype, a reference set to test against and the two-stage pipeline, and the pilot "
-       "began on 24 July. Weeks six to eight were pilot support and the interface rework. In the "
-       "extension I built the features recruiters asked for and started the memory data files. "
-       "Weeks 13 to 17, highlighted, were the main cost reduction. The last four weeks were "
-       "stabilisation, documentation and handover.",
-    7: "My main project was Needle, the company's internal platform that helps its recruiters "
-       "find suitable candidates for a role. I started it on 13 July as a Streamlit prototype of "
-       "a résumé matcher. The problem statement is on the left: make it reliable and "
-       "responsible, at a cost the company can afford every day, with people making the final "
-       "decisions. The five objectives on the right guided my work. The platform only shortens "
-       "the first reading of profiles; the decisions stay with recruiters. Needle is covered by "
-       "an NDA, so I describe it at the level given in my report.",
-    8: "This is how Needle finds candidates. The recruiter enters a job description. Candidate "
-       "data is pre-processed once into memory data files. Stage one, hybrid retrieval, ranks "
-       "the whole pool cheaply: BM25, a classical keyword-ranking method, catches exact skills, "
-       "and vector search captures meaning. Only a short list goes to stage two, where the "
-       "language model ranks it through the Gemini API. The final decision stays with the "
-       "recruiter. The three cards below explain the design: two complementary search methods, "
-       "processing data once instead of for every search, and testing every change against a "
-       "fixed reference set.",
-    9: "The first approach sent résumés to the language model for every search. Measured from "
-       "real usage, that would have cost about 1.5 lakh rupees a month. The two-stage pipeline "
-       "in week five cut the compute per search by more than 95 percent, which the company "
-       "recorded in its letter of 28 July. The memory data files and hybrid retrieval in weeks "
-       "12 to 17 brought the monthly cost down to about 2,500 rupees, roughly 98 percent lower, "
-       "while still matching against the whole candidate database. The condition was that "
-       "quality must not fall, so every step was checked against the reference set.",
-    10: "My second assignment was the web presence. navigatehr.in was designed in Figma and built "
-        "in React, with an editorial, magazine-style layout in the brand's four colours, and went "
-        "live on 5 July. Navigate Wisdom, the blog, uses WordPress as a headless CMS: staff write "
-        "in WordPress, and the React site fetches the articles through the REST API, so they "
-        "appear in the site's own design, with real comments and reactions. I also developed and "
-        "maintained loanswithppfs.com for Loans with PPFS, a loan facilitation business in "
-        "Gujarat, through the same design and review cycle.",
-    11: "Launch day taught me the most about live systems. The enquiry form failed because a "
-        "validation pattern did not compile on the server's newer PHP 8.4. Then it seemed to "
-        "hang, because the server's mail function took about 20 seconds to respond. Then genuine "
-        "enquiries were rejected as spam, because browser autofill filled the hidden honeypot "
-        "field meant to catch bots. Each was traced and fixed, and the form was confirmed working "
-        "end to end. Later, the blog editor stopped working because a Content Security Policy "
-        "header for the main site also applied to the WordPress admin area; I specified a fix "
-        "that limits it to the public site.",
-    12: "On feedback: the Managing Director reviewed every website section himself and asked for "
-        "redesigns until each matched his vision; many of those rounds ran late into the night. "
-        "For Needle, he chose to judge it on real hiring work through a three-month pilot, and "
-        "the company recorded the pipeline and the per-search saving in its letter of 28 July. "
-        "His condition for the cost work was no loss in quality, and he extended my internship "
-        "by three months. The next steps are finishing the pilot evaluation and the e-mail "
-        "integration, regular bias and fairness reviews, data-protection practices under the "
-        "DPDP Act and website improvements. For me, the internship points to a career in machine "
-        "learning, data analysis and software engineering.",
-    13: "This is where my BSc showed up at work. Cost concepts from microeconomics framed the "
-        "whole cost problem: usage-priced AI is a variable cost, so a feature that works can "
-        "still make no economic sense. Statistics taught me to measure rather than estimate. "
-        "Controlled comparison, keeping everything else fixed, is exactly how I tested changes "
-        "against the reference set, and the pilot gave real-world evidence. Model evaluation "
-        "decided whether to adopt a newer model version. Programming and database concepts met "
-        "messy real data, and ethics and data protection became daily practice, because the "
-        "platform handles personal information from résumés.",
-    14: "The challenges were real: three live systems at once, at least 45 hours a week from "
-        "home alongside classes, requirements that came as calls and voice notes, and redesign "
-        "rounds late into the night. Much of my work, like testing and cost research, had "
-        "nothing visible to show. The opportunities were just as real: owning an AI platform in "
-        "a live pilot, launching two public websites and working directly with the Managing "
-        "Director. My biggest learning is ownership: when a system is live, the work includes "
-        "testing before release and fixing problems quickly after it. Reliability and "
-        "communication mattered as much as technical skill.",
-    15: "This table measures my contribution against the objectives. I took Needle from a "
-        "prototype to a production app in a live pilot. Its real effect on hiring will be known "
-        "only from the company's evaluation, so I have marked it as in pilot rather than claim "
-        "it. Results became more consistent through the reference set and repeated rework. The "
-        "cost objective was met: from about 1.5 lakh to about 2,500 rupees a month. The "
-        "production version with login-based access has been live since 24 July, the decisions "
-        "are documented, and the websites were delivered and maintained to the end of the "
-        "internship.",
-    16: "Not everything went to plan. My first design was too costly, and some early logic had "
-        "to be reworked over several rounds. Bugs appeared once recruiters used the platform, "
-        "which is why I made every change reversible. The mentor's vision for the interface was "
-        "hard to describe, so I learnt to show working screens and improve them round by round. "
-        "Some things are still open: the pilot evaluation, the e-mail integration, bias reviews "
-        "and data-protection practices. I grew technically, professionally through patience and "
-        "clear communication, and personally through discipline and a clearer career direction.",
-    17: "To conclude, the lesson I take from this internship is that the value of technology in a "
-        "business depends as much on the discipline around it as on the technology itself: "
-        "testing before adopting, working carefully, protecting data and communicating clearly. "
-        "Thank you. I am happy to take questions.",
+    1: dict(
+        sec=25,
+        point='Who you are, where you interned, and for how long.',
+        open=["Good morning. I'm Abhimanyu Sharma, 24112309, from 5 BSc EA.",
+              'I was a Software Engineering Intern in AI and full-stack development at Navigate '
+              'Human Resources Consultants, Ahmedabad.',
+              '**13 July to 16 November 2026.** My website work for the company began earlier, '
+              'on 22 June, so the talk covers 21 weeks.',
+              'Internal guide: Prof. Milan Chakraborty. Industry mentor: Mr. Ashish Sharma, the '
+              'Managing Director.'],
+        next="Here's how the talk is organised."),
+    2: dict(
+        sec=25,
+        point="Six parts, in the department's order.",
+        open=['The company, then the internship: dates, role, expectations and work mode.',
+              "My two projects: **Needle**, the company's AI recruitment platform, and the "
+              '**websites**.',
+              "Then my mentor's feedback and the plans ahead, and finally what I learnt."],
+        next='First, the company.'),
+    3: dict(
+        sec=50,
+        point='Navigate HR does executive search, where a wrong hire is expensive. That is why '
+              'technology has to help people judge, not replace them.',
+        open=['Navigate HR is an HR consultancy in Ahmedabad: executive search, people '
+              'operations and intelligent HR solutions.',
+              'On the right is its website, navigatehr.in. **I redesigned and built that site**; '
+              "I'll come back to it on slide 10.",
+              'I reported directly to the Managing Director, Mr. Ashish Sharma.'],
+        clicks=[('Why executive search is hard', [
+                    'Few suitable people exist for senior and specialised roles.',
+                    'The best of them are usually not looking for a change.',
+                    'A wrong hire is costly, so **quality matters more than volume**.']),
+                ('The takeaway', [
+                    'So technology helps only if consultants review more in less time **and keep '
+                    'the final judgement**.',
+                    'That idea runs through Needle, my main project.'])],
+        next='Here is what my internship looked like.'),
+    4: dict(
+        sec=45,
+        point='21 weeks, remote, and extended by three months.',
+        open=['The internship ran from **13 July to 16 November 2026**. The bar is drawn to '
+              'scale.'],
+        clicks=[('Website work and the initial term', [
+                    'Website work began earlier, on **22 June**.',
+                    'The formal internship began on 13 July; the initial term ended on '
+                    '**16 August**.']),
+                ('The extension', [
+                    'The company extended it by **three months**, to 16 November.',
+                    'The gold part is the extension: longer than everything before it.']),
+                ('Role, work mode, work allotted', [
+                    'Software Engineering Intern, AI and full-stack, reporting directly to the '
+                    'Managing Director.',
+                    'Remote, at least **45 hours a week** during the extension, alongside classes.',
+                    'Three projects: Needle, navigatehr.in with its Navigate Wisdom blog, and '
+                    'loanswithppfs.com.'])],
+        next='What exactly was expected of me, and did I deliver it?'),
+    5: dict(
+        sec=55,
+        point='Each expectation has a delivered result next to it.',
+        open=['On the left is what the role expected. I will put what I delivered next to each.'],
+        clicks=[('Testing, cost, documentation', [
+                    'Every change was checked against a **fixed reference set**, and changes were '
+                    'reversible.',
+                    "Needle's AI cost came down from about ₹1.5 lakh to **about ₹2,500 a month**.",
+                    'Decisions went into a numbered decision log, with handover notes at the end.']),
+                ('Websites, hours, confidentiality', [
+                    'navigatehr.in went live on **5 July**; both sites were maintained to '
+                    '16 November.',
+                    'Needle went from prototype to **real users in two weeks**: the live pilot '
+                    'began on 24 July.',
+                    '**Login-based access**: only authorised recruiters reach the platform and its '
+                    'data.']),
+                ('The outcome', [
+                    'The company recorded the results in its **letter of 28 July** and extended '
+                    'the internship by three months.'])],
+        next='Here is how those 21 weeks unfolded.'),
+    6: dict(
+        sec=60,
+        point='Six phases. The biggest result, the cost cut, came late, in weeks 13 to 17.',
+        open=['Each segment of the bar is as long as its phase.'],
+        clicks=[('Weeks 1 to 3: websites', [
+                    'The three websites, redesigned and built; navigatehr.in went live on '
+                    '**5 July**.']),
+                ('Weeks 4 and 5: Needle', [
+                    'Prototype, reference set, decision log, then the two-stage pipeline and the '
+                    'production app. **Live pilot from 24 July.**']),
+                ('Weeks 6 to 8: the pilot', [
+                    'Bugs from real use fixed, screens reworked round by round, a newer model '
+                    'tested before adopting it. Initial term ended 16 August.']),
+                ('Weeks 9 to 12: the extension', [
+                    'Features the pilot asked for, a cost review from real usage, and the start of '
+                    'the memory data files.']),
+                ('Weeks 13 to 17: cost (the gold segment)', [
+                    'BM25 and vector hybrid retrieval, reworked storage and indexing: the monthly AI '
+                    'cost fell by **about 98%**.']),
+                ('Weeks 18 to 21: handover', [
+                    "Supported the pilot's close, stabilised the platform, documented it and "
+                    'handed over by **16 November**.'])],
+        next='Now the main project, Needle.'),
+    7: dict(
+        sec=45,
+        point='The job was never just "build an AI". It was reliability, responsibility and cost, '
+              'with people deciding.',
+        open=["Needle is the company's internal platform for finding suitable candidates faster.",
+              'I started it on **13 July** as a Streamlit prototype of a résumé matcher.'],
+        clicks=[('The problem statement', [
+                    'Reliable, responsible, affordable every day, and **final decisions left to '
+                    'people**.']),
+                ('Human in the loop', [
+                    'The AI suggests, **the recruiter decides**, and outcomes are fed back.',
+                    'Needle only shortens the first reading of profiles.']),
+                ('Five objectives', [
+                    'More work in the same time, better and more consistent results, an everyday '
+                    'running cost.',
+                    'A secured production version with its live pilot, and sound testing and '
+                    'documentation throughout.'])],
+        careful='Needle is under an NDA. Say no more about it than the report does.',
+        next='So how does Needle actually find candidates?'),
+    8: dict(
+        sec=60,
+        point='Cheap methods read the whole pool; the expensive language model reads only a '
+              'short list.',
+        clicks=[('The input', [
+                    'The recruiter enters a job description.']),
+                ('Stage 1: the whole pool', [
+                    'Candidate data is pre-processed **once** into memory data files.',
+                    'Hybrid retrieval ranks the whole pool cheaply: **BM25**, a classical '
+                    'keyword-ranking method, catches exact skills; **vector search** catches '
+                    'meaning.',
+                    'The box heights show how much candidate data each step handles.']),
+                ('Stage 2: the shortlist', [
+                    'Only a short list goes to the **language model**, through the Gemini API.']),
+                ('The decision', [
+                    'The recruiter makes the final call.']),
+                ('Three design choices', [
+                    'Two search methods that cover each other: keywords and meaning.',
+                    'Process data once, not for every search.',
+                    'Test every change against a **fixed reference set** before adopting it.'])],
+        careful='Stay at the level of detail in the report: method names, no code or data.',
+        next='And this design is what brought the cost down.'),
+    9: dict(
+        sec=55,
+        point='About ₹1.5 lakh a month became about ₹2,500, without losing quality.',
+        open=["This is Needle's monthly AI running cost, measured from real usage."],
+        clicks=[('The bars', [
+                    'The first approach, in week 4, sent résumés to the language model for every '
+                    'search: **about ₹1.5 lakh a month**.',
+                    'After the work in weeks 12 to 17: **about ₹2,500**. The second bar is that '
+                    'thin.']),
+                ('About 98% lower', [
+                    'Roughly 98% lower, and it still matches against the **whole candidate '
+                    'database**.']),
+                ('How it got there', [
+                    'Week 5: the two-stage pipeline cut compute per search by **more than 95%**. '
+                    "The company recorded this in its letter of 28 July.",
+                    'Weeks 12 to 17: memory data files with BM25 and vector search.']),
+                ('The quality guard', [
+                    "My mentor's condition: **no loss in quality**. Every step was checked "
+                    'against the reference set.'])],
+        next="My second project was the company's web presence."),
+    10: dict(
+        sec=50,
+        point='Three real, live sites. These are screenshots, not mock-ups.',
+        open=['Screenshots of the live sites, taken on 4 December 2026.'],
+        clicks=[('navigatehr.in', [
+                    'Designed in Figma, built in React: an editorial, magazine-style layout.',
+                    'Four brand colours, navy, crimson, gold and warm ivory, in an **80/15/5** '
+                    'proportion; motion with Framer Motion.',
+                    'Live since **5 July 2026**.']),
+                ('Navigate Wisdom', [
+                    'The blog. Staff write in WordPress; articles appear in the site\'s own design, '
+                    'with real comments and reactions. Live by 4 July.']),
+                ('loanswithppfs.com', [
+                    'For Loans with PPFS, a loan facilitation business in Gujarat with bank '
+                    'tie-ups.',
+                    'Same section-by-section design and review cycle; maintained to 16 November.']),
+                ('Headless WordPress', [
+                    'WordPress is only the editor. The React site fetches the articles through the '
+                    '**REST API**.',
+                    'So staff publish without needing a developer.'])],
+        next='Going live is where the real problems showed up.'),
+    11: dict(
+        sec=60,
+        point='Live servers fail in ways testing does not show. Find the cause before fixing.',
+        open=['On the right is the enquiry form on navigatehr.in. It went live on 5 July.'],
+        clicks=[('Problem 1', [
+                    'The form failed: a validation pattern did not compile on the server\'s newer '
+                    '**PHP 8.4**. Fixed.']),
+                ('Problem 2', [
+                    'The form seemed to hang: the server\'s mail function took **about 20 '
+                    'seconds** to respond. Fixed.']),
+                ('Problem 3', [
+                    'Real enquiries were rejected as spam: browser **autofill** filled the hidden '
+                    'honeypot field meant to catch bots.',
+                    'Fixed, and the form was confirmed working end to end.']),
+                ('Problem 4, a little later', [
+                    'The blog editor and image picker stopped working.',
+                    'A **Content Security Policy** header for the main site also applied to the '
+                    'WordPress admin area. I specified a fix that limits it to the public site.']),
+                ('The lesson', [
+                    'The causes were in unexpected places: a server setting and a browser '
+                    'feature. **Patience and a methodical approach** found them.'])],
+        careful='Problem 4: say the fix was specified, not that it was applied.',
+        next='So what did my mentor make of all this?'),
+    12: dict(
+        sec=45,
+        point='The feedback came as standards and decisions, not just comments.',
+        clicks=[('Websites and the pilot', [
+                    'He reviewed every section of both websites himself and asked for redesigns '
+                    'until each matched his vision. Many rounds ran late into the night.',
+                    'He chose to judge Needle on **real hiring work**, through a three-month '
+                    'pilot.']),
+                ('The letter and the bar', [
+                    "The company's letter of 28 July recorded the two-stage pipeline, the saving "
+                    'of more than 95% per search and the production launch.',
+                    'His condition for the cost work: **no loss in quality**. He extended my '
+                    'internship by three months.']),
+                ('What comes next', [
+                    'Complete the pilot evaluation, then build the features it asked for, such as '
+                    'the e-mail integration with OAuth 2.0 sign-in.',
+                    'Bias and fairness reviews, and DPDP Act practices for consent, retention and '
+                    'deletion.',
+                    'Faster, more accessible websites. For me: machine learning engineering, data '
+                    'analysis and software engineering.'])],
+        next='Where did the classroom come in?'),
+    13: dict(
+        sec=50,
+        point='Economics, not just engineering, decided how Needle was built.',
+        open=['One idea from microeconomics did more work than any library: **usage-priced AI is '
+              'a variable cost**, so the architecture decides the running cost.'],
+        clicks=[('Cost and statistics', [
+                    'Cost concepts framed the ₹1.5 lakh problem.',
+                    'Statistics taught me to **measure from real use**, not estimate.']),
+                ('Experiments and evaluation', [
+                    'Controlled comparison is how I tested every change against a fixed '
+                    'reference set; the pilot is the real-world test.',
+                    'Model evaluation decided whether to adopt a newer model version.']),
+                ('Programming and ethics', [
+                    'Programming and databases met messy real data.',
+                    'Ethics and data protection became daily practice, because résumés hold '
+                    '**personal data**.'])],
+        next="It wasn't all smooth, though."),
+    14: dict(
+        sec=45,
+        point='The hardest part was keeping three live systems running at once.',
+        clicks=[('Challenges', [
+                    'Three live systems, 45 hours a week from home alongside classes.',
+                    'Requirements as calls and voice notes, late-night redesign rounds, and '
+                    'back-end work with nothing visible to show.']),
+                ('Opportunities', [
+                    'Owning an AI platform in a live pilot, launching two public websites, and '
+                    'working directly with the Managing Director.']),
+                ('Learnings', [
+                    '**Ownership**: when a system is live, the job includes testing before release '
+                    'and fixing quickly after it.',
+                    'Reliability and communication matter as much as technical skill.'])],
+        next='So what did I actually contribute?'),
+    15: dict(
+        sec=45,
+        point="Five objectives delivered. One is in pilot, and I won't claim its result early.",
+        clicks=[('Cost, quality, production', [
+                    'Cost: about ₹1.5 lakh down to about ₹2,500 a month.',
+                    'Quality: more consistent results through the reference set and rework.',
+                    'Production: live since 24 July, with login-based access.']),
+                ('Documentation and the websites', [
+                    'A numbered decision log and handover notes; the websites built, launched and '
+                    'maintained.']),
+                ('The one still in pilot', [
+                    '"More work in the same time" matters most to the company, and it is **still '
+                    'in pilot**.',
+                    "Its effect on hiring will be known only from the company's evaluation."])],
+        next='Looking back critically.'),
+    16: dict(
+        sec=45,
+        point='Not everything went to plan. What I did about it is where I grew.',
+        clicks=[('Cost and rework', [
+                    'My first design was too costly, about ₹1.5 lakh a month. Measuring real usage '
+                    'in week 4 showed it early.',
+                    'Some logic had to be reworked over several rounds, each checked against the '
+                    'reference set.']),
+                ('Bugs and a hard-to-describe vision', [
+                    'Bugs appeared once recruiters used Needle, so I made changes **reversible** '
+                    'and rolled back those that affected live records.',
+                    "My mentor's vision was hard to put into words, so I **showed working "
+                    'screens** and improved them round by round.']),
+                ('Still open', [
+                    "The pilot's effect on hiring, the e-mail integration, bias reviews and DPDP "
+                    'Act practices.']),
+                ('How I grew', [
+                    'Technical: running an AI platform and two websites at once.',
+                    'Professional: patience and plain-language updates. Personal: discipline at '
+                    '45 hours a week alongside classes, and a clearer career direction.'])],
+        next='To close.'),
+    17: dict(
+        sec=15,
+        point='End on the lesson, then take questions.',
+        open=['The value of technology in a business depends as much on **the discipline around '
+              'it** as on the technology itself: testing before adopting, working carefully, '
+              'protecting data and communicating clearly.',
+              "Thank you. I'm happy to take questions."]),
 }
 
 
 def main():
-    if not (TEMPLATE and ICON_DIR and OUT):
-        raise SystemExit('usage: build_progress_deck.py <template.pptx> <icons_dir> <out.pptx>')
-    missing = [(n, c) for c, names in ((WHITE, ICONS_WHITE), (NAVY, ICONS_NAVY)) for n in names
-               if not os.path.exists(icon_file(n, c))]
-    if missing:
-        js = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'render_icons.js')
-        cmds = '\n'.join(f'  node {js} {ICON_DIR} {c} ' + ' '.join(n for n, cc in missing if cc == c)
-                         for c in sorted({c for _, c in missing}))
-        raise SystemExit(f'{len(missing)} icons missing. Make them with (NODE_PATH set to a '
-                         f'node_modules with react, react-dom, react-icons and sharp):\n{cmds}')
+    if not (TEMPLATE and OUT):
+        raise SystemExit('usage: build_progress_deck.py <template.pptx> <out.pptx>')
     prs = Presentation(TEMPLATE)
     if len(prs.slides) != 2:
         raise SystemExit('expected the two-slide template (title and agenda)')
@@ -1143,7 +1710,8 @@ def main():
     prs.core_properties.author = 'Abhimanyu Sharma'
     prs.core_properties.last_modified_by = 'Abhimanyu Sharma'
     prs.save(OUT)
-    print(f'{OUT}: {len(prs.slides)} slides')
+    total = sum(n['sec'] for n in NOTES.values())
+    print(f'{OUT}: {len(prs.slides)} slides, about {mmss(total)} of speaking')
 
 
 if __name__ == '__main__':

@@ -1,13 +1,15 @@
-/* Take the website screenshots for Appendix 2, as listed in content/screenshots.json.
+/* Take the website screenshots listed in a JSON file: content/screenshots.json for Appendix 2
+ * of the report, or content/deck_screenshots.json for Progress Presentation 1.
  *
  * Usage (from the internship-report folder):
  *   node tools/take_screenshots.js content/screenshots.json
+ *   node tools/take_screenshots.js content/deck_screenshots.json
  *
  * Needs Node.js with playwright and its Chromium. For each figure it opens `url` in a window of
  * `viewport` CSS pixels at device scale `scale`, waits for the page to settle, scrolls the
  * section whose heading contains `scroll_to` (if given) to the top of the window, and saves a
- * JPEG at `image`, relative to the JSON file's folder. fix_report.py then puts each image in the
- * box above its caption.
+ * JPEG at `image`, relative to the JSON file's folder. For the report, fix_report.py then puts
+ * each image in the box above its caption; build_progress_deck.py places the deck's own.
  */
 'use strict';
 const fs = require('fs');
@@ -38,7 +40,9 @@ const [width, height] = cfg.viewport;
           const h = [...document.querySelectorAll('h1, h2, h3')].find((n) => n.textContent.includes(t));
           if (!h) return false;
           const sec = h.closest('section') || h;
-          window.scrollTo(0, sec.getBoundingClientRect().top + window.scrollY);
+          // scrollIntoView also works on pages that scroll an inner container, not the window
+          // (navigatehr.in does)
+          sec.scrollIntoView({ block: 'start', behavior: 'instant' });
           return true;
         }, fig.scroll_to);
         if (!found) throw new Error(`no heading containing "${fig.scroll_to}" on ${fig.url}`);

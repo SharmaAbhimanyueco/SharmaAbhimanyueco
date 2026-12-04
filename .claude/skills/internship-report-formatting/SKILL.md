@@ -1,6 +1,6 @@
 ---
 name: internship-report-formatting
-description: Reformat a CHRIST (Deemed to be University) Pune Lavasa BSc internship or industry-project report (.docx) to match a reference report on the same college template. The report's text is not changed. The skill also adds an SDG Alignment chapter and week-wise progress reports (Appendix 2), fills the Appendix 2 screenshot boxes from the live websites, builds the final presentation and puts a QR code to it in Appendix 3, builds a progress presentation on the department's .pptx template mapped to its rubric, and recomputes the contents page numbers from a rendered PDF. Use when asked to compare an internship report with a reference report side by side, fix its formatting, apply "the exact formatting rules", add SDG alignment or progress reports, add website screenshots or photos to the report, make the final presentation or attach a QR code to it, make a progress presentation from a template and rubric, or rebuild the report after edits.
+description: Reformat a CHRIST (Deemed to be University) Pune Lavasa BSc internship or industry-project report (.docx) to match a reference report on the same college template. The report's text is not changed. The skill also adds an SDG Alignment chapter and week-wise progress reports (Appendix 2), fills the Appendix 2 screenshot boxes from the live websites, builds the final presentation and puts a QR code to it in Appendix 3, builds a progress presentation on the department's .pptx template mapped to its rubric, with click-by-click animations, transitions and formatted speaker notes, and recomputes the contents page numbers from a rendered PDF. Use when asked to compare an internship report with a reference report side by side, fix its formatting, apply "the exact formatting rules", add SDG alignment or progress reports, add website screenshots or photos to the report, make the final presentation or attach a QR code to it, make a progress presentation from a template and rubric, add animations, transitions or speaker notes to it, make it look less generic, or rebuild the report after edits.
 ---
 
 # Internship report formatting
@@ -16,13 +16,12 @@ Everything this skill needs is in `internship-report/` at the repository root:
 | `tools/content_check.py` | Proves the text was not changed |
 | `tools/analysis/` | Dumps formatting, renders pages side by side and measures layout |
 | `content/*.json` | Text of the SDG chapter, the progress reports and the Appendix 3 QR page, and the list of Appendix 2 screenshots |
-| `tools/take_screenshots.js` | Takes the website screenshots listed in `content/screenshots.json` (Playwright), into `content/screenshots/` |
+| `tools/take_screenshots.js` | Takes the website screenshots listed in a JSON file (Playwright), into `content/screenshots/`: `content/screenshots.json` for the report, `content/deck_screenshots.json` for the progress deck |
 | `tools/build_deck.js` | Builds the final presentation with pptxgenjs (structured deck, speaker notes) |
 | `tools/make_qr.py` | Makes a QR code PNG and checks that it decodes back to its URL |
 | `presentation/` | The deck, its PDF, slide images and the README page that the QR codes open |
-| `tools/build_progress_deck.py` | Builds Progress Presentation 1 with python-pptx on a copy of the department's template |
-| `tools/render_icons.js` | Renders Lucide icons to PNG for `build_progress_deck.py`, which prints the commands when icons are missing |
-| `progress-presentation-1/` | The progress deck, its PDF, slide images and a README that maps the rubric to the slides |
+| `tools/build_progress_deck.py` | Builds Progress Presentation 1 with python-pptx on a copy of the department's template, with click-by-click animations, transitions and formatted speaker notes |
+| `progress-presentation-1/` | The progress deck, its PDF, slide images and a README with a rehearsal plan and the rubric-to-slide map |
 
 ## Workflow
 
@@ -103,6 +102,37 @@ Everything this skill needs is in `internship-report/` at the repository root:
       wraps the labels.
     - Validate with `validate.py deck.pptx --original <template.pptx>`, look at every slide,
       and publish the deck in its own folder, as for the final presentation.
+    - **Design.** No icons and no grids of cards. Use split layouts, type, thin rules, real
+      screenshots of the live sites (`content/deck_screenshots.json`), a timeline drawn to
+      scale, a native chart and big numbers in the template's Archivo Narrow. Darken the
+      template's gold to `8A6A2A` for small text.
+    - **Click-by-click builds.** Add each click's shapes inside `with r.click():`, and a later
+      step of the same click inside `with r.then():`. Shapes added outside a block are there
+      from the start. The script writes PowerPoint's own timing XML: one main sequence, one par
+      per click, and the entrance effects Fade (preset 10), Wipe from left (22, subtype 8) and
+      Float In (42). The build list has entries for text shapes and charts only, never for
+      groups, pictures or lines. Group the shapes that should appear together.
+    - **Transitions.** Wipe from the left (`<p:wipe dir="r"/>`) on the first slide of each
+      agenda section, and fade elsewhere.
+    - **Speaker notes.** Each slide has:
+      - a timing line with the running total;
+      - a key point;
+      - what to say as the slide opens;
+      - one CLICK cue per click;
+      - a "Careful" line where the NDA or a claim needs care;
+      - a lead-in to the next slide.
+
+      The build stops when a slide's cues and clicks differ in number. On each notes page,
+      the slide picture is moved up and the notes body enlarged, so long notes still fit when
+      printed.
+    - **Check the animations without PowerPoint.** Convert the deck to .odp with LibreOffice
+      and read `content.xml`. You should find `ooo-entrance-wipe` with `from-left`, and
+      node types `on-click`, `with-previous` and `after-previous`. To render the state after
+      click k, delete the shapes of later clicks from a copy. Export the notes pages to PDF
+      (`ExportNotesPages`) to check that the notes fit.
+    - **Line breaks.** The script's `tidy()` puts no-break spaces in dates, "Mr. Name",
+      "₹1.5 lakh" and "Week 4". Keep a hyphenated word such as "e-mail" away from the end of a
+      line.
 
 11. **Website screenshots in Appendix 2, when asked.**
     - List them in `content/screenshots.json`. A figure whose caption is already in the report
@@ -187,3 +217,5 @@ top.
 - **Page numbers.** Headers must use only the PAGE field. Look for digits typed next to it.
 - **Tabs, not spaces.** Align with a right tab at the text width: 9026 twips on A4 with
   2.54 cm margins.
+- **Pages that scroll an inner container.** On navigatehr.in, `window.scrollTo` does nothing.
+  `take_screenshots.js` scrolls the section into view with `scrollIntoView` instead.

@@ -1,0 +1,20 @@
+{
+  "captured": "4 December 2026",
+  "viewport": [1440, 780],
+  "scale": 1.5,
+  "jpeg_quality": 90,
+  "figures": [
+    {
+      "caption": "Slide 3: AI Solutions section of navigatehr.in",
+      "url": "https://navigatehr.in/",
+      "scroll_to": "Intelligent Technology Built",
+      "image": "screenshots/deck_navigatehr_ai_solutions.jpg"
+    },
+    {
+      "caption": "Slide 11: enquiry form on navigatehr.in",
+      "url": "https://navigatehr.in/",
+      "scroll_to": "Start a Conversation",
+      "image": "screenshots/deck_navigatehr_enquiry_form.jpg"
+    }
+  ]
+}
