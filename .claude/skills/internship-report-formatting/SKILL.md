@@ -1,6 +1,6 @@
 ---
 name: internship-report-formatting
-description: Reformat a CHRIST (Deemed to be University) Pune Lavasa BSc internship or industry-project report (.docx) to match a reference report on the same college template. The report's text is not changed. The skill also adds an SDG Alignment chapter and week-wise progress reports (Appendix 2), builds the final presentation and puts a QR code to it in Appendix 3, builds a progress presentation on the department's .pptx template mapped to its rubric, and recomputes the contents page numbers from a rendered PDF. Use when asked to compare an internship report with a reference report side by side, fix its formatting, apply "the exact formatting rules", add SDG alignment or progress reports, make the final presentation or attach a QR code to it, make a progress presentation from a template and rubric, or rebuild the report after edits.
+description: Reformat a CHRIST (Deemed to be University) Pune Lavasa BSc internship or industry-project report (.docx) to match a reference report on the same college template. The report's text is not changed. The skill also adds an SDG Alignment chapter and week-wise progress reports (Appendix 2), fills the Appendix 2 screenshot boxes from the live websites, builds the final presentation and puts a QR code to it in Appendix 3, builds a progress presentation on the department's .pptx template mapped to its rubric, and recomputes the contents page numbers from a rendered PDF. Use when asked to compare an internship report with a reference report side by side, fix its formatting, apply "the exact formatting rules", add SDG alignment or progress reports, add website screenshots or photos to the report, make the final presentation or attach a QR code to it, make a progress presentation from a template and rubric, or rebuild the report after edits.
 ---
 
 # Internship report formatting
@@ -15,7 +15,8 @@ Everything this skill needs is in `internship-report/` at the repository root:
 | `tools/build.sh` | Full build. Repeats until the contents page numbers stop changing. |
 | `tools/content_check.py` | Proves the text was not changed |
 | `tools/analysis/` | Dumps formatting, renders pages side by side and measures layout |
-| `content/*.json` | Text of the SDG chapter, the progress reports and the Appendix 3 QR page |
+| `content/*.json` | Text of the SDG chapter, the progress reports and the Appendix 3 QR page, and the list of Appendix 2 screenshots |
+| `tools/take_screenshots.js` | Takes the website screenshots listed in `content/screenshots.json` (Playwright), into `content/screenshots/` |
 | `tools/build_deck.js` | Builds the final presentation with pptxgenjs (structured deck, speaker notes) |
 | `tools/make_qr.py` | Makes a QR code PNG and checks that it decodes back to its URL |
 | `presentation/` | The deck, its PDF, slide images and the README page that the QR codes open |
@@ -103,6 +104,19 @@ Everything this skill needs is in `internship-report/` at the repository root:
     - Validate with `validate.py deck.pptx --original <template.pptx>`, look at every slide,
       and publish the deck in its own folder, as for the final presentation.
 
+11. **Website screenshots in Appendix 2, when asked.**
+    - List them in `content/screenshots.json`. A figure whose caption is already in the report
+      fills that box; a new caption gets a new box and caption after the last one.
+    - The network may block the sites. Ask for the sites' hosts first. Then load each page,
+      list the failed requests, and ask for the hosts that serve its images:
+      navigatehr.in loads its photos from images.unsplash.com. A blocked analytics script
+      (img1.wsimg.com) does not matter.
+    - Take them with `tools/take_screenshots.js`. A 1440 × 780 window fits the box shape.
+      Look at every image, then rebuild.
+    - `content_check.py` must show only the new captions and changed contents page numbers.
+      Render the screenshot pages. Check that each box is on the page of its caption and that
+      the Appendix 3 QR code still decodes.
+
 ## Content schemas
 
 `content/sdg_alignment.json`:
@@ -127,6 +141,20 @@ Everything this skill needs is in `internship-report/` at the repository root:
                             {"heading": "Technical Skills:", "bullets": ["…"]},
                             {"heading": "Practical Exposure:", "bullets": ["…"]}]}]}
 ```
+
+`content/screenshots.json` (optional; without it the Appendix 2 boxes stay empty):
+
+```json
+{"captured": "4 December 2026", "viewport": [1440, 780], "scale": 1.5, "jpeg_quality": 90,
+ "width_cm": 15.0, "padding_cm": 0.4,
+ "figures": [{"caption": "Figure A2.1: Home page of navigatehr.in", "url": "https://navigatehr.in/",
+              "image": "screenshots/a2_1_navigatehr_home.jpg"},
+             {"caption": "Figure A2.4: Enquiry form on loanswithppfs.com", "url": "https://loanswithppfs.com/",
+              "scroll_to": "Take a seat", "image": "screenshots/a2_4_loanswithppfs_form.jpg"}]}
+```
+
+`scroll_to` is text in a heading: the window is scrolled so that heading's section is at the
+top.
 
 `content/appendix3.json` (optional; without it Appendix 3 keeps only its heading):
 

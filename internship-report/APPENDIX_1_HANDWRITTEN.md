@@ -223,9 +223,9 @@ These are not for your handwriting:
 
 - **"Internal Guide:" in each progress report (Appendix 2).** Your internal guide fills this in.
   The reference report leaves it blank too.
-- **The two boxes at the end of Appendix 2.** They are captioned "Figure A2.1: Home page of
-  navigatehr.in" and "Figure A2.2: Navigate Wisdom blog on navigatehr.in". Paste a printed
-  screenshot of each.
+- **The screenshot boxes at the end of Appendix 2.** They now hold screenshots of navigatehr.in,
+  the Navigate Wisdom blog and loanswithppfs.com, which print with the report. Nothing needs to
+  be pasted in.
 - **Appendix 3: Final Presentation Slides.** This page now has a QR code that opens your slides,
   so nothing needs to be written or inserted there. If your department wants the slides on
   paper as well, print them from [`presentation/`](presentation) and add them after this page.

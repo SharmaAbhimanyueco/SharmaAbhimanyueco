@@ -20,7 +20,7 @@ department's template and mapped to its rubric.
 
 | Path | What it is |
 |---|---|
-| [`report/Internship_Report_Abhimanyu_Sharma.docx`](report/Internship_Report_Abhimanyu_Sharma.docx) | The corrected report in Word format, 66 pages |
+| [`report/Internship_Report_Abhimanyu_Sharma.docx`](report/Internship_Report_Abhimanyu_Sharma.docx) | The corrected report in Word format, 67 pages |
 | [`report/Internship_Report_Abhimanyu_Sharma.pdf`](report/Internship_Report_Abhimanyu_Sharma.pdf) | The same report as a PDF, rendered with LibreOffice |
 | [`FORMATTING_RULES.md`](FORMATTING_RULES.md) | The exact formatting rules for every section: fonts, sizes, spacing, indents, tables, headers and footers |
 | [`FIXES.md`](FIXES.md) | What was wrong, section by section, how each problem was fixed, and nine points to check before submitting |
@@ -28,9 +28,9 @@ department's template and mapped to its rubric.
 | [`APPENDIX_1_HANDWRITTEN.md`](APPENDIX_1_HANDWRITTEN.md) | The text to write by hand in the five Appendix 1 reflection boxes, with how much fits on each page |
 | [`presentation/`](presentation) | The final presentation: 18 slides as a PowerPoint file and a PDF, and a page that shows every slide. The QR codes in Appendix 3 and on the last slide open this page. |
 | [`progress-presentation-1/`](progress-presentation-1) | Progress Presentation 1 on the department's template: 17 slides as a PowerPoint file and a PDF, and a page that shows every slide and which slides answer each rubric criterion |
-| [`content/`](content) | The new text: `sdg_alignment.json` (chapter 4), `progress_reports.json` (Appendix 2), and `appendix3.json` with `presentation_qr.png` (Appendix 3) |
+| [`content/`](content) | The new text and pictures: `sdg_alignment.json` (chapter 4), `progress_reports.json` (Appendix 2), `screenshots.json` with the website screenshots in `screenshots/` (end of Appendix 2), and `appendix3.json` with `presentation_qr.png` (Appendix 3) |
 | [`source/`](source) | The original report, untouched |
-| [`tools/`](tools) | The scripts that build and check the report; `build_deck.js` and `make_qr.py` for the final presentation and its QR code; `build_progress_deck.py` and `render_icons.js` for Progress Presentation 1 |
+| [`tools/`](tools) | The scripts that build and check the report; `take_screenshots.js` for the website screenshots; `build_deck.js` and `make_qr.py` for the final presentation and its QR code; `build_progress_deck.py` and `render_icons.js` for Progress Presentation 1 |
 
 ## What changed
 
@@ -54,8 +54,15 @@ department's template and mapped to its rubric.
   5. BM25 and hybrid retrieval, which brought the AI cost down from about ₹1.5 lakh to about
      ₹2,500 a month;
   6. stabilisation and handover.
+- **Website screenshots.** The two boxes at the end of Appendix 2, which the original left
+  empty, now show the navigatehr.in home page (Figure A2.1) and the Navigate Wisdom blog
+  (Figure A2.2). Two new boxes in the same format show the loanswithppfs.com home page
+  (Figure A2.3) and its enquiry form (Figure A2.4). They were taken from the live sites on
+  4 December 2026.
 - **Appendix 3.** A QR code that opens the final presentation, with a line saying what it opens
-  and the URL as a link. The report is still 66 pages.
+  and the URL as a link.
+
+The report is 67 pages. The loanswithppfs.com screenshots added one page before Appendix 3.
 
 [FIXES.md](FIXES.md) lists every change.
 
@@ -91,6 +98,23 @@ Then regenerate the readable copy:
 ```bash
 python3 tools/progress_md.py content/progress_reports.json PROGRESS_REPORT.md
 ```
+
+### Retaking the website screenshots
+
+`content/screenshots.json` lists the four screenshots: the caption each one goes above, the page
+address and the image file. To take them again, for example after a site changes, run this from
+this folder:
+
+```bash
+node tools/take_screenshots.js content/screenshots.json
+```
+
+It needs Node.js with Playwright and its Chromium, and a network that reaches the sites and
+images.unsplash.com, where navigatehr.in keeps its photos. Each screenshot is a 1440 × 780
+desktop window, which fits the shape of the boxes. Then rebuild the report.
+
+`tools/fix_report.py` puts each image in the box above its caption. A caption the original does
+not have, such as Figures A2.3 and A2.4, gets a new box in the same format after the last one.
 
 ## Checking a build
 
@@ -206,7 +230,7 @@ in this repository.
 Before presenting:
 
 - **Show a sample.** The technical-content criterion asks for samples or demos. Open
-  navigatehr.in during slide 10, or add screenshots of the websites to it.
+  navigatehr.in during slide 10, or add the website screenshots in `content/screenshots/` to it.
 - **Check the NDA.** Slides 7 to 9 name BM25, vector search, the Gemini API and the cost
   figures, at the level the report gives them. Confirm with the company that this is fine to
   show.
@@ -228,6 +252,5 @@ unchanged on purpose:
 - 16 vs 18 August as the end of the first term;
 - the missing department line on the cover;
 - Appendix 3, which has a QR code instead of printed slides;
-- the empty screenshot boxes;
 - the NDA scope;
-- two other points.
+- three other points.

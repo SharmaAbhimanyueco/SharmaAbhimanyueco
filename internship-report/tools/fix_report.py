@@ -9,6 +9,9 @@ Copies <in_unpacked> (an unzipped .docx) to <out_unpacked> and edits it there:
   * rebuilds the table of contents with tab-aligned page numbers and links;
   * inserts "4. SDG Alignment" (content_dir/sdg_alignment.json) and renumbers the two chapters
     after it; inserts the progress reports (content_dir/progress_reports.json) into Appendix 2;
+  * if content_dir/screenshots.json exists, puts each website screenshot it lists into the box
+    above its "Figure A2.n:" caption in Appendix 2, adding a box and caption after the last one
+    for a figure the original has no box for (take_screenshots.js makes the images);
   * if content_dir/appendix3.json exists, puts its QR code (a PNG in content_dir), a line of
     text and the linked URL under the Appendix 3 heading.
 Page numbers for the contents page and the lists of figures and tables come from pages.json
@@ -215,6 +218,37 @@ def has_drawing(p):
 
 def has_num(p):
     return p.find(q('pPr') + '/' + q('numPr')) is not None
+
+
+def strip_para_ids(el):
+    """Remove Word's paragraph ids from a copied element, so the copy does not repeat them."""
+    w14 = 'http://schemas.microsoft.com/office/word/2010/wordml'
+    for p in el.iter(q('p')):
+        for a in ('paraId', 'textId'):
+            p.attrib.pop('{%s}%s' % (w14, a), None)
+    return el
+
+
+def image_size(data):
+    """(width, height) in pixels of a PNG or JPEG file, from its bytes."""
+    if data[:8] == b'\x89PNG\r\n\x1a\n':
+        return int.from_bytes(data[16:20], 'big'), int.from_bytes(data[20:24], 'big')
+    if data[:2] != b'\xff\xd8':
+        raise ValueError('only PNG and JPEG pictures are supported')
+    i = 2
+    while i + 9 < len(data):
+        if data[i] != 0xFF:
+            raise ValueError('corrupt JPEG')
+        marker = data[i + 1]
+        if marker == 0xFF:                                   # fill byte
+            i += 1
+        elif marker == 0x01 or 0xD0 <= marker <= 0xD9:       # markers without a length
+            i += 2
+        elif 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):   # start of frame
+            return int.from_bytes(data[i + 7:i + 9], 'big'), int.from_bytes(data[i + 5:i + 7], 'big')
+        else:
+            i += 2 + int.from_bytes(data[i + 2:i + 4], 'big')
+    raise ValueError('JPEG without a frame header')
 
 
 def spaces_to_tab(p):
@@ -721,7 +755,7 @@ def main():
     set_el(m, 'szCs', RPR, {'val': 2})
     fmt_table(t1, cell_sz=None)
     set_el(rows[1].find(q('trPr')), 'trHeight', TRPR, {'val': 11100, 'hRule': 'atLeast'})
-    r3 = copy.deepcopy(rows[1])
+    r3 = strip_para_ids(copy.deepcopy(rows[1]))
     set_el(r3.find(q('trPr')), 'trHeight', TRPR, {'val': 12400, 'hRule': 'atLeast'})
     rows[1].addnext(r3)
     for row in t1.findall(q('tr')):
@@ -732,7 +766,7 @@ def main():
         sep = frag(p_xml('', 0, 0, 20, 'left', page_break=True, rule='exact',
                          mark='<w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr>'))[0]
         prev.addnext(sep)
-        nt_ = copy.deepcopy(t1)
+        nt_ = strip_para_ids(copy.deepcopy(t1))
         hp = nt_.find(q('tr')).find('.//' + q('p'))
         for r in list(hp.findall(q('r'))):
             hp.remove(r)
@@ -805,50 +839,98 @@ def main():
                 heading(el, 1, page_break=True)
         el = el.getnext()
 
+    # ---------------------------------------------------------------- pictures: media part, relationship, run
+    rels_path = os.path.join(wd, '_rels', 'document.xml.rels')
+    REL = '{http://schemas.openxmlformats.org/package/2006/relationships}Relationship'
+    pic_ids = [max([int(e.get('id')) for e in body.iter('{%s}docPr' % WP)] or [0])]
+
+    def add_rel(kind, target, external=False):
+        rt = etree.parse(rels_path)
+        used = {e.get('Id') for e in rt.getroot()}
+        n = 1
+        while 'rId%d' % n in used:
+            n += 1
+        e = etree.SubElement(rt.getroot(), REL, Id='rId%d' % n, Type=R + '/' + kind, Target=target)
+        if external:
+            e.set('TargetMode', 'External')
+        rt.write(rels_path, xml_declaration=True, encoding='UTF-8', standalone=True)
+        return 'rId%d' % n
+
+    def picture_run(data, media, width_cm, descr, outline=None):
+        """An inline picture run width_cm wide, and its height in EMU. Writes word/media/<media>
+        and its relationship. outline is (hex colour, width in EMU) for a thin frame, or None."""
+        px_w, px_h = image_size(data)
+        os.makedirs(os.path.join(wd, 'media'), exist_ok=True)
+        open(os.path.join(wd, 'media', media), 'wb').write(data)
+        rid = add_rel('image', 'media/' + media)
+        cx = int(round(width_cm * 360000))           # 360000 EMU to the centimetre
+        cy = int(round(cx * px_h / px_w))
+        pic_ids[0] += 1
+        ln = ('<a:ln w="%d"><a:solidFill><a:srgbClr val="%s"/></a:solidFill></a:ln>' % (outline[1], outline[0])
+              if outline else '')
+        return ('<w:r><w:drawing><wp:inline xmlns:wp="%s" xmlns:a="%s" '
+                'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" '
+                'distT="0" distB="0" distL="0" distR="0"><wp:extent cx="%d" cy="%d"/>'
+                '<wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="%d" name="%s" descr="%s"/>'
+                '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>'
+                '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+                '<pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="%s"/><pic:cNvPicPr/></pic:nvPicPr>'
+                '<pic:blipFill><a:blip r:embed="%s"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+                '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="%d" cy="%d"/></a:xfrm>'
+                '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>%s</pic:spPr></pic:pic></a:graphicData>'
+                '</a:graphic></wp:inline></w:drawing></w:r>') % (
+            WP, A, cx, cy, pic_ids[0], media, escape(descr, {'"': '&quot;'}), media, rid, cx, cy, ln), cy
+
+    # ---------------------------------------------------------------- Appendix 2: website screenshots
+    shots_json = os.path.join(cdir, 'screenshots.json')
+    if os.path.exists(shots_json):
+        sc = json.load(open(shots_json, encoding='utf-8'))
+        caps, el = {}, shots.getnext()
+        while el is not None and not (el.tag == q('p') and ptext(el).strip().startswith('Appendix 3')):
+            if el.tag == q('p') and re.match(r'Figure A2\.\d+:', ptext(el).strip()):
+                caps[ptext(el).strip()] = el
+            el = el.getnext()
+        last_cap = list(caps.values())[-1]
+        assert last_cap.getprevious().tag == q('tbl'), 'expected a box (table) above each caption'
+        blank_box = strip_para_ids(copy.deepcopy(last_cap.getprevious()))
+        blank_cap = strip_para_ids(copy.deepcopy(last_cap))
+        pad = int(round(sc['padding_cm'] * 567))                     # 567 twips to the centimetre
+        for k, fig in enumerate(sc['figures'], 1):
+            cap = caps.get(fig['caption'])
+            if cap is None:                          # a figure the original has no box for
+                box, cap = copy.deepcopy(blank_box), copy.deepcopy(blank_cap)
+                for r in list(cap):
+                    if r.tag != q('pPr'):
+                        cap.remove(r)
+                cap.append(frag(r_xml(fig['caption']))[0])
+                caption(cap, 'Figure')
+                last_cap.addnext(box)
+                box.addnext(cap)
+                last_cap = cap
+            box = cap.getprevious()
+            assert box.tag == q('tbl'), fig['caption']
+            cell_p = box.find('.//' + q('p'))
+            for r in cell_p.findall(q('r')):
+                cell_p.remove(r)
+            data = open(os.path.join(cdir, fig['image']), 'rb').read()
+            run, cy = picture_run(data, 'appendix2_figure%d%s' % (k, os.path.splitext(fig['image'])[1]),
+                                  sc['width_cm'], 'Screenshot of %s, taken on %s' % (fig['url'], sc['captured']),
+                                  outline=('A6A6A6', 6350))
+            cell_p.append(frag(run)[0])
+            fmt_p(cell_p, keep_next=True)            # keep the box on the page of its caption
+            trpr = box.find(q('tr')).find(q('trPr'))
+            set_el(trpr, 'cantSplit', TRPR, {'val': 1})
+            set_el(trpr, 'trHeight', TRPR, {'val': cy // 635 + 2 * pad, 'hRule': 'atLeast'})
+
     # ---------------------------------------------------------------- Appendix 3: QR code to the slides
     a3_json = os.path.join(cdir, 'appendix3.json')
     if os.path.exists(a3_json):
         a3c = json.load(open(a3_json, encoding='utf-8'))
         a3 = find('Appendix 3: Final Presentation Slides')
-        media = 'presentation_qr.png'
         png = open(os.path.join(cdir, a3c['qr_image']), 'rb').read()
         assert png[:8] == b'\x89PNG\r\n\x1a\n', 'qr_image must be a PNG'
-        px_w, px_h = int.from_bytes(png[16:20], 'big'), int.from_bytes(png[20:24], 'big')
-        os.makedirs(os.path.join(wd, 'media'), exist_ok=True)
-        open(os.path.join(wd, 'media', media), 'wb').write(png)
-        rels_path = os.path.join(wd, '_rels', 'document.xml.rels')
-        rt = etree.parse(rels_path)
-        used = {e.get('Id') for e in rt.getroot()}
-
-        def new_rid():
-            n = 1
-            while 'rId%d' % n in used:
-                n += 1
-            used.add('rId%d' % n)
-            return 'rId%d' % n
-
-        img_rid, link_rid = new_rid(), new_rid()
-        rel = '{http://schemas.openxmlformats.org/package/2006/relationships}Relationship'
-        etree.SubElement(rt.getroot(), rel, Id=img_rid, Type=R + '/image', Target='media/' + media)
-        etree.SubElement(rt.getroot(), rel, Id=link_rid, Type=R + '/hyperlink', Target=a3c['url'],
-                         TargetMode='External')
-        rt.write(rels_path, xml_declaration=True, encoding='UTF-8', standalone=True)
-        cx = int(round(a3c['qr_width_cm'] * 360000))           # 360000 EMU to the centimetre
-        cy = int(round(cx * px_h / px_w))
-        doc_pr = 1 + max([int(e.get('id')) for e in body.iter('{%s}docPr' % WP)] or [0])
-        pic = ('<w:r><w:drawing><wp:inline xmlns:wp="%s" xmlns:a="%s" '
-               'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" '
-               'distT="0" distB="0" distL="0" distR="0"><wp:extent cx="%d" cy="%d"/>'
-               '<wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="%d" name="%s" descr="%s"/>'
-               '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>'
-               '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
-               '<pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="%s"/><pic:cNvPicPr/></pic:nvPicPr>'
-               '<pic:blipFill><a:blip r:embed="%s"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
-               '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="%d" cy="%d"/></a:xfrm>'
-               '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData>'
-               '</a:graphic></wp:inline></w:drawing></w:r>') % (
-            WP, A, cx, cy, doc_pr, media, escape('QR code: ' + a3c['url'], {'"': '&quot;'}), media,
-            img_rid, cx, cy)
+        pic, _ = picture_run(png, 'presentation_qr.png', a3c['qr_width_cm'], 'QR code: ' + a3c['url'])
+        link_rid = add_rel('hyperlink', a3c['url'], external=True)
         r20 = rpr_xml(20)
         link = '<w:hyperlink r:id="%s" w:history="1"><w:r>%s<w:t xml:space="preserve">%s</w:t></w:r></w:hyperlink>' % (
             link_rid, r20, escape(a3c['url']))

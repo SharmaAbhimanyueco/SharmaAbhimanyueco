@@ -214,6 +214,7 @@ chapters 5 and 6.
 | Paragraphs in the details table | 12 pt, 8 pt before, 3 pt after, line 1.0 |
 | Bullets in the details table | ● 12 pt, indent 0.89 cm with a 0.46 cm hanging indent, 0 pt before, 3 pt after, line 1.0 |
 | Supporting screenshots | "Supporting Screenshots" 12 pt bold, centred, on a new page. Captions "Figure A2.1: …" as for chapter figures. |
+| Screenshot boxes | One-cell table, full text width, 1 pt black border, content centred vertically. The screenshot is 15 cm wide, centred, with a 0.5 pt grey (A6A6A6) outline. The row is at least the picture's height plus 0.4 cm above and below, cannot break across pages, and keeps with its caption. Two boxes and captions to a page. |
 
 The reference's two progress tables are 16.51 cm wide: columns of 4.23 + 12.28 cm and
 4.59 + 11.92 cm. The corrected report keeps the same proportions inside its 15.92 cm text width

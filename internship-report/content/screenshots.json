@@ -1,0 +1,31 @@
+{
+  "captured": "4 December 2026",
+  "viewport": [1440, 780],
+  "scale": 1.5,
+  "jpeg_quality": 90,
+  "width_cm": 15.0,
+  "padding_cm": 0.4,
+  "figures": [
+    {
+      "caption": "Figure A2.1: Home page of navigatehr.in",
+      "url": "https://navigatehr.in/",
+      "image": "screenshots/a2_1_navigatehr_home.jpg"
+    },
+    {
+      "caption": "Figure A2.2: Navigate Wisdom blog on navigatehr.in",
+      "url": "https://navigatehr.in/navigate-wisdom",
+      "image": "screenshots/a2_2_navigate_wisdom.jpg"
+    },
+    {
+      "caption": "Figure A2.3: Home page of loanswithppfs.com",
+      "url": "https://loanswithppfs.com/",
+      "image": "screenshots/a2_3_loanswithppfs_home.jpg"
+    },
+    {
+      "caption": "Figure A2.4: Enquiry form on loanswithppfs.com",
+      "url": "https://loanswithppfs.com/",
+      "scroll_to": "Take a seat",
+      "image": "screenshots/a2_4_loanswithppfs_form.jpg"
+    }
+  ]
+}

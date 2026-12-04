@@ -152,13 +152,24 @@ The original had only the two screenshot boxes. Six progress reports covering 21
 added before them, in the reference's layout. The text is in `content/progress_reports.json`;
 a readable copy is in [PROGRESS_REPORT.md](PROGRESS_REPORT.md).
 
+The two screenshot boxes were empty in the original. They now show the navigatehr.in home page
+(Figure A2.1) and the Navigate Wisdom blog (Figure A2.2), as their captions say. Two boxes in
+the same format were added after them for loanswithppfs.com: its home page (Figure A2.3) and
+its enquiry form (Figure A2.4). Those two captions are the only new text.
+
+The screenshots were taken from the live sites on 4 December 2026, in a 1440 × 780 desktop
+window, with `tools/take_screenshots.js`. `content/screenshots.json` lists them. Each is 15 cm
+wide, centred in its box with a thin grey outline. Each box stays on the page of its caption,
+two boxes to a page. The layout is in [FORMATTING_RULES.md](FORMATTING_RULES.md) §15.
+
 ## Appendix 3: Final Presentation Slides
 
 The original had only the heading. It now has a line saying what the QR code opens, the QR code
 (5 cm) and the URL as a link. The QR code opens [`presentation/`](presentation), which shows
 every slide and has the slides as a PowerPoint file and a PDF. The layout is in
-[FORMATTING_RULES.md](FORMATTING_RULES.md) §16. The report is still 66 pages, and pages 1–65 are
-unchanged.
+[FORMATTING_RULES.md](FORMATTING_RULES.md) §16. Adding the QR code did not change the page count.
+The loanswithppfs.com screenshots later added one page before Appendix 3, so the report is now
+67 pages and the contents entry for Appendix 3 moved from page 25 to page 26.
 
 ## Deliberate differences from the reference
 
@@ -189,10 +200,10 @@ These are content questions, so they were left as they are.
    "School of Sciences"; this cover does not.
 5. **Appendix 1 heading.** The contents entry reads "Appendix 1: Learning and Reflection
    (Handwritten)"; the heading has no "(Handwritten)".
-6. **Unfinished appendices.** The two screenshot boxes in Appendix 2 (Figures A2.1 and A2.2)
-   are empty. Appendix 3 has a QR code to the slides instead of printed slides. If your
+6. **Appendix 3.** It has a QR code to the slides instead of printed slides. If your
    department wants the slides on paper, print them from [`presentation/`](presentation) and
-   add them after the QR code.
+   add them after the QR code. (The Appendix 2 screenshot boxes, which were empty, are now
+   filled; see above.)
 7. **Start date.** §1.1 and Internship Details give 13 July 2026 as the start date. Progress
    report 1 covers 22 June to 12 July 2026, the website work done before the formal internship,
    as you described.
