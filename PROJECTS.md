@@ -14,19 +14,21 @@ so the project list is kept here.
 ## Branches
 
 - **`main`** has every project above.
-- **Merged into `main`, safe to delete.** Deleting these loses nothing:
+- **Merged into `main`, safe to delete.** Deleting these loses nothing (checked 11 Dec 2026):
   - `ccr-7f430001-8zzajs`
-  - `ccr-8d7ca12e-mtqocy`
   - `ccr-c7b1548a-73fc8j`
   - `claude/pensive-johnson-5ehyco`
 
   Delete them from the repository's
   [Branches page](https://github.com/SharmaAbhimanyueco/SharmaAbhimanyueco/branches): click the
   bin icon next to each one.
-- **`claude/exciting-cori-qfs09i`** (AWS study plan) is merged into `main` but kept. The Claude
-  session working on it is still waiting for your quiz answers. When that session has finished,
-  merge the branch into `main` again, then delete it.
+- **Not merged: do not delete.**
+  - **`ccr-8d7ca12e-mtqocy`** has 11 commits that are not on `main`: Reels #2 to #4, the Day 'n' Nite and night-session
+    montages (138 and 130 BPM), the viral research playbook and the Kinocut MCP client. Its 16 rendered videos
+    (about 25 to 46 MB each) are why it has not been merged: keep big videos out of `main`.
+  - **`claude/exciting-cori-qfs09i`** has 7 commits that are not on `main`: the free offline video generator
+    (`aws-cloud-practitioner/videos/tools/make_video.py`) and 8 narrated Day 0 and Day 1 study videos.
 - **`claude/gujarat-fabric-waste-gis-0orz1e`** has the
   [Gujarat fabric-waste GIS project](https://github.com/SharmaAbhimanyueco/SharmaAbhimanyueco/tree/claude/gujarat-fabric-waste-gis-0orz1e/gujarat-fabric-waste-gis).
-  It is not merged, because an hourly scheduled task still commits live air-quality data to it.
-  Merge it into `main` once that task is switched off.
+  It is not merged, because an hourly scheduled task committed live air-quality data to it (the last such
+  commit was on 3 Dec 2026). Merge it into `main` once that task is switched off.
