@@ -12,6 +12,7 @@ ask for reduced motion.
 Fonts: Inter, Inter Display and JetBrains Mono (Ubuntu: fonts-inter, fonts-jetbrains-mono).
 Set INTER_DIR and JETBRAINS_DIR if they live somewhere else.
 """
+import itertools
 import math
 import os
 import random
@@ -312,17 +313,17 @@ def save(name, theme, doc):
 # ----------------------------------------------------------------------------- header
 
 PHRASES = [
-    [('AI ', 0), ('cheap', 1), (' enough to leave running.', 0)],
-    [('AI answer in ', 0), ('under a second', 1), ('.', 0)],
-    [('AI ', 0), ('stick to the facts', 1), ('.', 0)],
-    [('AI ', 0), ('do the boring work', 1), ('.', 0)],
+    [('slow systems ', 0), ('fast', 1), ('.', 0)],
     [('maps', 1), (' that answer real questions.', 0)],
+    [('messy data ', 0), ('tell the truth', 1), ('.', 0)],
+    [('AI ', 0), ('cheap', 1), (' enough to leave running.', 0)],
+    [('the boring work ', 0), ('run itself', 1), ('.', 0)],
 ]
 
 
 def header(theme):
-    d = Doc(1000, 290, theme, 'Abhimanyu Sharma. AI and data engineer, Pune, India. '
-                              'Open to AI and data roles, graduating 2027.')
+    d = Doc(1000, 290, theme, 'Abhimanyu Sharma. Data, GIS and AI engineer, Pune, India. '
+                              'Open to data and AI roles, graduating 2027.')
     t = d.t
     W, H = d.w, d.h
     rnd = random.Random(11)
@@ -444,7 +445,7 @@ def header(theme):
     # --- left column -----------------------------------------------------------------------
     lx = 2.0
     d.add(f'<path d="{hex_d(6.2, lx + 6.5, 60.2)}" fill="none" stroke="{t["teal"]}" stroke-width="1.8"/>')
-    s, _ = d.text('AI & DATA ENGINEER  ·  PUNE, INDIA', F['J'], 12.5, lx + 22, 64.6, t['muted'], track=.16)
+    s, _ = d.text('DATA, GIS & AI ENGINEER  ·  PUNE, INDIA', F['J'], 12.5, lx + 22, 64.6, t['muted'], track=.16)
     d.add(s)
 
     d.defs.append(f'<linearGradient id="ng" gradientUnits="userSpaceOnUse" x1="0" y1="1560" x2="0" y2="-80">'
@@ -489,7 +490,7 @@ def header(theme):
                  f'@keyframes rot{{{"".join(kf)}}}')
 
     sy = 216.0
-    status = 'Open to AI and data roles  ·  graduating 2027'
+    status = 'Open to data and AI roles  ·  graduating 2027'
     tw = d.measure(status, F['M'], 14)
     d.add(f'<rect x="{num(lx + .6)}" y="{sy}" width="{num(tw + 50)}" height="34" rx="17" fill="{t["ink"]}" '
           f'fill-opacity="{t["pill_o"]}" stroke="{t["ink"]}" stroke-opacity="{t["line_o"]}" stroke-width="1.2"/>',
@@ -505,7 +506,7 @@ def header(theme):
 # ----------------------------------------------------------------------------- impact
 
 def impact(theme):
-    d = Doc(1000, 238, theme, 'Impact. Needle: AI running cost down 98 percent, from 1.5 lakh rupees to 2,500 '
+    d = Doc(1000, 238, theme, 'Impact. Needle: running cost down 98 percent, from 1.5 lakh rupees to 2,500 '
                               'rupees a month, and AI responses from 20 to 40 seconds down to under 1 second. '
                               'Flatitude: 2,612 areas ranked in 1.5 seconds. Mohali: built-up land up 88.5 percent '
                               'in ten years.')
@@ -514,9 +515,9 @@ def impact(theme):
     gap, ty, th = 14.0, 38.0, 198.0
     tw = (1000 - 3 * gap) / 4
     tiles = [
-        dict(prov='NEEDLE · AI COST', big='−98%', cap='₹1.5 lakh → ₹2,500 a month', acc='teal', viz='collapse',
+        dict(prov='NEEDLE · RUNNING COST', big='−98%', cap='₹1.5 lakh → ₹2,500 a month', acc='teal', viz='collapse',
              ratio=.017),
-        dict(prov='NEEDLE · LATENCY', big='<1 s', cap='down from 20–40 s per AI call', acc='teal',
+        dict(prov='NEEDLE · RESPONSE TIME', big='<1 s', cap='down from 20–40 s per call', acc='teal',
              viz='collapse', ratio=.03),
         dict(prov='FLATITUDE · H3 GRID', big='2,612', cap='areas ranked in 1.5 s', acc='violet',
              viz='hexes'),
@@ -590,8 +591,9 @@ def impact(theme):
 # ----------------------------------------------------------------------------- experience
 
 def experience(theme):
-    d = Doc(1000, 270, theme, 'Experience. Navigate HR, software engineering intern in AI and full-stack, June to '
-                              'November 2026: took Needle, an LLM recruitment platform, from prototype to production. '
+    d = Doc(1000, 292, theme, 'Experience. Navigate HR, software engineering intern in AI and full-stack, June to '
+                              'November 2026: took Needle, an LLM recruitment platform, from prototype to production; '
+                              'hybrid search ranks the whole pool so the LLM only re-ranks a short list. '
                               'Central Pollution Control Board, MLOps and full-stack intern, June to August 2025.')
     t = d.t
     d.add(section_label(d, '02', 'EXPERIENCE', 16, 1000))
@@ -599,13 +601,15 @@ def experience(theme):
     entries = [
         dict(y=66, org='Navigate HR', role='Software engineering intern, AI and full-stack  ·  remote',
              when='JUN – NOV 2026',
-             desc='Took Needle, an LLM recruitment platform, from a Streamlit prototype to production, '
-                  'then through a 3-month live pilot.',
-             chips=['2 weeks to production', 'Grounded answers, eval-gated releases', '50+ bug tickets closed'],
+             desc=['Took Needle, an LLM recruitment platform, from a Streamlit prototype to production.',
+                   'The cost and speed came from design: cheap hybrid search ranks the whole pool, so the LLM '
+                   'only re-ranks a short list.'],
+             chips=['2 weeks to production', '3-month live pilot', 'Every release checked on an eval set',
+                    '50+ bug tickets closed'],
              now=True),
-        dict(y=200, org='Central Pollution Control Board', role='MLOps and full-stack intern', when='JUN – AUG 2025',
-             desc='Built a meeting-booking system on SQL and FastAPI, shipped with Docker, Kubernetes, CI/CD and '
-                  'MLflow.', chips=[], now=False),
+        dict(y=222, org='Central Pollution Control Board', role='MLOps and full-stack intern', when='JUN – AUG 2025',
+             desc=['Built a meeting-booking system on SQL and FastAPI, shipped with Docker, Kubernetes, CI/CD and '
+                   'MLflow.'], chips=[], now=False),
     ]
     # timeline
     y1, y2 = entries[0]['y'] - 6, entries[1]['y'] - 6
@@ -632,16 +636,18 @@ def experience(theme):
         d.add(s)
         s, _ = d.text(e['role'], F['R'], 14.5, tx, y + 23, t['muted'])
         d.add(s)
-        s, w = d.text(e['desc'], F['R'], 14.5, tx, y + 49, t['fg2'])
-        assert w < 1000 - tx, (e['desc'], w)
-        d.add(s)
+        for k, ln in enumerate(e['desc']):
+            s, w = d.text(ln, F['R'], 14.5, tx, y + 49 + k * 21, t['fg2'])
+            assert w < 1000 - tx, (ln, w)
+            d.add(s)
+        cy = y + 64 + (len(e['desc']) - 1) * 21
         cx = tx
         for c in e['chips']:
             cw = d.measure(c, F['M'], 12.5) + 24
-            d.add(f'<rect x="{num(cx)}" y="{y + 64}" width="{num(cw)}" height="26" rx="13" fill="{t["ink"]}" '
+            d.add(f'<rect x="{num(cx)}" y="{cy}" width="{num(cw)}" height="26" rx="13" fill="{t["ink"]}" '
                   f'fill-opacity="{t["pill_o"]}" stroke="{t["ink"]}" stroke-opacity="{t["line_o"]}" '
                   f'stroke-width="1.2"/>')
-            s, _ = d.text(c, F['M'], 12.5, cx + 12, y + 81.5, t['fg2'])
+            s, _ = d.text(c, F['M'], 12.5, cx + 12, cy + 17.5, t['fg2'])
             d.add(s)
             cx += cw + 8
     d.css.append('.pulse{transform-origin:0 0;opacity:0;animation:pulse 2.4s ease-out infinite}'
@@ -671,9 +677,13 @@ def project_card(theme, tag, acc, title, lines, stats, hint, visual, alt):
     d.add(s)
     s, _ = d.text(title, F['D'], 26, 26, 76, t['fg'], track=-.015)
     d.add(s)
-    for k, ln in enumerate(lines):
-        s, w = d.text(ln, F['R'], 14.5, 26, 106 + k * 21.5, t['muted'])
-        assert w < 290, (ln, w)
+    question, answers = lines[0], lines[1:]
+    s, w = d.text(question, F['M'], 15, 26, 107, t['fg'])
+    assert w < 292, (question, w)
+    d.add(s)
+    for k, ln in enumerate(answers):
+        s, w = d.text(ln, F['R'], 14.5, 26, 131 + k * 21, t['muted'])
+        assert w < 292, (ln, w)
         d.add(s)
     d.add(f'<rect x="26" y="206" width="468" height="1.2" fill="{t["ink"]}" fill-opacity="{t["line_o"] * .7}"/>')
     colw = 468 / len(stats)
@@ -1063,42 +1073,65 @@ def vis_skill(d, color):
 # ----------------------------------------------------------------------------- stack
 
 STACK = [
-    ('AI', 'teal', ['LLM APIs', 'RAG', 'BM25 + vector search', 'Re-ranking', 'Eval sets', 'Agents',
-                    'MCP', 'Claude Code', 'n8n']),
-    ('DATA', 'violet', ['Python', 'pandas', 'scikit-learn', 'SQL', 'PostgreSQL', 'MongoDB', 'R', 'Power BI',
-                        'Tableau', 'Excel']),
-    ('GIS', 'amber', ['QGIS', 'PyQGIS', 'PostGIS', 'GeoPandas', 'GRASS', 'OSRM', 'Uber H3', 'Landsat',
-                      'Leaflet']),
-    ('CLOUD & OPS', 'blue', ['AWS', 'Google Cloud', 'Azure', 'FastAPI', 'Django', 'React', 'Docker',
-                             'Kubernetes', 'CI/CD', 'MLflow']),
+    ('METHODS', 'amber', ['Forecasting (ARIMA, VAR)', 'Optimisation (p-median)', 'Hotspots (KDE, Gi*)',
+                          'Clustering (K-means)', 'Classification', 'A/B testing', 'Accuracy assessment',
+                          'Cost modelling']),
+    ('DATA', 'violet', ['Python', 'pandas', 'NumPy', 'scikit-learn', 'SQL', 'PostgreSQL', 'MongoDB', 'R',
+                        'EViews', 'Excel', 'Power BI', 'Tableau']),
+    ('GIS', 'green', ['QGIS', 'PyQGIS', 'PostGIS', 'GeoPandas', 'rasterio', 'GRASS', 'OSRM', 'Uber H3',
+                      'Landsat', 'Leaflet']),
+    ('ENGINEERING', 'blue', ['FastAPI', 'Django', 'React', 'Docker', 'Kubernetes', 'CI/CD', 'MLflow', 'AWS',
+                             'Google Cloud', 'Azure']),
+    ('AI', 'teal', ['LLM APIs', 'RAG', 'BM25 + vector search', 'Re-ranking', 'Eval sets', 'Agents', 'MCP']),
 ]
+
+
+def balanced_breaks(widths, gap, avail):
+    """Fewest lines that fit, split so the longest line is as short as possible."""
+    n = len(widths)
+
+    def line_w(a, b):
+        return sum(widths[a:b]) + gap * (b - a - 1)
+    for k in range(1, n + 1):
+        best = None
+        for cuts in itertools.combinations(range(1, n), k - 1):
+            bounds = (0,) + cuts + (n,)
+            longest = max(line_w(bounds[i], bounds[i + 1]) for i in range(k))
+            if longest <= avail and (best is None or longest < best[0]):
+                best = (longest, bounds)
+        if best:
+            return best[1]
+    return tuple(range(n + 1))
 
 
 def stack(theme):
     t = THEMES[theme]
     rows_out, y = [], 50.0
-    d = Doc(1000, 10, theme, 'Stack. AI: LLM APIs, RAG, hybrid search, re-ranking, evaluation sets, agents, MCP, '
-                             'Claude Code, n8n. Data: Python, pandas, scikit-learn, SQL, PostgreSQL, MongoDB, R, '
-                             'Power BI, Tableau, Excel. GIS: QGIS, PyQGIS, PostGIS, GeoPandas, GRASS, OSRM, Uber H3, '
-                             'Landsat, Leaflet. Cloud and ops: AWS, Google Cloud, Azure, FastAPI, Django, React, '
-                             'Docker, Kubernetes, CI/CD, MLflow.')
+    d = Doc(1000, 10, theme, 'Stack. Methods: forecasting (ARIMA, VAR), optimisation (p-median), spatial '
+                             'statistics, clustering, classification, A/B testing, accuracy assessment, cost '
+                             'modelling. Data: Python, pandas, NumPy, scikit-learn, SQL, PostgreSQL, MongoDB, R, '
+                             'EViews, Excel, Power BI, Tableau. GIS: QGIS, PyQGIS, PostGIS, GeoPandas, rasterio, '
+                             'GRASS, OSRM, Uber H3, Landsat, Leaflet. Engineering: FastAPI, Django, React, Docker, '
+                             'Kubernetes, CI/CD, MLflow, AWS, Google Cloud, Azure. AI: LLM APIs, RAG, BM25 and '
+                             'vector search, re-ranking, eval sets, agents, MCP.')
     d.add(section_label(d, '05', 'STACK', 16, 1000))
-    x0, ph, gapx, gapy = 132.0, 30.0, 7.0, 10.0
+    x0, ph, gapx, gapy = 132.0, 30.0, 6.0, 9.0
     idx = 0
     for label, acc, items in STACK:
         d.add(f'<circle cx="5" cy="{num(y + ph / 2)}" r="3.2" fill="{t[acc]}"/>')
         s, _ = d.text(label, F['J'], 11.5, 16, y + ph / 2 + 4, t['muted'], track=.12)
         d.add(s)
+        widths = [d.measure(it, F['M'], 13) + 22 for it in items]
+        starts = set(balanced_breaks(widths, gapx, 1000 - x0)[1:-1])
         x = x0
-        for it in items:
-            w = d.measure(it, F['M'], 13.5) + 24
-            if x + w > 1000:
+        for k, (it, w) in enumerate(zip(items, widths)):
+            if k in starts:
                 x = x0
                 y += ph + gapy
             d.add(f'<rect class="pl" x="{num(x + .6)}" y="{num(y + .6)}" width="{num(w - 1.2)}" height="{ph - 1.2}" '
                   f'rx="{ph / 2}" fill="{t["ink"]}" fill-opacity="{t["pill_o"]}" stroke="{t["ink"]}" '
                   f'stroke-opacity="{t["line_o"]}" stroke-width="1.2" style="animation-delay:{idx * .09:.2f}s"/>')
-            s, _ = d.text(it, F['M'], 13.5, x + 12, y + 19.7, t['fg2'])
+            s, _ = d.text(it, F['M'], 13, x + 11, y + 19.5, t['fg2'])
             d.add(s)
             x += w + gapx
             idx += 1
@@ -1123,37 +1156,38 @@ def build():
         made.append(save('header', th, header(th)))
         made.append(save('impact', th, padded(impact(th))))
         made.append(save('experience', th, padded(experience(th))))
-        made.append(save('label-work', th, padded(label_svg(th, '03', 'SELECTED WORK', 'Selected work'))))
+        made.append(save('label-work', th, padded(label_svg(th, '03', 'PROBLEMS I’VE SOLVED', 'Problems I have solved'))))
         made.append(save('label-tools', th, padded(label_svg(th, '04', 'TOOLS I BUILT FOR MYSELF',
                                                       'Tools I built for myself'))))
         made.append(save('card-flatitude', th, project_card(
             th, 'GEOSPATIAL · FULL-STACK', 'violet', 'Flatitude',
-            ['Two people, two offices, one home.', 'Ranks every neighbourhood in Pune and',
-             'Bengaluru on a fair commute for both.'],
+            ['Two people, two offices. Where to live?', 'I co-built a ranker that scores every',
+             'neighbourhood in Pune and Bengaluru.'],
             [('2,612', 'AREAS RANKED'), ('1.5 s', 'PER QUERY, PUNE'), ('180', 'TESTS')],
             'CODE PRIVATE', vis_flatitude,
-            'Flatitude: ranks every neighbourhood in Pune and Bengaluru on a fair commute for two people. '
+            'Flatitude: two people, two offices, where to live? I co-built a ranker that scores every '
+            'neighbourhood in Pune and Bengaluru on both commutes. '
             '2,612 areas ranked, 1.5 seconds per query for Pune, 180 tests.')))
         made.append(save('card-gujarat', th, project_card(
             th, 'GIS · OPTIMISATION', 'amber', 'Gujarat fabric-waste GIS',
-            ['A headless PyQGIS pipeline that maps', 'textile waste, finds hotspots and sites',
-             'recycling hubs on the road network.'],
+            ['Where should textile waste go?', 'I estimated 925 t/day from public data,',
+             'found hotspots and sited 4 recycling hubs.'],
             [('925 t/day', 'WASTE MAPPED'), ('4', 'HUBS SITED'), ('−97%', 'HAULAGE')],
             'REPO ↗', vis_gujarat,
-            'Gujarat fabric-waste GIS: a PyQGIS pipeline that maps 925 tonnes a day of textile waste and sites '
-            '4 recycling hubs, cutting haulage by 97 percent. Air quality refreshed by GitHub Actions.')))
+            'Gujarat fabric-waste GIS: where should textile waste go? I estimated 925 tonnes a day from public '
+            'data, found hotspots and sited 4 recycling hubs, cutting haulage by 97 percent.')))
         made.append(save('card-mohali', th, project_card(
             th, 'REMOTE SENSING', 'green', 'Urban growth, Mohali',
-            ['Land cover from Landsat 8, 2015 to 2025,', 'checked two ways. Built for two',
-             "classmates' semester project."],
+            ['How fast is Mohali losing farmland?', 'I built the Landsat analysis, accuracy',
+             'checks and live map for two classmates.'],
             [('+88.5%', 'BUILT-UP LAND'), ('3.6M', 'PIXELS'), ('87%', 'ACCURACY')],
             'LIVE MAP ↗', vis_mohali,
-            'Urban growth in Mohali from Landsat 8, 2015 to 2025: built-up land up 88.5 percent, 3.6 million '
-            'pixels, 87 percent accuracy. Built for two classmates.')))
+            'Urban growth in Mohali: how fast is it losing farmland? I built the Landsat analysis, accuracy '
+            'checks and live map for two classmates. Built-up land up 88.5 percent, 87 percent accuracy.')))
         made.append(save('card-cloud', th, project_card(
             th, 'CLOUD · COST MODELLING', 'blue', 'Cloud cost models',
-            ['One workload priced on AWS, Azure and', 'Google Cloud, like for like, then a pick',
-             'that weighs risk as well as price.'],
+            ['Which cloud is really the cheapest?', 'I priced the same workload like for like',
+             'on AWS, Azure and Google Cloud.'],
             [('$232.87', 'IOT, PER MONTH'), ('3', 'CLOUDS'), ('43.8M', 'MESSAGES/MO')],
             'REPO ↗', vis_cloud,
             'Cloud cost models: an IoT pipeline and a MySQL database priced on AWS, Azure and Google Cloud. '
@@ -1164,12 +1198,13 @@ def build():
             'Study-video generator: turns a JSON lesson into a narrated 1080p video, offline.', 'teal')))
         made.append(save('tool-reel', th, tool_card(
             th, 'Beat-synced Reel editor', ['Pose tracking finds the reps, then it', 'cuts them to the beat.'],
-            'MEDIAPIPE · MCP · FFMPEG', 'REPO ↗', vis_reel,
+            'MEDIAPIPE · OPENCV · FFMPEG', 'REPO ↗', vis_reel,
             'Reel editor: pose tracking finds the reps in raw clips and cuts them to the beat.', 'violet')))
         made.append(save('tool-skill', th, tool_card(
-            th, 'Report-formatting skill', ['Rebuilds a Word report to its template', 'and proves no text changed.'],
-            'CLAUDE CODE · LXML · LIBREOFFICE', 'PRIVATE', vis_skill,
-            'A Claude Code skill that rebuilds a Word report to its template and proves no text changed.',
+            th, 'Word report rebuilder', ['Rebuilds a report to its template, fixes', 'the contents page, proves no text changed.'],
+            'PYTHON · LXML · LIBREOFFICE', 'PRIVATE', vis_skill,
+            'Word report rebuilder: rebuilds a report to its template, fixes the contents page and proves no text '
+            'changed.',
             'green')))
         made.append(save('stack', th, padded(stack(th))))
     for p in made:
