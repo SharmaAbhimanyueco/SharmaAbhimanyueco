@@ -41,6 +41,8 @@ GRADES = {
     "cinema": ("curves=all='0/0.02 0.25/0.21 0.5/0.5 0.75/0.79 1/0.98',"
                "colorbalance=rs=-0.03:gs=-0.01:bs=0.04:rh=0.04:gh=0.01:bh=-0.03,eq=saturation=1.06,"
                "vignette=angle=PI/5,noise=alls=4:allf=t"),
+    "film": ("curves=all='0/0.03 0.3/0.26 0.7/0.74 1/0.97',eq=saturation=0.82:contrast=1.04,"
+             "colorbalance=rs=-0.02:bs=0.03:rh=0.04:gh=0.015:bh=-0.03,vignette=angle=PI/5.5,noise=alls=5:allf=t"),
     "warm": "eq=contrast=1.08:saturation=1.10,colorbalance=rm=0.05:bm=-0.05,unsharp=5:5:0.5,vignette=angle=PI/5",
 }
 
@@ -54,6 +56,7 @@ STYLES = {
     "box": ("Inter ExtraBold", 66, (12, 12, 12), (255, 255, 255), 18, 0, 8, 420, 3),
     "hook2": ("Anton", 96, (255, 255, 255), (0, 0, 0), 6, 3, 8, 520, 1),
     "pov": ("Inter ExtraBold", 70, (255, 255, 255), (0, 0, 0), 3, 2, 8, 0, 1),
+    "tag_small": ("Bebas Neue", 66, (235, 235, 235), (0, 0, 0), 0, 2, 2, 560, 1),
     "tag": ("Anton", 90, (255, 255, 255), (0, 0, 0), 6, 2, 7, 330, 1),
 }
 # Instagram UI covers these areas (1080x1920): keep text out of them
@@ -551,7 +554,7 @@ class Renderer:
             fa = get(i0)
             if fa is None:
                 break
-            if interp == "flow" and eff[k] < 0.8 and 0.12 < a < 0.88:
+            if interp == "flow" and eff[k] < float(self.plan.get("flow_below", 0.8)) and 0.12 < a < 0.88:
                 fb = get(i0 + 1)
                 img = self.flow(fa, fb, a) if fb is not None else fa
             elif interp == "blend" and 0.12 < a < 0.88:
