@@ -1,0 +1,405 @@
+{
+ "name": "bagwork_montage_rapkilla_92bpm",
+ "fps": 30,
+ "grade": "cinema",
+ "clarity": 0.5,
+ "letterbox": 100,
+ "music": {
+  "bpm": 92
+ },
+ "export_no_music": false,
+ "sfx_volume": 0.8,
+ "loudness": -16,
+ "captions": {
+  "raw/c1.mp4": [
+   216,
+   465,
+   112,
+   27
+  ],
+  "raw/c2.mp4": [
+   216,
+   465,
+   112,
+   27
+  ],
+  "raw/c4.mp4": [
+   216,
+   465,
+   112,
+   27
+  ]
+ },
+ "segments": [
+  {
+   "clip": "raw/c5.mp4",
+   "in": 39.05,
+   "out": 40.4,
+   "beats": 4,
+   "speed": [
+    [
+     0,
+     0.6
+    ],
+    [
+     0.74,
+     0.5
+    ],
+    [
+     1,
+     1.2
+    ]
+   ],
+   "bw": true,
+   "zoom": [
+    1.12,
+    1.22
+   ],
+   "frame_x": 0.42,
+   "frame_y": 0.54,
+   "fade_in": 0.12,
+   "text": [
+    {
+     "text": "SUNDAY\n*BAG WORK*",
+     "style": "hook",
+     "anim": "pop",
+     "dur": 2.45
+    }
+   ]
+  },
+  {
+   "clip": "raw/c5.mp4",
+   "in": 40.38,
+   "out": 41.1,
+   "beats": 2,
+   "speed": 0.55,
+   "zoom": [
+    1.24,
+    1.16
+   ],
+   "frame_x": 0.42,
+   "frame_y": 0.54,
+   "flash": true,
+   "punch": 0.14,
+   "impact": true,
+   "riser": 2.0,
+   "reps": [
+    40.4
+   ],
+   "rep_shake": true
+  },
+  {
+   "clip": "raw/c3.mp4",
+   "in": 49.928,
+   "beats": 2,
+   "speed": 1.0,
+   "zoom": [
+    1.12,
+    1.16
+   ],
+   "frame_x": 0.36,
+   "frame_y": 0.53,
+   "reps": [
+    50.44,
+    50.58
+   ],
+   "hit_sfx": true,
+   "rep_pulse": 0.05,
+   "whoosh": 0.5
+  },
+  {
+   "clip": "raw/c5.mp4",
+   "in": 92.056,
+   "beats": 4,
+   "speed": 1.0,
+   "zoom": [
+    1.1,
+    1.2
+   ],
+   "frame_x": 0.4,
+   "frame_y": 0.54,
+   "reps": [
+    92.24,
+    92.36,
+    93.12,
+    93.36,
+    94.0,
+    94.1
+   ],
+   "hit_sfx": true,
+   "rep_pulse": 0.04
+  },
+  {
+   "clip": "raw/c4.mp4",
+   "in": 73.008,
+   "beats": 3,
+   "speed": 1.0,
+   "zoom": [
+    1.08,
+    1.14
+   ],
+   "frame_x": 0.26,
+   "frame_y": 0.5,
+   "gamma": 0.82,
+   "black_frames": 2,
+   "reps": [
+    73.5,
+    73.66,
+    74.28,
+    74.46
+   ],
+   "hit_sfx": true,
+   "rep_pulse": 0.05
+  },
+  {
+   "clip": "raw/c2.mp4",
+   "in": 110.173,
+   "out": 111.273,
+   "beats": 3,
+   "speed": [
+    [
+     0,
+     1.0
+    ],
+    [
+     0.36,
+     1.0
+    ],
+    [
+     0.44,
+     0.3
+    ],
+    [
+     0.64,
+     0.3
+    ],
+    [
+     0.76,
+     1.1
+    ],
+    [
+     1,
+     1.1
+    ]
+   ],
+   "zoom": [
+    1.1,
+    1.18
+   ],
+   "frame_x": 0.58,
+   "frame_y": 0.47,
+   "gamma": 0.75,
+   "whoosh": 0.6,
+   "reps": [
+    110.75
+   ],
+   "hit_sfx": true,
+   "rep_shake": true
+  },
+  {
+   "clip": "raw/c5.mp4",
+   "in": 47.884,
+   "beats": 3,
+   "speed": 1.0,
+   "zoom": [
+    1.12,
+    1.2
+   ],
+   "frame_x": 0.38,
+   "frame_y": 0.54,
+   "reps": [
+    49.36,
+    49.58
+   ],
+   "hit_sfx": true,
+   "rep_pulse": 0.05
+  },
+  {
+   "clip": "raw/c3.mp4",
+   "in": 91.96,
+   "beats": 2,
+   "speed": 0.9,
+   "zoom": [
+    1.12,
+    1.18
+   ],
+   "frame_x": 0.32,
+   "frame_y": 0.53,
+   "reps": [
+    92.04,
+    92.84
+   ],
+   "hit_sfx": true,
+   "rep_pulse": 0.05
+  },
+  {
+   "clip": "raw/c3.mp4",
+   "in": 74.994,
+   "beats": 3,
+   "speed": 1.0,
+   "zoom": [
+    1.12,
+    1.18
+   ],
+   "frame_x": 0.36,
+   "frame_y": 0.53,
+   "reps": [
+    75.04,
+    75.32,
+    76.06,
+    76.34
+   ],
+   "hit_sfx": true,
+   "rep_pulse": 0.05
+  },
+  {
+   "clip": "raw/c3.mp4",
+   "in": 59.38,
+   "out": 61.03,
+   "beats": 4,
+   "speed": [
+    [
+     0,
+     1.0
+    ],
+    [
+     0.6,
+     1.0
+    ],
+    [
+     0.68,
+     0.27
+    ],
+    [
+     0.84,
+     0.27
+    ],
+    [
+     0.92,
+     1.0
+    ],
+    [
+     1,
+     1.0
+    ]
+   ],
+   "zoom": [
+    1.12,
+    1.24
+   ],
+   "frame_x": 0.36,
+   "frame_y": 0.53,
+   "black_frames": 2,
+   "reps": [
+    59.92,
+    60.04,
+    60.72
+   ],
+   "hit_sfx": true,
+   "rep_shake": true
+  },
+  {
+   "clip": "raw/c5.mp4",
+   "in": 155.027,
+   "out": 156.527,
+   "beats": 4,
+   "speed": [
+    [
+     0,
+     1.0
+    ],
+    [
+     0.55,
+     1.0
+    ],
+    [
+     0.64,
+     0.25
+    ],
+    [
+     0.86,
+     0.25
+    ],
+    [
+     0.94,
+     1.0
+    ],
+    [
+     1,
+     1.0
+    ]
+   ],
+   "zoom": [
+    1.1,
+    1.22
+   ],
+   "frame_x": 0.4,
+   "frame_y": 0.54,
+   "whoosh": 0.6,
+   "reps": [
+    156.26
+   ],
+   "hit_sfx": true,
+   "rep_shake": true
+  },
+  {
+   "clip": "raw/c5.mp4",
+   "in": 156.822,
+   "beats": 3,
+   "speed": 1.0,
+   "zoom": [
+    1.14,
+    1.2
+   ],
+   "frame_x": 0.4,
+   "frame_y": 0.54,
+   "reps": [
+    157.1,
+    157.8,
+    158.58
+   ],
+   "hit_sfx": true,
+   "rep_pulse": 0.05
+  },
+  {
+   "clip": "raw/c5.mp4",
+   "in": 179.4,
+   "beats": 7,
+   "speed": 0.88,
+   "zoom": [
+    1.1,
+    1.34
+   ],
+   "frame_x": 0.44,
+   "frame_y": 0.55,
+   "reps": [
+    179.56,
+    179.68,
+    180.44,
+    180.55,
+    181.14,
+    181.24,
+    181.98
+   ],
+   "hit_sfx": true,
+   "fade_out": 0.8,
+   "text": [
+    {
+     "text": "SUNDAY *BAG WORK*",
+     "style": "hook2",
+     "anim": "fade",
+     "at": 3.15,
+     "dur": 1.42
+    },
+    {
+     "text": "20 · 12 · 2026",
+     "style": "sub",
+     "anim": "fade",
+     "at": 3.3,
+     "dur": 1.27
+    }
+   ]
+  }
+ ],
+ "cover_t": 21.57
+}

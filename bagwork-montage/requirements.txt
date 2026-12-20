@@ -1,0 +1,6 @@
+# all free / open source
+opencv-python-headless   # frames, optical-flow slow motion, compositing, caption inpainting
+librosa                  # onset analysis (audio impact markers, optional)
+scipy                    # signal processing, SFX synthesis
+numpy
+pillow                   # frame sheets
